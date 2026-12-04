@@ -153,6 +153,23 @@ const handleContentTable = (node) => {
   return node
 }
 
+// Parsed void elements still carry `children: []`, and React throws #137 if a
+// void tag gets any non-null children, so these render childless.
+const VOID_ELEMENTS = new Set([
+  "area",
+  "base",
+  "col",
+  "embed",
+  "hr",
+  "img",
+  "input",
+  "link",
+  "meta",
+  "source",
+  "track",
+  "wbr",
+])
+
 const processFigcaptionContent = (children) => {
   if (!children) {
     return null
@@ -168,6 +185,10 @@ const processFigcaptionContent = (children) => {
 
       if (child.name === "br") {
         return null
+      }
+
+      if (VOID_ELEMENTS.has(child.name)) {
+        return <Tag key={index} {...props} />
       }
 
       return (
