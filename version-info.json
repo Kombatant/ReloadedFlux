@@ -1,11 +1,11 @@
 {
-  "buildVersion": "20261211.02",
+  "buildVersion": "20261211.03",
   "buildDate": "2026-12-11",
-  "buildSequence": 2,
+  "buildSequence": 3,
   "channel": "main",
   "gitBranch": "main",
-  "gitHash": "a9a72ba5",
-  "gitCommitDate": "2026-12-11T10:05:25Z",
-  "gitDate": "2026-12-11T10:05:25Z",
+  "gitHash": "7dd0cef3",
+  "gitCommitDate": "2026-12-11T10:06:08Z",
+  "gitDate": "2026-12-11T10:06:08Z",
   "isCanonical": true
 }
