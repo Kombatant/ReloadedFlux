@@ -248,7 +248,20 @@
     "type_content": "正文",
     "type_author": "作者",
     "type_feed_url": "订阅源 URL",
-    "type_site_url": "网站 URL"
+    "type_site_url": "网站 URL",
+    "results": "%{smart_count} 条结果",
+    "results_at_least": "%{count}+ 条结果",
+    "searching": "正在搜索…",
+    "date": "日期",
+    "clear_search": "清除搜索",
+    "clear_all": "全部清除",
+    "clear_date_filter": "清除日期",
+    "remove_filter": "移除%{label}筛选",
+    "no_results_title": "没有找到“%{query}”的结果",
+    "no_results_description": "换个关键词试试，或清除搜索以查看全部文章。",
+    "no_results_date_title": "%{date} 没有文章",
+    "no_results_date_description": "换一天试试，或清除日期以查看全部文章。",
+    "end_of_results": "已显示全部结果"
   },
   "main": {
     "add_feed_loading": "正在添加订阅源...",

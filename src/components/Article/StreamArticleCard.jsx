@@ -36,6 +36,7 @@ import { streamDebug } from "@/utils/stream-debug"
 import ArticleBodyRenderer from "./ArticleBodyRenderer"
 import ArticleEyebrow from "./ArticleEyebrow"
 import CardIconBackdrop from "./CardIconBackdrop"
+import HighlightedTitle from "./HighlightedTitle"
 
 import "./StreamArticleCard.css"
 
@@ -386,7 +387,9 @@ const StreamArticleCard = ({
               // Native links handle selection drags; existing selections must not block opening.
             }}
           >
-            <span className="stream-story-title-text">{currentEntry.title}</span>
+            <span className="stream-story-title-text">
+              <HighlightedTitle text={currentEntry.title} />
+            </span>
           </a>
         </Typography.Title>
         <div className="stream-story-combined">

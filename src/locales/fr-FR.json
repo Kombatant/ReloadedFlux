@@ -248,7 +248,20 @@
     "type_content": "Contenu",
     "type_author": "Auteur",
     "type_feed_url": "URL du flux",
-    "type_site_url": "URL du site"
+    "type_site_url": "URL du site",
+    "results": "%{smart_count} résultat |||| %{smart_count} résultats",
+    "results_at_least": "%{count}+ résultats",
+    "searching": "Recherche…",
+    "date": "Date",
+    "clear_search": "Effacer la recherche",
+    "clear_all": "Tout effacer",
+    "clear_date_filter": "Effacer la date",
+    "remove_filter": "Retirer le filtre %{label}",
+    "no_results_title": "Aucun résultat pour « %{query} »",
+    "no_results_description": "Essayez d’autres mots, ou effacez la recherche pour tout revoir.",
+    "no_results_date_title": "Rien le %{date}",
+    "no_results_date_description": "Choisissez un autre jour, ou effacez la date pour tout revoir.",
+    "end_of_results": "Fin des résultats"
   },
   "main": {
     "add_feed_loading": "Ajout d'un flux...",

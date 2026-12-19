@@ -264,7 +264,20 @@
     "type_content": "Contenido",
     "type_author": "Autor",
     "type_feed_url": "URL del feed",
-    "type_site_url": "URL del sitio"
+    "type_site_url": "URL del sitio",
+    "results": "%{smart_count} resultado |||| %{smart_count} resultados",
+    "results_at_least": "%{count}+ resultados",
+    "searching": "Buscando…",
+    "date": "Fecha",
+    "clear_search": "Borrar búsqueda",
+    "clear_all": "Borrar todo",
+    "clear_date_filter": "Borrar fecha",
+    "remove_filter": "Quitar filtro de %{label}",
+    "no_results_title": "Sin resultados para «%{query}»",
+    "no_results_description": "Prueba con otras palabras o borra la búsqueda para volver a verlo todo.",
+    "no_results_date_title": "Nada el %{date}",
+    "no_results_date_description": "Elige otro día o borra la fecha para volver a verlo todo.",
+    "end_of_results": "Fin de los resultados"
   },
   "main": {
     "add_feed_loading": "Añadir un feed...",

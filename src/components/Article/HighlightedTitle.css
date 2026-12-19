@@ -1,0 +1,14 @@
+/* Search matches in card titles. Keeps the title's own colour and weight; the
+   tint and underline carry the mark in both themes. */
+/* Doubled up to beat Arco's `.arco-typography mark` (Stream titles are Arco
+   Typography.Title). */
+.arco-typography mark.search-highlight,
+mark.search-highlight {
+  padding: 0 1px;
+  border-radius: 3px;
+  color: inherit;
+  background-color: rgba(var(--gold-6), 0.26);
+  box-shadow: inset 0 -2px 0 rgba(var(--gold-6), 0.75);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}

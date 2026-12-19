@@ -12,3 +12,8 @@
     width: calc(100% - 20px);
   }
 }
+
+/* No-results state for a search or date filter (SearchEmptyState). */
+.entry-list-empty {
+  padding: var(--space-7) var(--space-3);
+}

@@ -5,6 +5,7 @@ import useClassicKeyHandlers from "@/hooks/useClassicKeyHandlers"
 import useEntryActions from "@/hooks/useEntryActions"
 import { contentState } from "@/store/contentState"
 import { duplicateHotkeysState, hotkeysState } from "@/store/hotkeysState"
+import { clearFiltersOnEscape, isAnyPopupOpen } from "@/utils/popups"
 
 const useClassicHotkeys = ({ handleRefreshArticleList, classicVirtualizerRef }) => {
   const { activeContent } = useStore(contentState)
@@ -37,7 +38,16 @@ const useClassicHotkeys = ({ handleRefreshArticleList, classicVirtualizerRef }) 
 
   const removeConflictingKeys = (keys) => keys.filter((key) => !duplicateHotkeys.includes(key))
 
-  useHotkeys(removeConflictingKeys(hotkeys.exitDetailView), exitDetailView)
+  // Esc clears an active search first; the next Esc closes the article. An
+  // open menu or dialog owns the key, so then it does neither.
+  useHotkeys(removeConflictingKeys(hotkeys.exitDetailView), (event) => {
+    if (isAnyPopupOpen()) {
+      return
+    }
+    if (!clearFiltersOnEscape(event)) {
+      exitDetailView()
+    }
+  })
 
   useHotkeys(removeConflictingKeys(hotkeys.fetchOriginalArticle), () =>
     fetchOriginalArticle(handleFetchContent),

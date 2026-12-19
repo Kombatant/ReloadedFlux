@@ -2,7 +2,7 @@ import { atom, computed, map } from "nanostores"
 
 import removeDuplicateEntries from "@/utils/deduplicate"
 import { extractHeadings } from "@/utils/dom"
-import { filterEntries } from "@/utils/filter"
+import { buildHighlightSource, filterEntries } from "@/utils/filter"
 import createSetter from "@/utils/nanostores"
 import compareVersions from "@/utils/version"
 
@@ -80,6 +80,18 @@ export const filteredEntriesState = computed(
 
     return isValidFilter ? filteredEntries.filter((entry) => isVisible(entry)) : filteredEntries
   },
+)
+
+// Regex source for marking search matches in card titles. A string, so the
+// cards that subscribe only re-render when the query itself changes. Author
+// searches match the byline, not the title, so they mark nothing.
+export const titleHighlightSourceState = computed(contentState, ({ filterString, filterType }) =>
+  filterType === "author" ? "" : buildHighlightSource(filterString),
+)
+
+export const hasActiveFiltersState = computed(
+  contentState,
+  ({ filterDate, filterString }) => !!filterString || !!filterDate,
 )
 
 export const dynamicCountState = computed(
@@ -164,6 +176,12 @@ export const setIsArticleLoading = createSetter(contentState, "isArticleLoading"
 export const setLoadMoreVisible = createSetter(contentState, "loadMoreVisible")
 export const setTotal = createSetter(contentState, "total")
 export const resetContent = () => contentState.set(defaultValue)
+
+/** Drop the search and the date filter together (filter bar, no-results state, Esc). */
+export const clearFilters = () => {
+  setFilterString("")
+  setFilterDate(null)
+}
 
 // Entries setter function with deduplication capability.
 // Returns the entries that were dropped as duplicates so the caller can mark

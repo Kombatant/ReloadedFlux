@@ -248,7 +248,20 @@
     "type_content": "Inhalt",
     "type_author": "Autor",
     "type_feed_url": "Feed-URL",
-    "type_site_url": "Website-URL"
+    "type_site_url": "Website-URL",
+    "results": "%{smart_count} Ergebnis |||| %{smart_count} Ergebnisse",
+    "results_at_least": "%{count}+ Ergebnisse",
+    "searching": "Suche läuft…",
+    "date": "Datum",
+    "clear_search": "Suche löschen",
+    "clear_all": "Alle löschen",
+    "clear_date_filter": "Datum löschen",
+    "remove_filter": "Filter „%{label}“ entfernen",
+    "no_results_title": "Keine Ergebnisse für „%{query}“",
+    "no_results_description": "Versuche andere Begriffe oder lösche die Suche, um wieder alles zu sehen.",
+    "no_results_date_title": "Nichts am %{date}",
+    "no_results_date_description": "Wähle einen anderen Tag oder lösche das Datum, um wieder alles zu sehen.",
+    "end_of_results": "Ende der Ergebnisse"
   },
   "main": {
     "add_feed_loading": "Abonnement hinzufügen...",

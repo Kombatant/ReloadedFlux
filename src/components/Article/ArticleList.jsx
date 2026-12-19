@@ -10,10 +10,11 @@ import FadeTransition from "@/components/ui/FadeTransition"
 import LoadMore from "@/components/ui/LoadMore"
 import Ripple from "@/components/ui/Ripple"
 import useLoadMore from "@/hooks/useLoadMore"
-import { contentState, filteredEntriesState } from "@/store/contentState"
+import { contentState, filteredEntriesState, hasActiveFiltersState } from "@/store/contentState"
 
 import ArticleCard from "./ArticleCard"
 import LoadingCards from "./LoadingCards"
+import SearchEmptyState from "./SearchEmptyState"
 
 import "./ArticleList.css"
 
@@ -40,6 +41,7 @@ const ArticleList = forwardRef(
   ({ getEntries, handleEntryClick, cardsRef, virtualizerRef }, ref) => {
     const { isArticleListReady, loadMoreVisible } = useStore(contentState)
     const filteredEntries = useStore(filteredEntriesState)
+    const hasActiveFilters = useStore(hasActiveFiltersState)
 
     const { loadingMore, handleLoadMore } = useLoadMore()
     const canLoadMore = loadMoreVisible && isArticleListReady && !loadingMore
@@ -94,6 +96,11 @@ const ArticleList = forwardRef(
             </Virtualizer>
           </FadeTransition>
         )}
+        {isArticleListReady && hasActiveFilters && filteredEntries.length === 0 ? (
+          <div className="entry-list-empty">
+            <SearchEmptyState />
+          </div>
+        ) : null}
         <LoadMoreComponent getEntries={getEntries} />
       </SimpleBar>
     )

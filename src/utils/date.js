@@ -28,6 +28,9 @@ export const getUTCDate = () => dayjs().utc().format("YYYY-MM-DDTHH:mm:ss.SSSSSS
 
 export const generateReadableDate = (dateString) => dayjs(dateString).format("dddd · LL · LT")
 
+/** A day as a short localized date ("Dec 18, 2026"), for filter chips. */
+export const formatShortDay = (date) => dayjs(date).format("ll")
+
 export const generateClockTime = (dateString) => dayjs(dateString).format("LT")
 
 export const getDayKey = (dateString) => dayjs(dateString).format("YYYY-MM-DD")

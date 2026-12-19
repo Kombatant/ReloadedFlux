@@ -248,7 +248,20 @@
     "type_content": "Περιεχόμενο",
     "type_author": "Συγγραφέας",
     "type_feed_url": "Διεύθυνση ροής",
-    "type_site_url": "Διεύθυνση ιστότοπου"
+    "type_site_url": "Διεύθυνση ιστότοπου",
+    "results": "%{smart_count} αποτέλεσμα |||| %{smart_count} αποτελέσματα",
+    "results_at_least": "%{count}+ αποτελέσματα",
+    "searching": "Αναζήτηση…",
+    "date": "Ημερομηνία",
+    "clear_search": "Εκκαθάριση αναζήτησης",
+    "clear_all": "Εκκαθάριση όλων",
+    "clear_date_filter": "Εκκαθάριση ημερομηνίας",
+    "remove_filter": "Αφαίρεση φίλτρου %{label}",
+    "no_results_title": "Κανένα αποτέλεσμα για «%{query}»",
+    "no_results_description": "Δοκιμάστε άλλες λέξεις ή καθαρίστε την αναζήτηση για να δείτε ξανά όλα τα άρθρα.",
+    "no_results_date_title": "Τίποτα στις %{date}",
+    "no_results_date_description": "Επιλέξτε άλλη μέρα ή καθαρίστε την ημερομηνία για να δείτε ξανά όλα τα άρθρα.",
+    "end_of_results": "Τέλος αποτελεσμάτων"
   },
   "main": {
     "add_feed_loading": "Προσθήκη ροής...",

@@ -31,6 +31,7 @@ import { settingsState, updateSettings } from "@/store/settingsState"
 import { getStartOfToday } from "@/utils/date"
 import createSetter from "@/utils/nanostores"
 
+import ActiveFilterBar from "./ActiveFilterBar"
 import ArticleNavGroup from "./ArticleNavGroup"
 import MarkReadControl from "./MarkReadControl"
 import SearchForm from "./SearchForm"
@@ -347,6 +348,9 @@ const COUNT_TIER_CLASS = {
  * Navigation leads the row so it sits where Classic's reading pane keeps it.
  *
  * Today is already a fixed 24-hour window, so it gets no date filter.
+ *
+ * While a search or date filter is on, ActiveFilterBar renders under the row
+ * (inside the Stream toolbar block; in Classic's list column).
  */
 const ContentToolbar = ({ variant, info, markAllAsRead, navigation = null }) => {
   const { filterDate, infoFrom, isArticleListReady } = useStore(contentState)
@@ -396,29 +400,32 @@ const ContentToolbar = ({ variant, info, markAllAsRead, navigation = null }) => 
   )
 
   return (
-    <div className={classNames("content-toolbar", `content-toolbar--${variant}`)}>
-      <SidebarTrigger />
-      {navigation ? <div className="content-toolbar-nav">{navigation}</div> : null}
-      <div className="content-toolbar-stack">
-        <ListContext showStatusSection={showStatusFilter} />
-        {heading}
+    <>
+      <div className={classNames("content-toolbar", `content-toolbar--${variant}`)}>
+        <SidebarTrigger />
+        {navigation ? <div className="content-toolbar-nav">{navigation}</div> : null}
+        <div className="content-toolbar-stack">
+          <ListContext showStatusSection={showStatusFilter} />
+          {heading}
+        </div>
+        <div className={classNames("content-toolbar-actions", { "app-control-group": isClassic })}>
+          <SearchControl />
+          {!isClassic && showStatusFilter ? (
+            <SegmentedControl
+              ariaLabel={polyglot.t("article_list.view_show")}
+              className="content-toolbar-status"
+              options={statusOptions}
+              value={showStatus === "all" ? "all" : "unread"}
+              onChange={(value) => updateSettings({ showStatus: value })}
+            />
+          ) : null}
+          <MarkReadControl iconOnly={isClassic} info={info} markAllAsRead={markAllAsRead} />
+          {isClassic ? <ViewMenu showStatusSection={showStatusFilter} /> : <SortMenu />}
+          {showDateFilter ? <DateFilter /> : null}
+        </div>
       </div>
-      <div className={classNames("content-toolbar-actions", { "app-control-group": isClassic })}>
-        <SearchControl />
-        {!isClassic && showStatusFilter ? (
-          <SegmentedControl
-            ariaLabel={polyglot.t("article_list.view_show")}
-            className="content-toolbar-status"
-            options={statusOptions}
-            value={showStatus === "all" ? "all" : "unread"}
-            onChange={(value) => updateSettings({ showStatus: value })}
-          />
-        ) : null}
-        <MarkReadControl iconOnly={isClassic} info={info} markAllAsRead={markAllAsRead} />
-        {isClassic ? <ViewMenu showStatusSection={showStatusFilter} /> : <SortMenu />}
-        {showDateFilter ? <DateFilter /> : null}
-      </div>
-    </div>
+      <ActiveFilterBar />
+    </>
   )
 }
 

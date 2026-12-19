@@ -9,13 +9,14 @@ import { Virtualizer } from "virtua"
 
 import ContentToolbar, { StreamNavButtons } from "@/components/Article/ContentToolbar"
 import LoadingCards from "@/components/Article/LoadingCards"
+import SearchEmptyState from "@/components/Article/SearchEmptyState"
 import StreamArticleCard from "@/components/Article/StreamArticleCard"
 import ReloadedFluxIcon from "@/components/icons/ReloadedFluxIcon"
 import EmptyState from "@/components/ui/EmptyState"
 import LoadMore from "@/components/ui/LoadMore"
 import { polyglotState } from "@/hooks/useLanguage"
 import useLoadMore from "@/hooks/useLoadMore"
-import { contentState, filteredEntriesState } from "@/store/contentState"
+import { contentState, filteredEntriesState, hasActiveFiltersState } from "@/store/contentState"
 import { categoriesState, feedsState } from "@/store/dataState"
 import { settingsState, updateSettings } from "@/store/settingsState"
 import { streamAlignmentActiveState } from "@/store/streamAlignmentState"
@@ -39,6 +40,7 @@ const StoryStream = ({
 }) => {
   const { activeContent, infoFrom, isArticleListReady, loadMoreVisible } = useStore(contentState)
   const filteredEntries = useStore(filteredEntriesState)
+  const hasActiveFilters = useStore(hasActiveFiltersState)
   const feeds = useStore(feedsState)
   const categories = useStore(categoriesState)
   const { animationsEnabled, orderBy, showStatus, streamTimeline } = useStore(settingsState)
@@ -338,7 +340,9 @@ const StoryStream = ({
           </div>
         ) : null}
         {isArticleListReady && !hasEntries ? (
-          <div className="story-stream-end story-stream-end-empty">{streamEndContent}</div>
+          <div className="story-stream-end story-stream-end-empty">
+            {hasActiveFilters ? <SearchEmptyState /> : streamEndContent}
+          </div>
         ) : null}
         {isArticleListReady && hasEntries ? (
           <div
@@ -383,7 +387,7 @@ const StoryStream = ({
                 <LoadMore loading={loadingMore} onLoad={() => handleLoadMore(getEntries)} />
               ) : (
                 <div className="story-stream-end" style={{ minHeight: spacerHeight || undefined }}>
-                  {streamEndContent}
+                  {hasActiveFilters ? <SearchEmptyState isEnd /> : streamEndContent}
                 </div>
               )}
             </Virtualizer>

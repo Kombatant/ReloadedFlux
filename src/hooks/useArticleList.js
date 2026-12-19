@@ -56,7 +56,9 @@ const useArticleList = (info) => {
 
       response = await getEntries(showStatus === "unread" ? "unread" : null, false, filterParams)
 
-      if (!filterDate) {
+      // A filtered response's total is the match count, not the list's: only
+      // unfiltered fetches may update the sidebar counts.
+      if (!filterDate && !filterString) {
         switch (info.from) {
           case "feed": {
             if (showStatus === "unread") {

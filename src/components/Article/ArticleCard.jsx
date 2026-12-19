@@ -24,6 +24,7 @@ import { generateReadingTime, generateRelativeTime } from "@/utils/date"
 import { Message } from "@/utils/feedback"
 
 import CardIconBackdrop from "./CardIconBackdrop"
+import HighlightedTitle from "./HighlightedTitle"
 import "./ArticleCard.css"
 
 const ArticleCardImage = ({ entry, isWideImage }) => {
@@ -300,7 +301,7 @@ const ArticleCard = ({ entry, handleEntryClick, children, preview = false }) => 
             </div>
 
             <h3 className={isUnread ? "card-title" : "card-title card-title-read"}>
-              {entry.title}
+              <HighlightedTitle text={entry.title} />
             </h3>
           </div>
 

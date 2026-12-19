@@ -1,0 +1,151 @@
+/* Active search / date filter strip under the content toolbar (both layouts). */
+.active-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: 40px;
+  padding: 5px 6px 5px var(--space-3);
+  border: 1px solid rgba(var(--primary-6), 0.4);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(90deg, rgba(var(--primary-6), 0.14), rgba(var(--primary-6), 0.05));
+  font-size: var(--font-size-sm);
+  animation: active-filter-bar-in var(--motion-base) ease-out;
+}
+
+/* The wrapper is the size container for the narrow layout below. Stream: inside
+   the toolbar block, under the toolbar row (its padding lines the bar up with
+   the cards). Classic: in the list column, inset like the list. */
+.active-filter-bar-wrap {
+  container-type: inline-size;
+}
+
+.story-stream-toolbar .active-filter-bar-wrap {
+  margin-top: var(--space-2);
+}
+
+.entry-col > .active-filter-bar-wrap {
+  margin: 0 10px var(--space-1);
+}
+
+.active-filter-bar-icon {
+  flex: none;
+  color: rgb(var(--primary-6));
+  font-size: var(--icon-md);
+}
+
+.active-filter-bar-count {
+  flex: none;
+  color: var(--color-text-1);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.active-filter-bar-chips {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 6px;
+  min-width: 0;
+}
+
+.active-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: var(--control-h-sm);
+  padding: 0 2px 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-fill-2);
+  color: var(--color-text-1);
+}
+
+.active-filter-chip-label {
+  flex: none;
+  color: var(--color-text-3);
+}
+
+.active-filter-chip-value {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.active-filter-chip-remove,
+.active-filter-bar-clear {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-fast) ease,
+    color var(--motion-fast) ease;
+}
+
+.active-filter-chip-remove {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: var(--radius-xs);
+  color: var(--color-text-3);
+  font-size: var(--icon-sm);
+}
+
+.active-filter-chip-remove:hover {
+  background-color: var(--color-fill-3);
+  color: var(--color-text-1);
+}
+
+.active-filter-bar-clear {
+  height: var(--control-h-sm);
+  padding: 0 10px;
+  border-radius: var(--radius-md);
+  color: rgb(var(--primary-6));
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.active-filter-bar-clear:hover {
+  background-color: var(--color-fill-2);
+}
+
+.active-filter-chip-remove:focus-visible,
+.active-filter-bar-clear:focus-visible {
+  outline: 2px solid rgb(var(--primary-6));
+  outline-offset: 1px;
+}
+
+@keyframes active-filter-bar-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+body[data-animations="off"] .active-filter-bar {
+  animation: none;
+}
+
+/* Narrow lists (Classic column, phones): chips get the row, the count and
+   clear button wrap around them instead of squeezing the query to nothing. */
+@container (max-width: 420px) {
+  .active-filter-bar {
+    flex-wrap: wrap;
+  }
+
+  .active-filter-bar-chips {
+    flex-basis: 100%;
+    order: 3;
+    flex-wrap: wrap;
+  }
+
+  .active-filter-bar-clear {
+    margin-left: auto;
+  }
+}
