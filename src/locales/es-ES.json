@@ -624,5 +624,17 @@
     "refresh": "Actualizar",
     "error_network": "Error de red: %{message}",
     "error_http": "Error del servidor: HTTP %{status} %{statusText}"
+  },
+  "notifications": {
+    "title": "Notificaciones",
+    "feed_label": "Notificar nuevas entradas",
+    "feed_tooltip": "Muestra una notificación del navegador cuando esta fuente tiene nuevas entradas. Solo se aplica a este navegador y mientras ReloadedFlux está abierto",
+    "interval_label": "Buscar nuevas entradas cada",
+    "interval_description": "Con qué frecuencia se buscan nuevas entradas en las fuentes con notificaciones activadas, mientras ReloadedFlux está abierto. Actívalas en el diálogo de edición de cada fuente.",
+    "minutes_suffix": "min",
+    "unsupported": "Las notificaciones requieren abrir ReloadedFlux mediante HTTPS, en un navegador compatible.",
+    "permission_denied": "Las notificaciones no están permitidas para este sitio. Permítelas en la configuración del sitio de tu navegador e inténtalo de nuevo.",
+    "new_entries": "%{feed}: %{count} entradas nuevas",
+    "more_entries": "+%{count} más"
   }
 }

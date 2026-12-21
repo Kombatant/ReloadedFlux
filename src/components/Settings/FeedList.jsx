@@ -24,6 +24,7 @@ import { handleFeedRefresh, updateFeedStatus, useFeedOperations } from "@/hooks/
 import { polyglotState } from "@/hooks/useLanguage"
 import useScreenWidth from "@/hooks/useScreenWidth"
 import { dataState, setFeedsData } from "@/store/dataState"
+import { areFeedNotificationsOn } from "@/store/feedNotificationsState"
 import { settingsState } from "@/store/settingsState"
 import { generateRelativeTime } from "@/utils/date"
 import { Message } from "@/utils/feedback"
@@ -387,6 +388,7 @@ const FeedList = () => {
       hidden: feed.hidden,
       disabled: feed.disabled,
       crawler: feed.crawler,
+      notify: areFeedNotificationsOn(feed.key),
     })
   }
 

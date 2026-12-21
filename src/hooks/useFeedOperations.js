@@ -3,6 +3,7 @@ import { markFeedAsRead as markFeedAsReadAPI } from "@/apis/feeds"
 import { polyglotState } from "@/hooks/useLanguage"
 import { contentState, setEntries } from "@/store/contentState"
 import { setFeedsData, setUnreadInfo } from "@/store/dataState"
+import { setFeedNotificationEnabled } from "@/store/feedNotificationsState"
 import confirmAction from "@/utils/confirm"
 import { getUTCDate } from "@/utils/date"
 import { Message, Notification } from "@/utils/feedback"
@@ -84,6 +85,7 @@ export const useFeedOperations = (useNotification = false) => {
       const response = await deleteFeed(feed.id || feed.key)
       if (response.status === 204) {
         setFeedsData((feeds) => feeds.filter((f) => f.id !== (feed.id || feed.key)))
+        setFeedNotificationEnabled(feed.id || feed.key, false)
         const successMessage = polyglot.t("feed_table.remove_feed_success", { title: feed.title })
         showMessage(successMessage)
       } else {

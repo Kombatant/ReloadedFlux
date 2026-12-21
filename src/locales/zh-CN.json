@@ -613,5 +613,17 @@
     "refresh": "刷新",
     "error_network": "网络错误：%{message}",
     "error_http": "服务器错误：HTTP %{status} %{statusText}"
+  },
+  "notifications": {
+    "title": "通知",
+    "feed_label": "新文章通知",
+    "feed_tooltip": "此订阅源有新文章时显示浏览器通知。仅对当前浏览器有效，且需保持 ReloadedFlux 处于打开状态",
+    "interval_label": "检查新文章的间隔",
+    "interval_description": "ReloadedFlux 打开时，对已开启通知的订阅源检查新文章的频率。可在订阅源的编辑对话框中开启通知。",
+    "minutes_suffix": "分钟",
+    "unsupported": "通知功能需要通过 HTTPS 访问 ReloadedFlux，并使用支持通知的浏览器。",
+    "permission_denied": "此网站未被允许发送通知。请在浏览器的网站设置中允许通知，然后重试。",
+    "new_entries": "%{feed}：%{count} 篇新文章",
+    "more_entries": "还有 %{count} 篇"
   }
 }

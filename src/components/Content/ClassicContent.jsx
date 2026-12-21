@@ -63,10 +63,11 @@ const ClassicContent = ({ info, getEntries, markAllAsRead }) => {
 
   const location = useLocation()
   const params = useParams()
+  const isFromNotification = !!location.state?.fromNotification
 
   useDocumentTitle()
 
-  const { entryDetailRef, entryListRef, handleEntryClick } = useContentContext()
+  const { entryDetailRef, entryListRef, handleEntryClick, scheduleMarkAsRead } = useContentContext()
   const { navigateToNextArticle, navigateToPreviousArticle, showHotkeysSettings } =
     useClassicKeyHandlers()
 
@@ -143,6 +144,17 @@ const ClassicContent = ({ info, getEntries, markAllAsRead }) => {
     return () => globalThis.removeEventListener("reloadedflux:refresh", handler)
   }, [info, fetchArticleListOnly, fetchArticleListWithRelatedData])
 
+  const openUrlEntry = useCallback(
+    (entry) => {
+      setActiveContent(entry)
+      // Clicking a notification opens the entry just like clicking its card.
+      if (isFromNotification) {
+        scheduleMarkAsRead(entry)
+      }
+    },
+    [isFromNotification, scheduleMarkAsRead],
+  )
+
   const fetchSingleEntry = useCallback(
     async (entryId) => {
       // Prevent repeated URL-entry fetches while contentState updates re-run effects.
@@ -158,7 +170,7 @@ const ClassicContent = ({ info, getEntries, markAllAsRead }) => {
       const existingEntry = entries.find((entry) => entry.id === Number(entryId))
 
       if (existingEntry) {
-        setActiveContent(existingEntry)
+        openUrlEntry(existingEntry)
         return
       }
 
@@ -171,7 +183,7 @@ const ClassicContent = ({ info, getEntries, markAllAsRead }) => {
           return
         }
 
-        setActiveContent(entry)
+        openUrlEntry(entry)
       } catch (error) {
         console.error("Failed to fetch entry:", error)
       } finally {
@@ -181,7 +193,7 @@ const ClassicContent = ({ info, getEntries, markAllAsRead }) => {
         setIsArticleLoading(false)
       }
     },
-    [entries],
+    [entries, openUrlEntry],
   )
 
   useClassicHotkeys({
@@ -345,13 +357,22 @@ const ClassicContent = ({ info, getEntries, markAllAsRead }) => {
       ? filteredEntries.some((entry) => entry.id === urlEntryId)
       : false
 
-    if (urlEntryId && urlEntryInList) {
+    // A notification's entry stays open even when the list leaves it out (other
+    // sort order or page).
+    if (urlEntryId && (urlEntryInList || isFromNotification)) {
       autoSelectAppliedRef.current = urlEntryId
       return
     }
     autoSelectAppliedRef.current = firstEntry.id
     handleEntryClick(firstEntry)
-  }, [isArticleListReady, isBelowMedium, params.entryId, filteredEntries, handleEntryClick])
+  }, [
+    isArticleListReady,
+    isBelowMedium,
+    isFromNotification,
+    params.entryId,
+    filteredEntries,
+    handleEntryClick,
+  ])
 
   const handleEntryListSplitterPointerDown = (event) => {
     if (isBelowMedium) {

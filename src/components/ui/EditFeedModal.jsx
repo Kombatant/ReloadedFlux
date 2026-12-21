@@ -6,6 +6,11 @@ import { updateFeed } from "@/apis"
 import { polyglotState } from "@/hooks/useLanguage"
 import { authState } from "@/store/authState"
 import { categoriesState, setFeedsData } from "@/store/dataState"
+import { setFeedNotificationEnabled } from "@/store/feedNotificationsState"
+import {
+  areNotificationsSupported,
+  requestNotificationPermission,
+} from "@/utils/browser-notifications"
 import { Message, Notification } from "@/utils/feedback"
 import { includesIgnoreCase } from "@/utils/filter"
 
@@ -23,14 +28,33 @@ const EditFeedModal = ({
   const [saving, setSaving] = useState(false)
 
   const feedId = selectedFeed?.id || selectedFeed?.key
+  const canNotify = areNotificationsSupported()
   const minifluxEditUrl = `${auth.server}/feed/${feedId}/edit`
 
-  const editFeed = async (newDetails) => {
+  const showError = (message) => {
+    if (useNotification) {
+      Notification.error({ title: message })
+    } else {
+      Message.error(message)
+    }
+  }
+
+  // Asked for right away: browsers only show the prompt after a user action.
+  const handleNotifyChange = async (checked) => {
+    if (checked && !(await requestNotificationPermission())) {
+      feedForm.setFieldValue("notify", false)
+      showError(polyglot.t("notifications.permission_denied"))
+    }
+  }
+
+  const editFeed = async (newDetails, notify) => {
     try {
       const data = await updateFeed(feedId, newDetails)
       setFeedsData((feeds) =>
         feeds.map((feed) => (feed.id === feedId ? { ...feed, ...data } : feed)),
       )
+
+      setFeedNotificationEnabled(feedId, !!notify)
 
       const successMessage = polyglot.t("feed_table.update_feed_success")
 
@@ -49,13 +73,7 @@ const EditFeedModal = ({
     } catch (error) {
       console.error("Failed to update feed:", error)
 
-      const errorMessage = polyglot.t("feed_table.update_feed_error")
-
-      if (useNotification) {
-        Notification.error({ title: errorMessage })
-      } else {
-        Message.error(errorMessage)
-      }
+      showError(polyglot.t("feed_table.update_feed_error"))
     }
   }
 
@@ -85,15 +103,9 @@ const EditFeedModal = ({
     }
 
     if (newDetails.feedUrl) {
-      await editFeed(newDetails)
+      await editFeed(newDetails, values.notify)
     } else {
-      const errorMessage = polyglot.t("feed_table.modal_edit_feed_submit_error")
-
-      if (useNotification) {
-        Notification.error({ title: errorMessage })
-      } else {
-        Message.error(errorMessage)
-      }
+      showError(polyglot.t("feed_table.modal_edit_feed_submit_error"))
     }
   }
 
@@ -184,6 +196,20 @@ const EditFeedModal = ({
           triggerPropName="checked"
         >
           <Switch />
+        </Form.Item>
+
+        <Form.Item
+          field="notify"
+          label={polyglot.t("notifications.feed_label")}
+          rules={[{ type: "boolean" }]}
+          triggerPropName="checked"
+          tooltip={
+            <div>
+              {polyglot.t(canNotify ? "notifications.feed_tooltip" : "notifications.unsupported")}
+            </div>
+          }
+        >
+          <Switch disabled={!canNotify} onChange={handleNotifyChange} />
         </Form.Item>
       </Form>
       <Link className="app-modal-footnote" href={minifluxEditUrl} target="_blank">

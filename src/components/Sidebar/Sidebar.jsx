@@ -52,6 +52,7 @@ import {
   setUnreadInfo,
   unreadTotalState,
 } from "@/store/dataState"
+import { areFeedNotificationsOn } from "@/store/feedNotificationsState"
 import { settingsState, updateSettings } from "@/store/settingsState"
 import {
   expandedCategoriesState,
@@ -593,6 +594,7 @@ const Sidebar = ({ dismissUpdate, hasUpdate, remoteBuildInfo }) => {
       hidden: feed.hide_globally,
       disabled: feed.disabled,
       crawler: feed.crawler,
+      notify: areFeedNotificationsOn(feed.id),
     })
   }
 

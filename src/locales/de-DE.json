@@ -610,5 +610,17 @@
     "refresh": "Aktualisieren",
     "error_network": "Netzwerkfehler: %{message}",
     "error_http": "Serverfehler: HTTP %{status} %{statusText}"
+  },
+  "notifications": {
+    "title": "Benachrichtigungen",
+    "feed_label": "Über neue Einträge benachrichtigen",
+    "feed_tooltip": "Zeigt eine Browser-Benachrichtigung an, wenn dieser Feed neue Einträge hat. Gilt nur für diesen Browser und solange ReloadedFlux geöffnet ist",
+    "interval_label": "Auf neue Einträge prüfen alle",
+    "interval_description": "Wie oft in Feeds mit aktivierten Benachrichtigungen nach neuen Einträgen gesucht wird, solange ReloadedFlux geöffnet ist. Aktivieren kannst du sie im Bearbeitungsdialog eines Feeds.",
+    "minutes_suffix": "Min.",
+    "unsupported": "Für Benachrichtigungen muss ReloadedFlux über HTTPS und in einem Browser geöffnet sein, der sie unterstützt.",
+    "permission_denied": "Benachrichtigungen sind für diese Website nicht erlaubt. Erlaube sie in den Website-Einstellungen deines Browsers und versuche es erneut.",
+    "new_entries": "%{feed}: %{count} neue Einträge",
+    "more_entries": "+%{count} weitere"
   }
 }

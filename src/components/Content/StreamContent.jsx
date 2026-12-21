@@ -124,22 +124,27 @@ const StreamContent = ({ info, getEntries, markAllAsRead }) => {
     [revealStreamCard, scrollSelectedCardIntoView],
   )
 
-  const focusFirstStreamCard = useCallback(() => {
-    const firstEntry = filteredEntriesState.get()[0]
-    if (!firstEntry) {
-      flushPendingMarkAsRead()
-      setActiveContent(null)
-      return
-    }
+  // Focuses the first card, or the requested entry's when the list has it.
+  const focusInitialStreamCard = useCallback(
+    (entryId) => {
+      const filteredEntries = filteredEntriesState.get()
+      const target = filteredEntries[getFilteredEntryIndex(entryId)] ?? filteredEntries[0]
+      if (!target) {
+        flushPendingMarkAsRead()
+        setActiveContent(null)
+        return
+      }
 
-    setActiveContent(firstEntry)
-    scheduleMarkAsRead(firstEntry)
-    focusStreamCard(firstEntry.id)
-  }, [flushPendingMarkAsRead, focusStreamCard, scheduleMarkAsRead])
+      setActiveContent(target)
+      scheduleMarkAsRead(target)
+      focusStreamCard(target.id)
+    },
+    [flushPendingMarkAsRead, focusStreamCard, scheduleMarkAsRead],
+  )
 
   const fetchArticleListOnly = useCallback(
     async (options = {}) => {
-      const { focusFirstInStream = false } = options
+      const { focusEntryId = null, focusFirstInStream = false } = options
       if (!isAppDataReady) {
         await fetchAppData()
       }
@@ -148,7 +153,7 @@ const StreamContent = ({ info, getEntries, markAllAsRead }) => {
       }
       await fetchArticleList(getEntries)
       if (focusFirstInStream) {
-        focusFirstStreamCard()
+        focusInitialStreamCard(focusEntryId)
       }
     },
     [
@@ -156,14 +161,14 @@ const StreamContent = ({ info, getEntries, markAllAsRead }) => {
       fetchArticleList,
       getEntries,
       fetchAppData,
-      focusFirstStreamCard,
+      focusInitialStreamCard,
       resetStreamScrollPosition,
     ],
   )
 
   const fetchArticleListWithRelatedData = useCallback(
     async (options = {}) => {
-      const { focusFirstInStream = false } = options
+      const { focusEntryId = null, focusFirstInStream = false } = options
       const needsAppData = !isAppDataReady
 
       if (!isAppDataReady) {
@@ -178,7 +183,7 @@ const StreamContent = ({ info, getEntries, markAllAsRead }) => {
         await fetchFeedRelatedData()
       }
       if (focusFirstInStream) {
-        focusFirstStreamCard()
+        focusInitialStreamCard(focusEntryId)
       }
     },
     [
@@ -187,7 +192,7 @@ const StreamContent = ({ info, getEntries, markAllAsRead }) => {
       fetchArticleList,
       getEntries,
       fetchFeedRelatedData,
-      focusFirstStreamCard,
+      focusInitialStreamCard,
       resetStreamScrollPosition,
     ],
   )
@@ -208,7 +213,7 @@ const StreamContent = ({ info, getEntries, markAllAsRead }) => {
   useEffect(() => {
     const handler = (e) => {
       try {
-        const { from, id } = e.detail || {}
+        const { entryId: focusEntryId, from, id } = e.detail || {}
         if (!from) {
           return
         }
@@ -216,9 +221,9 @@ const StreamContent = ({ info, getEntries, markAllAsRead }) => {
         if (String(info.from) === String(from) && String(info.id) === String(id)) {
           const fullRefreshTargets = ["category", "feed", "all", "today", "starred", "history"]
           if (fullRefreshTargets.includes(String(info.from))) {
-            fetchArticleListWithRelatedData({ focusFirstInStream: true })
+            fetchArticleListWithRelatedData({ focusEntryId, focusFirstInStream: true })
           } else {
-            fetchArticleListOnly({ focusFirstInStream: true })
+            fetchArticleListOnly({ focusEntryId, focusFirstInStream: true })
           }
         }
       } catch (error) {
@@ -333,10 +338,15 @@ const StreamContent = ({ info, getEntries, markAllAsRead }) => {
     setInfoId(info.id)
     setActiveContent(null)
     autoFocusedEntryRef.current = null
+
+    const options = {
+      focusEntryId: extractEntryIdFromPath(globalThis.location.pathname),
+      focusFirstInStream: true,
+    }
     if (info.from === "category") {
-      fetchArticleListWithRelatedDataRef.current?.({ focusFirstInStream: true })
+      fetchArticleListWithRelatedDataRef.current?.(options)
     } else {
-      fetchArticleListOnlyRef.current?.({ focusFirstInStream: true })
+      fetchArticleListOnlyRef.current?.(options)
     }
   }, [info])
 

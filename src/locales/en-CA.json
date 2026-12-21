@@ -610,5 +610,17 @@
     "refresh": "Refresh",
     "error_network": "Network error: %{message}",
     "error_http": "Server error: HTTP %{status} %{statusText}"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "feed_label": "Notify about new entries",
+    "feed_tooltip": "Shows a browser notification when this feed has new entries. Applies to this browser only, while ReloadedFlux is open",
+    "interval_label": "Check for new entries every",
+    "interval_description": "How often to look for new entries in feeds with notifications turned on, while ReloadedFlux is open. Turn them on in a feed's edit dialog.",
+    "minutes_suffix": "min",
+    "unsupported": "Notifications need ReloadedFlux to be opened over HTTPS, in a browser that supports them.",
+    "permission_denied": "Notifications are not allowed for this site. Allow them in your browser's site settings and try again.",
+    "new_entries": "%{feed}: %{count} new entries",
+    "more_entries": "+%{count} more"
   }
 }

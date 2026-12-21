@@ -47,6 +47,9 @@ export default defineConfig({
       devOptions: {
         enabled: false,
       },
+      workbox: {
+        importScripts: ["notification-click.js"],
+      },
     }),
   ],
   resolve: {

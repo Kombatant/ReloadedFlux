@@ -9,6 +9,7 @@ import Main from "./components/Main/Main"
 import Sidebar from "./components/Sidebar/Sidebar"
 import AppConfigProvider from "./components/ui/AppConfigProvider"
 import useFeedIconsSync from "./hooks/useFeedIconsSync"
+import useFeedNotifications from "./hooks/useFeedNotifications"
 import useLanguage, { polyglotState } from "./hooks/useLanguage"
 import useScreenWidth from "./hooks/useScreenWidth"
 import useTheme from "./hooks/useTheme"
@@ -23,6 +24,7 @@ const App = () => {
   useLanguage()
   useTheme()
   useFeedIconsSync()
+  useFeedNotifications()
 
   const { hasUpdate, dismissUpdate, remoteBuildInfo } = useVersionCheck()
 

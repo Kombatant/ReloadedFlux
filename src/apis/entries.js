@@ -190,3 +190,36 @@ export const getFeedEntries = async (feedId, status = null, starred = false, fil
 
   return apiClient.get(buildEntriesUrl(baseParams, extraParams))
 }
+
+const ENTRIES_AFTER_PAGE_SIZE = 100
+
+const getEntriesById = async (params) => {
+  const { entries } = await apiClient(`/v1/entries?${new URLSearchParams(params)}`, {
+    method: "GET",
+    background: true,
+  })
+  return entries ?? []
+}
+
+export const getLatestEntryId = async () => {
+  const [entry] = await getEntriesById({ order: "id", direction: "desc", limit: 1 })
+  return entry?.id ?? 0
+}
+
+/** Every entry added after the given one, oldest first, whatever its feed or status. */
+export const getEntriesAfter = async (entryId) => {
+  const entries = []
+  let page
+
+  do {
+    page = await getEntriesById({
+      order: "id",
+      direction: "asc",
+      limit: ENTRIES_AFTER_PAGE_SIZE,
+      after_entry_id: entries.at(-1)?.id ?? entryId,
+    })
+    entries.push(...page)
+  } while (page.length === ENTRIES_AFTER_PAGE_SIZE)
+
+  return entries
+}

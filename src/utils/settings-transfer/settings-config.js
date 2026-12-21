@@ -170,6 +170,7 @@ export const createDefaultSettings = (language = "en-CA") => ({
   markReadBy: "view",
   markReadAfterSeconds: 3,
   markReadOnScroll: false,
+  notificationCheckMinutes: 5,
   orderBy: "created_at",
   orderDirection: "desc",
   pageSize: 100,
@@ -286,6 +287,13 @@ export const sanitizeSettings = (value, defaultSettings = createDefaultSettings(
     defaultSettings.markReadAfterSeconds,
     1,
     5,
+    { round: true },
+  )
+  sanitizedSettings.notificationCheckMinutes = sanitizeBoundedNumber(
+    storedValue.notificationCheckMinutes,
+    defaultSettings.notificationCheckMinutes,
+    1,
+    60,
     { round: true },
   )
   sanitizedSettings.pageSize = sanitizePositiveInteger(

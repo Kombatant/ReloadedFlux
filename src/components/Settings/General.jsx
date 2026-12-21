@@ -1,4 +1,4 @@
-import { Button, Select } from "@arco-design/web-react"
+import { Button, InputNumber, Select } from "@arco-design/web-react"
 import { IconDownload, IconRefresh, IconUpload } from "@arco-design/web-react/icon"
 import { useStore } from "@nanostores/react"
 import { useRef, useState } from "react"
@@ -12,6 +12,7 @@ import {
   updateSettings,
 } from "@/store/settingsState"
 import { replaceExpandedCategories } from "@/store/sidebarState"
+import { areNotificationsSupported } from "@/utils/browser-notifications"
 import confirmAction from "@/utils/confirm"
 import { Notification } from "@/utils/feedback"
 import { downloadFile, readFileAsText } from "@/utils/file"
@@ -34,10 +35,11 @@ const languageOptions = [
 ]
 
 const General = () => {
-  const { homePage, language } = useStore(settingsState)
+  const { homePage, language, notificationCheckMinutes } = useStore(settingsState)
   const { polyglot } = useStore(polyglotState)
   const [importingSettings, setImportingSettings] = useState(false)
   const importInputRef = useRef(null)
+  const canNotify = areNotificationsSupported()
 
   const homePageOptions = [
     { label: polyglot.t("settings.default_home_page_option_all"), value: "all" },
@@ -155,6 +157,30 @@ const General = () => {
               </Select.Option>
             ))}
           </Select>
+        </SettingItem>
+      </SettingsSection>
+
+      <SettingsSection title={polyglot.t("notifications.title")}>
+        <SettingItem
+          description={polyglot.t("notifications.interval_description")}
+          disabled={!canNotify}
+          disabledReason={polyglot.t("notifications.unsupported")}
+          title={polyglot.t("notifications.interval_label")}
+        >
+          <InputNumber
+            className="input-select"
+            disabled={!canNotify}
+            max={60}
+            min={1}
+            step={1}
+            suffix={polyglot.t("notifications.minutes_suffix")}
+            value={notificationCheckMinutes}
+            onChange={(value) =>
+              updateSettings({
+                notificationCheckMinutes: typeof value === "number" ? value : 5,
+              })
+            }
+          />
         </SettingItem>
       </SettingsSection>
 

@@ -27,16 +27,24 @@ const createApiClient = () => {
         ? { "X-Auth-Token": token }
         : { Authorization: `Basic ${btoa(`${username}:${password}`)}` }
     },
-    onResponse({ _request, _options, _response }) {
+    onResponse({ options }) {
+      if (options.background) {
+        return
+      }
       // 请求成功，说明服务器可达，清除离线状态
       setServerUnreachable(false)
     },
-    onRequestError({ _request, _options, error }) {
+    onRequestError({ options, error }) {
+      // Unattended checks (feed notifications) must not raise or clear the
+      // full-screen connection overlay, e.g. while a laptop wakes up offline.
+      if (options.background) {
+        return
+      }
       // 网络层错误（连接失败/超时/DNS），视为服务器不可达
       setServerUnreachable(true, { status: null, message: error?.message ?? "" })
       console.error("Request error:", error)
     },
-    async onResponseError({ _request, response, _options }) {
+    async onResponseError({ response, options }) {
       const statusCode = response.status
       if (statusCode === 401) {
         localStorage.removeItem("auth")
@@ -46,7 +54,7 @@ const createApiClient = () => {
       // Miniflux answering, often to relay a failure from a third-party site
       // (fetch-content, discover, create/refresh feed), so the caller's own
       // error handling covers it.
-      if (GATEWAY_ERROR_STATUSES.has(statusCode)) {
+      if (!options.background && GATEWAY_ERROR_STATUSES.has(statusCode)) {
         setServerUnreachable(true, {
           status: statusCode,
           statusText: GATEWAY_ERROR_STATUSES.get(statusCode),

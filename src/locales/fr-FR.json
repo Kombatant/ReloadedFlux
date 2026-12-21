@@ -610,5 +610,17 @@
     "refresh": "Actualiser",
     "error_network": "Erreur réseau : %{message}",
     "error_http": "Erreur du serveur : HTTP %{status} %{statusText}"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "feed_label": "Notifier les nouveaux articles",
+    "feed_tooltip": "Affiche une notification du navigateur lorsque ce flux contient de nouveaux articles. S'applique uniquement à ce navigateur, tant que ReloadedFlux est ouvert",
+    "interval_label": "Rechercher de nouveaux articles toutes les",
+    "interval_description": "Fréquence de recherche de nouveaux articles dans les flux dont les notifications sont activées, tant que ReloadedFlux est ouvert. Activez-les dans la fenêtre de modification d'un flux.",
+    "minutes_suffix": "min",
+    "unsupported": "Les notifications nécessitent d'ouvrir ReloadedFlux en HTTPS, dans un navigateur compatible.",
+    "permission_denied": "Les notifications ne sont pas autorisées pour ce site. Autorisez-les dans les paramètres du site de votre navigateur, puis réessayez.",
+    "new_entries": "%{feed} : %{count} nouveaux articles",
+    "more_entries": "+%{count} autres"
   }
 }

@@ -26,6 +26,7 @@ test("sanitizeSettings clamps numeric values and falls back on invalid enums", (
       entryListWidth: 1000,
       fontSize: 5,
       markReadAfterSeconds: 0,
+      notificationCheckMinutes: 0,
       pageSize: 0,
       swipeSensitivity: -1,
       layoutMode: "grid",
@@ -40,6 +41,7 @@ test("sanitizeSettings clamps numeric values and falls back on invalid enums", (
   assert.equal(sanitizedSettings.entryListWidth, 900)
   assert.equal(sanitizedSettings.fontSize, 1.25)
   assert.equal(sanitizedSettings.markReadAfterSeconds, 1)
+  assert.equal(sanitizedSettings.notificationCheckMinutes, 1)
   assert.equal(sanitizedSettings.pageSize, defaults.pageSize)
   assert.equal(sanitizedSettings.swipeSensitivity, 0.5)
   assert.equal(sanitizedSettings.layoutMode, defaults.layoutMode)
