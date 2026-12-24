@@ -668,5 +668,13 @@
     "retry": "Reintentar",
     "retry_all": "Reintentar todos",
     "open_subscriptions": "Abrir en Suscripciones"
+  },
+  "swipe_hint": {
+    "next": "Siguiente",
+    "previous": "Anterior",
+    "first": "Primer artículo",
+    "last": "Último artículo",
+    "last_loaded": "Último artículo cargado",
+    "more": "Hay más en esta lista"
   }
 }

@@ -657,5 +657,13 @@
     "retry": "重试",
     "retry_all": "全部重试",
     "open_subscriptions": "在“订阅”中打开"
+  },
+  "swipe_hint": {
+    "next": "下一篇",
+    "previous": "上一篇",
+    "first": "第一篇文章",
+    "last": "最后一篇文章",
+    "last_loaded": "已加载的最后一篇文章",
+    "more": "此列表中还有更多文章"
   }
 }

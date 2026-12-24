@@ -1,0 +1,65 @@
+/* Takes no room itself; placed after the article so the card always clears the
+   action bar below, whatever its height. */
+.swipe-hint-anchor {
+  position: relative;
+  flex: 0 0 auto;
+  height: 0;
+  z-index: var(--z-overlay);
+  pointer-events: none;
+}
+
+.swipe-hint {
+  position: absolute;
+  right: 0;
+  bottom: var(--space-3);
+  left: 0;
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  box-sizing: border-box;
+  width: min(420px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid rgb(var(--primary-6));
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-popup);
+  box-shadow: var(--elev-2);
+  color: var(--color-text-1);
+}
+
+.swipe-hint--end {
+  border-color: var(--surface-popup-border);
+  text-align: center;
+}
+
+.swipe-hint-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.swipe-hint-label {
+  overflow: hidden;
+  color: rgb(var(--primary-6));
+  font-size: var(--font-size-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.swipe-hint--end .swipe-hint-label {
+  color: var(--color-text-3);
+}
+
+.swipe-hint-title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.swipe-hint-arrow {
+  flex: 0 0 auto;
+  color: rgb(var(--primary-6));
+  font-size: 18px;
+}

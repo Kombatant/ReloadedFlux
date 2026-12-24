@@ -1,7 +1,5 @@
 import { Button } from "@arco-design/web-react"
-import { IconLeft, IconRight } from "@arco-design/web-react/icon"
 import { useStore } from "@nanostores/react"
-import { AnimatePresence } from "framer-motion"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { useLocation, useParams } from "react-router"
 import { useSwipeable } from "react-swipeable"
@@ -13,7 +11,6 @@ import ArticleList from "@/components/Article/ArticleList"
 import ContentToolbar from "@/components/Article/ContentToolbar"
 import ReloadedFluxIcon from "@/components/icons/ReloadedFluxIcon"
 import EmptyState from "@/components/ui/EmptyState"
-import FadeTransition from "@/components/ui/FadeTransition"
 import useAppData from "@/hooks/useAppData"
 import useArticleList from "@/hooks/useArticleList"
 import useClassicHotkeys from "@/hooks/useClassicHotkeys"
@@ -39,6 +36,7 @@ import { Notification } from "@/utils/feedback"
 import { parseCoverImage } from "@/utils/images"
 import { extractEntryIdFromPath } from "@/utils/url"
 
+import SwipeHint from "./SwipeHint"
 import ViewBriefing from "./ViewBriefing"
 
 import "./Content.css"
@@ -59,8 +57,8 @@ const ClassicContent = ({ info, getEntries, markAllAsRead }) => {
   const { polyglot } = useStore(polyglotState)
   const duplicateHotkeys = useStore(duplicateHotkeysState)
 
-  const [isSwipingLeft, setIsSwipingLeft] = useState(false)
-  const [isSwipingRight, setIsSwipingRight] = useState(false)
+  // Where the swipe under way would lead: "next", "prev" or null.
+  const [swipeDirection, setSwipeDirection] = useState(null)
   const cardsRef = useRef(null)
   const classicVirtualizerRef = useRef(null)
 
@@ -212,13 +210,11 @@ const ClassicContent = ({ info, getEntries, markAllAsRead }) => {
   )
 
   const handleSwiping = (eventData) => {
-    setIsSwipingLeft(eventData.dir === "Left")
-    setIsSwipingRight(eventData.dir === "Right")
+    setSwipeDirection({ Left: "next", Right: "prev" }[eventData.dir] ?? null)
   }
 
   const handleSwiped = () => {
-    setIsSwipingLeft(false)
-    setIsSwipingRight(false)
+    setSwipeDirection(null)
   }
 
   const handleSwipeLeft = useCallback(() => navigateToNextArticle(), [navigateToNextArticle])
@@ -474,25 +470,8 @@ const ClassicContent = ({ info, getEntries, markAllAsRead }) => {
           {...handlers}
         >
           {!isBelowMedium && <ActionButtons />}
-          {isArticleLoading ? (
-            <div style={{ flex: 1 }} />
-          ) : (
-            <>
-              <AnimatePresence>
-                {isSwipingRight && (
-                  <FadeTransition key="swipe-hint-left" className="swipe-hint left">
-                    <IconLeft />
-                  </FadeTransition>
-                )}
-                {isSwipingLeft && (
-                  <FadeTransition key="swipe-hint-right" className="swipe-hint right">
-                    <IconRight />
-                  </FadeTransition>
-                )}
-              </AnimatePresence>
-              <ArticleDetail ref={entryDetailRef} />
-            </>
-          )}
+          {isArticleLoading ? <div style={{ flex: 1 }} /> : <ArticleDetail ref={entryDetailRef} />}
+          <SwipeHint direction={swipeDirection} />
           {isBelowMedium && <ActionButtons />}
         </div>
       ) : (

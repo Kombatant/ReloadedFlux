@@ -654,5 +654,13 @@
     "retry": "Retry",
     "retry_all": "Retry all",
     "open_subscriptions": "Open in Subscriptions"
+  },
+  "swipe_hint": {
+    "next": "Next",
+    "previous": "Previous",
+    "first": "First article",
+    "last": "Last article",
+    "last_loaded": "Last loaded article",
+    "more": "There are more in this list"
   }
 }

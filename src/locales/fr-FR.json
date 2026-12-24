@@ -654,5 +654,13 @@
     "retry": "Réessayer",
     "retry_all": "Tout réessayer",
     "open_subscriptions": "Ouvrir dans Abonnements"
+  },
+  "swipe_hint": {
+    "next": "Suivant",
+    "previous": "Précédent",
+    "first": "Premier article",
+    "last": "Dernier article",
+    "last_loaded": "Dernier article chargé",
+    "more": "Cette liste en contient d’autres"
   }
 }
