@@ -94,6 +94,71 @@ body[arco-theme="dark"] .item-count-feed {
   width: 50%;
 }
 
+/* "⋯" row menu (RowActions.jsx). It sits over the unread count's slot, so
+   swapping the two never changes the row's width. Kept in the layout while
+   hidden so Tab can reach it. */
+.category-title {
+  position: relative;
+}
+
+.sidebar-row-actions {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: flex;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.sidebar-row-actions .app-icon-button.arco-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+}
+
+.sidebar-row-actions.is-open,
+.sidebar-row-actions:has(:focus-visible) {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+:is(.category-title, .feed-menu-item):has(.is-open, .sidebar-row-actions :focus-visible)
+  :is(.unread-count, .item-count) {
+  visibility: hidden;
+}
+
+/* Rows without a count give the title their full width; make room for the button. */
+:is(.category-title, .feed-menu-item):has(.is-open, .sidebar-row-actions :focus-visible)
+  :is(.category-title-label, .feed-title) {
+  max-width: calc(100% - 28px);
+}
+
+@media (any-hover: hover) {
+  :is(.category-title, .feed-menu-item):hover .sidebar-row-actions {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  :is(.category-title, .feed-menu-item):hover :is(.unread-count, .item-count) {
+    visibility: hidden;
+  }
+
+  :is(.category-title, .feed-menu-item):hover :is(.category-title-label, .feed-title) {
+    max-width: calc(100% - 28px);
+  }
+}
+
+/* Touch opens the menu with a long-press, which must not select the title or
+   raise the browser's own callout instead. */
+@media (any-hover: none) {
+  .category-title,
+  .feed-menu-item {
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+}
+
 .menu-header {
   display: flex;
   align-items: center;

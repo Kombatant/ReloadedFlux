@@ -43,6 +43,7 @@ import useAppData from "@/hooks/useAppData"
 import useCategoryOperations from "@/hooks/useCategoryOperations"
 import { useFeedOperations } from "@/hooks/useFeedOperations"
 import { polyglotState } from "@/hooks/useLanguage"
+import useLongPressMenu from "@/hooks/useLongPressMenu"
 import useScreenWidth from "@/hooks/useScreenWidth"
 import { contentState, setActiveContent, setEntries } from "@/store/contentState"
 import {
@@ -66,6 +67,7 @@ import buildInfo from "@/version-info.json"
 
 import AddFeed from "./AddFeed"
 import Profile from "./Profile"
+import RowActions from "./RowActions"
 
 import "./Sidebar.css"
 
@@ -87,6 +89,7 @@ const CategoryTitle = ({
 
   const { isBelowMedium } = useScreenWidth()
   const { polyglot } = useStore(polyglotState)
+  const longPressHandlers = useLongPressMenu()
 
   const navigate = useNavigate()
 
@@ -107,44 +110,42 @@ const CategoryTitle = ({
 
   const canDelete = !feedsGroupedById[category.id] || feedsGroupedById[category.id].length === 0
 
+  const droplist = (
+    <AppMenu>
+      <MenuItem key="edit-category" onClick={() => onEditCategory(category)}>
+        <AppMenuItemContent icon={<IconEdit />}>
+          {polyglot.t("sidebar.context_menu.edit_category")}
+        </AppMenuItemContent>
+      </MenuItem>
+
+      <MenuItem key="refresh-category" onClick={() => onRefreshCategory(category)}>
+        <AppMenuItemContent icon={<IconRefresh />}>
+          {polyglot.t("sidebar.context_menu.refresh_category")}
+        </AppMenuItemContent>
+      </MenuItem>
+
+      <MenuItem key="mark-all-as-read" onClick={() => onMarkAllAsRead(category)}>
+        <AppMenuItemContent icon={<IconMinusCircle />}>
+          {polyglot.t("sidebar.context_menu.mark_all_as_read")}
+        </AppMenuItemContent>
+      </MenuItem>
+
+      {canDelete && (
+        <>
+          <AppMenuDivider />
+
+          <MenuItem key="delete-category" onClick={() => onDeleteCategory(category)}>
+            <AppMenuItemContent danger icon={<IconDelete />}>
+              {polyglot.t("sidebar.context_menu.delete_category")}
+            </AppMenuItemContent>
+          </MenuItem>
+        </>
+      )}
+    </AppMenu>
+  )
+
   return (
-    <Dropdown
-      position="bl"
-      trigger="contextMenu"
-      droplist={
-        <AppMenu>
-          <MenuItem key="edit-category" onClick={() => onEditCategory(category)}>
-            <AppMenuItemContent icon={<IconEdit />}>
-              {polyglot.t("sidebar.context_menu.edit_category")}
-            </AppMenuItemContent>
-          </MenuItem>
-
-          <MenuItem key="refresh-category" onClick={() => onRefreshCategory(category)}>
-            <AppMenuItemContent icon={<IconRefresh />}>
-              {polyglot.t("sidebar.context_menu.refresh_category")}
-            </AppMenuItemContent>
-          </MenuItem>
-
-          <MenuItem key="mark-all-as-read" onClick={() => onMarkAllAsRead(category)}>
-            <AppMenuItemContent icon={<IconMinusCircle />}>
-              {polyglot.t("sidebar.context_menu.mark_all_as_read")}
-            </AppMenuItemContent>
-          </MenuItem>
-
-          {canDelete && (
-            <>
-              <AppMenuDivider />
-
-              <MenuItem key="delete-category" onClick={() => onDeleteCategory(category)}>
-                <AppMenuItemContent danger icon={<IconDelete />}>
-                  {polyglot.t("sidebar.context_menu.delete_category")}
-                </AppMenuItemContent>
-              </MenuItem>
-            </>
-          )}
-        </AppMenu>
-      }
-    >
+    <Dropdown droplist={droplist} position="bl" trigger="contextMenu">
       <div
         role="button"
         style={{ cursor: "pointer" }}
@@ -161,6 +162,7 @@ const CategoryTitle = ({
             handleNavigation()
           }
         }}
+        {...longPressHandlers}
       >
         <Typography.Ellipsis
           className="category-title-label"
@@ -175,6 +177,7 @@ const CategoryTitle = ({
             {unreadCount}
           </Typography.Ellipsis>
         )}
+        <RowActions droplist={droplist} />
       </div>
     </Dropdown>
   )
@@ -268,6 +271,7 @@ const FeedMenuItem = ({ feed, onEditFeed, onRefreshFeed, onMarkAllAsRead, onDele
   const { polyglot } = useStore(polyglotState)
 
   const { isBelowMedium } = useScreenWidth()
+  const longPressHandlers = useLongPressMenu()
 
   const navigate = useNavigate()
   const location = useLocation()
@@ -277,44 +281,42 @@ const FeedMenuItem = ({ feed, onEditFeed, onRefreshFeed, onMarkAllAsRead, onDele
   const errorLabel =
     hasError && polyglot.t("sidebar.feed_error_tooltip", { smart_count: feed.parsing_error_count })
 
+  const droplist = (
+    <AppMenu>
+      <MenuItem key="edit-feed" onClick={() => onEditFeed(feed)}>
+        <AppMenuItemContent icon={<IconEdit />}>
+          {polyglot.t("sidebar.context_menu.edit_feed")}
+        </AppMenuItemContent>
+      </MenuItem>
+
+      <MenuItem key="refresh-feed" onClick={() => onRefreshFeed(feed)}>
+        <AppMenuItemContent icon={<IconRefresh />}>
+          {polyglot.t("sidebar.context_menu.refresh_feed")}
+        </AppMenuItemContent>
+      </MenuItem>
+
+      <MenuItem key="mark-all-as-read" onClick={() => onMarkAllAsRead(feed)}>
+        <AppMenuItemContent icon={<IconMinusCircle />}>
+          {polyglot.t("sidebar.context_menu.mark_all_as_read")}
+        </AppMenuItemContent>
+      </MenuItem>
+
+      <AppMenuDivider />
+
+      <MenuItem key="delete-feed" onClick={() => onDeleteFeed(feed)}>
+        <AppMenuItemContent danger icon={<IconDelete />}>
+          {polyglot.t("sidebar.context_menu.delete_feed")}
+        </AppMenuItemContent>
+      </MenuItem>
+    </AppMenu>
+  )
+
   return (
-    <Dropdown
-      position="bl"
-      trigger="contextMenu"
-      droplist={
-        <AppMenu>
-          <MenuItem key="edit-feed" onClick={() => onEditFeed(feed)}>
-            <AppMenuItemContent icon={<IconEdit />}>
-              {polyglot.t("sidebar.context_menu.edit_feed")}
-            </AppMenuItemContent>
-          </MenuItem>
-
-          <MenuItem key="refresh-feed" onClick={() => onRefreshFeed(feed)}>
-            <AppMenuItemContent icon={<IconRefresh />}>
-              {polyglot.t("sidebar.context_menu.refresh_feed")}
-            </AppMenuItemContent>
-          </MenuItem>
-
-          <MenuItem key="mark-all-as-read" onClick={() => onMarkAllAsRead(feed)}>
-            <AppMenuItemContent icon={<IconMinusCircle />}>
-              {polyglot.t("sidebar.context_menu.mark_all_as_read")}
-            </AppMenuItemContent>
-          </MenuItem>
-
-          <AppMenuDivider />
-
-          <MenuItem key="delete-feed" onClick={() => onDeleteFeed(feed)}>
-            <AppMenuItemContent danger icon={<IconDelete />}>
-              {polyglot.t("sidebar.context_menu.delete_feed")}
-            </AppMenuItemContent>
-          </MenuItem>
-        </AppMenu>
-      }
-    >
-      <div>
+    <Dropdown droplist={droplist} position="bl" trigger="contextMenu">
+      <div {...longPressHandlers}>
         <MenuItem
           key={`/feed/${feed.id}`}
-          className={classNames({ "arco-menu-selected": isSelected })}
+          className={classNames("feed-menu-item", { "arco-menu-selected": isSelected })}
           style={{ position: "relative", overflow: "hidden" }}
           onClick={(e) => {
             e.stopPropagation()
@@ -371,6 +373,7 @@ const FeedMenuItem = ({ feed, onEditFeed, onRefreshFeed, onMarkAllAsRead, onDele
                 {feed.unreadCount}
               </Typography.Ellipsis>
             )}
+            <RowActions droplist={droplist} />
           </div>
         </MenuItem>
       </div>
