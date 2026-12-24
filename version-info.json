@@ -1,7 +1,7 @@
 {
-  "buildVersion": "20261221.01",
-  "buildDate": "2026-12-21",
-  "buildSequence": 1,
+  "buildVersion": "20261224.00",
+  "buildDate": "2026-12-24",
+  "buildSequence": 0,
   "channel": "main",
   "gitBranch": "main",
   "gitHash": "3da6b129",
