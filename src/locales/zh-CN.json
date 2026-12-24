@@ -647,5 +647,15 @@
     "permission_denied": "此网站未被允许发送通知。请在浏览器的网站设置中允许通知，然后重试。",
     "new_entries": "%{feed}：%{count} 篇新文章",
     "more_entries": "还有 %{count} 篇"
+  },
+  "feed_health": {
+    "title": "需要处理",
+    "failing": "%{smart_count} 个订阅源更新失败",
+    "hint": "多次出错后，Miniflux 可能会停止检查该订阅源，直到您重试。",
+    "failed_checks": "%{smart_count} 次检查失败",
+    "last_checked": "上次检查：%{time}",
+    "retry": "重试",
+    "retry_all": "全部重试",
+    "open_subscriptions": "在“订阅”中打开"
   }
 }

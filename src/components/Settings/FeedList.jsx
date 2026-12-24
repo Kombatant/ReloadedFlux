@@ -30,7 +30,6 @@ import { generateRelativeTime } from "@/utils/date"
 import { Message } from "@/utils/feedback"
 import { filterByQuery } from "@/utils/kmp"
 import createSetter from "@/utils/nanostores"
-import sleep from "@/utils/time"
 
 import "./FeedList.css"
 
@@ -76,7 +75,7 @@ const RefreshModal = ({ visible, setVisible }) => {
   const { polyglot } = useStore(polyglotState)
   const filteredFeeds = useStore(filteredFeedsState)
 
-  const { refreshSingleFeed } = useFeedOperations(false)
+  const { refreshFeedsInTurn } = useFeedOperations(false)
 
   const refreshAllFeeds = async () => {
     setVisible(false)
@@ -85,30 +84,7 @@ const RefreshModal = ({ visible, setVisible }) => {
 
   const refreshErrorFeeds = async () => {
     setVisible(false)
-    const feedsWithErrors = filteredFeeds.filter((feed) => feed.parsing_error_count > 0)
-    const messageId = "bulk-refresh-error-feeds"
-    Message.loading({
-      id: messageId,
-      duration: 0,
-      content: polyglot.t("feed_table.bulk_refresh_error_feeds_message"),
-    })
-
-    let successCount = 0
-    let failureCount = 0
-
-    for (const feed of feedsWithErrors) {
-      const isSuccessful = await refreshSingleFeed(feed, false)
-      isSuccessful ? successCount++ : failureCount++
-      await sleep(500)
-    }
-
-    Message.success({
-      id: messageId,
-      content: polyglot.t("feed_table.bulk_refresh_error_feeds_result", {
-        success: successCount,
-        failure: failureCount,
-      }),
-    })
+    await refreshFeedsInTurn(filteredFeeds.filter((feed) => feed.parsing_error_count > 0))
   }
 
   const closeModal = () => setVisible(false)

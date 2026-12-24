@@ -644,5 +644,15 @@
     "permission_denied": "Notifications are not allowed for this site. Allow them in your browser's site settings and try again.",
     "new_entries": "%{feed}: %{count} new entries",
     "more_entries": "+%{count} more"
+  },
+  "feed_health": {
+    "title": "Needs attention",
+    "failing": "%{smart_count} feed failing to update |||| %{smart_count} feeds failing to update",
+    "hint": "After repeated errors, Miniflux can stop checking a feed until you retry it.",
+    "failed_checks": "%{smart_count} failed check |||| %{smart_count} failed checks",
+    "last_checked": "last checked %{time}",
+    "retry": "Retry",
+    "retry_all": "Retry all",
+    "open_subscriptions": "Open in Subscriptions"
   }
 }

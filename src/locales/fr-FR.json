@@ -644,5 +644,15 @@
     "permission_denied": "Les notifications ne sont pas autorisées pour ce site. Autorisez-les dans les paramètres du site de votre navigateur, puis réessayez.",
     "new_entries": "%{feed} : %{count} nouveaux articles",
     "more_entries": "+%{count} autres"
+  },
+  "feed_health": {
+    "title": "À vérifier",
+    "failing": "%{smart_count} flux ne se met plus à jour |||| %{smart_count} flux ne se mettent plus à jour",
+    "hint": "Après plusieurs erreurs, Miniflux peut cesser de vérifier un flux jusqu’à ce que vous réessayiez.",
+    "failed_checks": "%{smart_count} vérification échouée |||| %{smart_count} vérifications échouées",
+    "last_checked": "dernière vérification %{time}",
+    "retry": "Réessayer",
+    "retry_all": "Tout réessayer",
+    "open_subscriptions": "Ouvrir dans Abonnements"
   }
 }

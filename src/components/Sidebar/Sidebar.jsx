@@ -48,6 +48,7 @@ import useScreenWidth from "@/hooks/useScreenWidth"
 import { contentState, setActiveContent, setEntries } from "@/store/contentState"
 import {
   dataState,
+  failingFeedsState,
   feedsGroupedByIdState,
   filteredCategoriesState,
   setUnreadInfo,
@@ -66,6 +67,7 @@ import { Notification } from "@/utils/feedback"
 import buildInfo from "@/version-info.json"
 
 import AddFeed from "./AddFeed"
+import FeedHealth, { CategoryFeedErrors } from "./FeedHealth"
 import Profile from "./Profile"
 import RowActions from "./RowActions"
 
@@ -86,6 +88,10 @@ const CategoryTitle = ({
     (acc, feed) => acc + feed.unreadCount,
     0,
   )
+
+  const failingCount = useStore(failingFeedsState).filter(
+    (feed) => feed.category.id === category.id,
+  ).length
 
   const { isBelowMedium } = useScreenWidth()
   const { polyglot } = useStore(polyglotState)
@@ -172,6 +178,7 @@ const CategoryTitle = ({
         >
           {category.title}
         </Typography.Ellipsis>
+        {failingCount > 0 && <CategoryFeedErrors count={failingCount} />}
         {unreadCount > 0 && (
           <Typography.Ellipsis className="unread-count" expandable={false}>
             {unreadCount}
@@ -510,7 +517,8 @@ const Sidebar = ({ dismissUpdate, hasUpdate, remoteBuildInfo }) => {
   const [categoryForm] = Form.useForm()
   const [feedForm] = Form.useForm()
 
-  const { refreshSingleFeed, handleDeleteFeed, markFeedAsRead } = useFeedOperations(true)
+  const { refreshSingleFeed, refreshFeedsInTurn, handleDeleteFeed, markFeedAsRead } =
+    useFeedOperations(true)
   const { handleDeleteCategory } = useCategoryOperations(true)
 
   const location = useLocation()
@@ -603,6 +611,11 @@ const Sidebar = ({ dismissUpdate, hasUpdate, remoteBuildInfo }) => {
 
   const handleRefreshFeed = async (feed) => {
     await refreshSingleFeed(feed)
+    await fetchCounters()
+  }
+
+  const handleRefreshFailingFeeds = async (feeds) => {
+    await refreshFeedsInTurn(feeds)
     await fetchCounters()
   }
 
@@ -710,6 +723,14 @@ const Sidebar = ({ dismissUpdate, hasUpdate, remoteBuildInfo }) => {
               </Collapse>
             )}
           </Menu>
+          {isCoreDataReady && (
+            <FeedHealth
+              onDeleteFeed={handleDeleteFeed}
+              onEditFeed={handleEditFeed}
+              onRefreshFeed={handleRefreshFeed}
+              onRefreshFeeds={handleRefreshFailingFeeds}
+            />
+          )}
         </SimpleBar>
       </div>
 

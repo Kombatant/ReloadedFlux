@@ -644,5 +644,15 @@
     "permission_denied": "Benachrichtigungen sind für diese Website nicht erlaubt. Erlaube sie in den Website-Einstellungen deines Browsers und versuche es erneut.",
     "new_entries": "%{feed}: %{count} neue Einträge",
     "more_entries": "+%{count} weitere"
+  },
+  "feed_health": {
+    "title": "Handlungsbedarf",
+    "failing": "%{smart_count} Feed wird nicht aktualisiert |||| %{smart_count} Feeds werden nicht aktualisiert",
+    "hint": "Nach wiederholten Fehlern prüft Miniflux einen Feed unter Umständen erst wieder, wenn du es erneut versuchst.",
+    "failed_checks": "%{smart_count} fehlgeschlagene Prüfung |||| %{smart_count} fehlgeschlagene Prüfungen",
+    "last_checked": "zuletzt geprüft %{time}",
+    "retry": "Erneut versuchen",
+    "retry_all": "Alle erneut versuchen",
+    "open_subscriptions": "In Abonnements öffnen"
   }
 }

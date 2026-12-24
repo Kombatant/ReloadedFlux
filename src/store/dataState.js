@@ -114,6 +114,13 @@ export const feedsGroupedByIdState = computed(filteredFeedsState, (filteredFeeds
   return groupedFeeds
 })
 
+// Disabled feeds are never checked, so an old error on one needs no action.
+export const failingFeedsState = computed(filteredFeedsState, (filteredFeeds) =>
+  filteredFeeds
+    .filter((feed) => !feed.disabled && feed.parsing_error_count > 0)
+    .toSorted((a, b) => b.parsing_error_count - a.parsing_error_count),
+)
+
 export const unreadTotalState = computed([dataState, filteredFeedsState], (data, filteredFeeds) => {
   const { unreadInfo } = data
   const filteredFeedIds = new Set(filteredFeeds.map((feed) => feed.id))

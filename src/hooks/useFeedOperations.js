@@ -7,6 +7,7 @@ import { setFeedNotificationEnabled } from "@/store/feedNotificationsState"
 import confirmAction from "@/utils/confirm"
 import { getUTCDate } from "@/utils/date"
 import { Message, Notification } from "@/utils/feedback"
+import sleep from "@/utils/time"
 
 export const updateFeedStatus = (feed, isSuccessful, targetFeedId = null) => {
   if (targetFeedId === null || targetFeedId === feed.id) {
@@ -78,6 +79,33 @@ export const useFeedOperations = (useNotification = false) => {
       displayMessage,
       useNotification,
     )
+  }
+
+  // One at a time with a pause between, so a long list does not hammer the server.
+  const refreshFeedsInTurn = async (feeds) => {
+    const messageId = "bulk-refresh-error-feeds"
+    Message.loading({
+      id: messageId,
+      duration: 0,
+      content: polyglot.t("feed_table.bulk_refresh_error_feeds_message"),
+    })
+
+    let successCount = 0
+    let failureCount = 0
+
+    for (const feed of feeds) {
+      const isSuccessful = await refreshSingleFeed(feed, false)
+      isSuccessful ? successCount++ : failureCount++
+      await sleep(500)
+    }
+
+    Message.success({
+      id: messageId,
+      content: polyglot.t("feed_table.bulk_refresh_error_feeds_result", {
+        success: successCount,
+        failure: failureCount,
+      }),
+    })
   }
 
   const deleteFeedDirectly = async (feed) => {
@@ -154,6 +182,7 @@ export const useFeedOperations = (useNotification = false) => {
 
   return {
     refreshSingleFeed,
+    refreshFeedsInTurn,
     deleteFeedDirectly,
     handleDeleteFeed,
     markFeedAsRead,
