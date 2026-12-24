@@ -117,6 +117,12 @@ body[arco-theme="dark"] .item-count-feed {
   border-radius: var(--radius-sm);
 }
 
+/* Feed rows are menu items, whose icons Arco gives a margin meant for a label. */
+.sidebar-container .sidebar-row-actions .app-icon-button .arco-icon.arco-icon-more {
+  display: block;
+  margin: 0 auto;
+}
+
 .sidebar-row-actions.is-open,
 .sidebar-row-actions:has(:focus-visible) {
   opacity: 1;
