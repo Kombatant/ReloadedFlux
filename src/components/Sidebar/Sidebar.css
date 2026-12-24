@@ -316,6 +316,12 @@ body:not([arco-theme="dark"])
   }
 }
 
+/* The category row reaches under the arrow and is positioned (for the "⋯"
+   button), so without this it covers the arrow and takes its clicks. */
+.sidebar-container .arco-collapse-item-icon-hover {
+  z-index: 1;
+}
+
 .sidebar-container .arco-icon-hover.arco-collapse-item-icon-hover::before {
   width: 32px;
   height: 32px;
