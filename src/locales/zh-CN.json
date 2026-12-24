@@ -215,6 +215,15 @@
     "start_reading": "开始阅读",
     "mark_older_read": "将三天前的文章标为已读"
   },
+  "text_settings": {
+    "title": "文字设置",
+    "size": "字号",
+    "width": "宽度",
+    "alignment": "对齐",
+    "font": "应用字体",
+    "saved_note": "对所有文章生效",
+    "more": "在外观设置中查看更多"
+  },
   "article_toc": {
     "tooltip": "目录大纲",
     "filter_headings": "筛选标题"

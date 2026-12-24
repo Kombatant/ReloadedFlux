@@ -1,0 +1,62 @@
+.text-settings-icon {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.text-settings-dropdown {
+  box-sizing: border-box;
+  width: min(350px, calc(100vw - 32px));
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--surface-popup-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-popup);
+  box-shadow: var(--elev-2);
+  color: var(--color-text-1);
+}
+
+/* Positions the font list, which opens inside the panel so that picking from
+   it does not count as a click outside. */
+.text-settings {
+  position: relative;
+}
+
+.text-settings-row {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: center;
+  min-height: 40px;
+}
+
+.text-settings-label {
+  overflow: hidden;
+  color: var(--color-text-2);
+  font-size: var(--font-size-sm);
+  text-overflow: ellipsis;
+}
+
+.text-settings-row .app-segment {
+  padding: 0 var(--space-1);
+}
+
+.text-settings-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  justify-content: space-between;
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border-2);
+  color: var(--color-text-3);
+  font-size: var(--font-size-xs);
+}
+
+.text-settings-footer .app-inline-action {
+  color: rgb(var(--primary-6));
+}
+
+.text-settings-drawer .arco-drawer-content {
+  padding: var(--space-2) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom));
+}

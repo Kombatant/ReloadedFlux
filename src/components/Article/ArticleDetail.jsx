@@ -4,16 +4,20 @@ import SimpleBar from "simplebar-react"
 
 import FadeTransition from "@/components/ui/FadeTransition"
 import usePhotoSlider from "@/hooks/usePhotoSlider"
+import useTextSettingsAnchor from "@/hooks/useTextSettingsAnchor"
 import { contentState } from "@/store/contentState"
 import { settingsState } from "@/store/settingsState"
 
 import ArticleReadingView from "./ArticleReadingView"
+import ReadingProgress from "./ReadingProgress"
 import "./ArticleDetail.css"
 
 const ArticleDetail = forwardRef((_, ref) => {
   const { activeContent } = useStore(contentState)
   const { titleAlignment } = useStore(settingsState)
   const scrollContainerRef = useRef(null)
+  const scrollElementRef = useRef(null)
+  useTextSettingsAnchor(scrollElementRef, ".simplebar-content")
 
   const { isPhotoSliderVisible, setIsPhotoSliderVisible, selectedIndex, setSelectedIndex } =
     usePhotoSlider()
@@ -34,10 +38,11 @@ const ArticleDetail = forwardRef((_, ref) => {
         titleAlignment === "justify" ? "article-content article-text-justify" : "article-content"
       }
     >
+      <ReadingProgress entryId={activeContent.id} scrollElementRef={scrollElementRef} />
       <SimpleBar
         ref={scrollContainerRef}
         className="scroll-container"
-        scrollableNodeProps={{ tabIndex: -1 }}
+        scrollableNodeProps={{ ref: scrollElementRef, tabIndex: -1 }}
       >
         <FadeTransition y={20}>
           <ArticleReadingView

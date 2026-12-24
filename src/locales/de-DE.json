@@ -215,6 +215,15 @@
     "start_reading": "Lesen beginnen",
     "mark_older_read": "Älter als drei Tage als gelesen markieren"
   },
+  "text_settings": {
+    "title": "Texteinstellungen",
+    "size": "Größe",
+    "width": "Breite",
+    "alignment": "Ausrichtung",
+    "font": "App-Schrift",
+    "saved_note": "Gilt für alle Artikel",
+    "more": "Mehr unter Erscheinungsbild"
+  },
   "article_toc": {
     "tooltip": "Inhaltsverzeichnis",
     "filter_headings": "Überschriften filtern"

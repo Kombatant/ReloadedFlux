@@ -36,6 +36,7 @@ import ArticleNavGroup from "./ArticleNavGroup"
 import MarkReadControl from "./MarkReadControl"
 import SearchForm from "./SearchForm"
 import SidebarTrigger from "./SidebarTrigger"
+import { TextSettingsButton } from "./TextSettings"
 
 import "./ContentToolbar.css"
 
@@ -343,7 +344,9 @@ const COUNT_TIER_CLASS = {
  * the narrow list column keeps a single line.
  *
  * - classic: title · count … Search · Mark read ▾ · View ▾ · Date
- * - stream:  ‹ n / total › · title … Search · [Unread | All] · Mark read ▾ · Sort ▾ · Date
+ * - stream:  ‹ n / total › · title … Search · [Unread | All] · Mark read ▾ · Sort ▾ · Date · Aa
+ *
+ * Aa (article text) is Stream only; Classic has it above the open article.
  *
  * Navigation leads the row so it sits where Classic's reading pane keeps it.
  *
@@ -422,6 +425,7 @@ const ContentToolbar = ({ variant, info, markAllAsRead, navigation = null }) => 
           <MarkReadControl iconOnly={isClassic} info={info} markAllAsRead={markAllAsRead} />
           {isClassic ? <ViewMenu showStatusSection={showStatusFilter} /> : <SortMenu />}
           {showDateFilter ? <DateFilter /> : null}
+          {isClassic ? null : <TextSettingsButton />}
         </div>
       </div>
       <ActiveFilterBar />

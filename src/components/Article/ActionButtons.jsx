@@ -41,6 +41,8 @@ import { withHotkey } from "@/utils/hotkey-label"
 import ArticleActionBar from "./ArticleActionBar"
 import ArticleNavGroup from "./ArticleNavGroup"
 import ArticleTOC from "./ArticleTOC"
+import { TextSettingsButton, TextSettingsDrawer, TextSizeIcon } from "./TextSettings"
+
 import "./ActionButtons.css"
 
 const MobileButtons = memo(({ commonButtons, hasHeadings }) => (
@@ -77,6 +79,7 @@ const ActionButtons = () => {
   const prevContent = useStore(prevContentState)
 
   const [dropdownVisible, setDropdownVisible] = useState(false)
+  const [textSettingsVisible, setTextSettingsVisible] = useState(false)
   // Keyed by entry id so a fetch that resolves after navigating away can't
   // disable the button on the article now shown
   const [fetchedOriginalId, setFetchedOriginalId] = useState(null)
@@ -246,6 +249,14 @@ const ActionButtons = () => {
               </Menu.Item>
             )}
 
+            {isBelowMedium && (
+              <Menu.Item key="text-settings" onClick={() => setTextSettingsVisible(true)}>
+                <AppMenuItemContent icon={<TextSizeIcon />}>
+                  {polyglot.t("text_settings.title")}
+                </AppMenuItemContent>
+              </Menu.Item>
+            )}
+
             {navigator.share && (
               <Menu.Item key="share" onClick={handleShare}>
                 <AppMenuItemContent icon={<IconShareExternal />}>
@@ -290,6 +301,10 @@ const ActionButtons = () => {
     return (
       <div className="action-buttons mobile">
         <MobileButtons commonButtons={commonButtons} hasHeadings={hasHeadings} />
+        <TextSettingsDrawer
+          visible={textSettingsVisible}
+          onClose={() => setTextSettingsVisible(false)}
+        />
       </div>
     )
   }
@@ -372,6 +387,7 @@ const ActionButtons = () => {
           onClick: () => handleSaveToThirdPartyServices(activeContent),
         }
       : null,
+    { key: "text", element: <TextSettingsButton /> },
     hasHeadings ? { key: "toc", element: commonButtons.toc } : null,
     hasMoreActions ? { key: "more", element: commonButtons.more } : null,
   ].filter(Boolean)
@@ -380,7 +396,7 @@ const ActionButtons = () => {
     <ArticleActionBar
       className="reading-pane-action-bar"
       leading={leadingActions}
-      reservedWidth={200 + (hasHeadings ? 36 : 0)}
+      reservedWidth={236 + (hasHeadings ? 36 : 0)}
       trailing={trailingActions}
     />
   )

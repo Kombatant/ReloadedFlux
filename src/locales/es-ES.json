@@ -231,6 +231,15 @@
     "start_reading": "Empezar a leer",
     "mark_older_read": "Marcar los de más de tres días como leídos"
   },
+  "text_settings": {
+    "title": "Ajustes de texto",
+    "size": "Tamaño",
+    "width": "Ancho",
+    "alignment": "Alineación",
+    "font": "Tipografía",
+    "saved_note": "Se guarda para todos los artículos",
+    "more": "Más en Apariencia"
+  },
   "article_toc": {
     "tooltip": "Tabla de contenidos",
     "filter_headings": "Filtrar títulos"

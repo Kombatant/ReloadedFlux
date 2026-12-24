@@ -5,6 +5,7 @@ import { useEffect, useState } from "react"
 
 import CustomTooltip from "@/components/ui/CustomTooltip"
 import SegmentedControl from "@/components/ui/SegmentedControl"
+import useFontFamilyOptions from "@/hooks/useFontFamilyOptions"
 import { polyglotState } from "@/hooks/useLanguage"
 import useScreenWidth from "@/hooks/useScreenWidth"
 import { settingsState, updateSettings } from "@/store/settingsState"
@@ -16,6 +17,7 @@ import {
   isLightOnlyColor,
   isModeRestrictedColor,
 } from "@/utils/colors"
+import { ARTICLE_WIDTH_RANGE, FONT_SIZE_RANGE } from "@/utils/constants"
 
 import { ArticleCardPreview, ArticleTextPreview } from "./AppearancePreview"
 import SettingItem from "./SettingItem"
@@ -72,29 +74,7 @@ const Appearance = () => {
     { label: polyglot.t("appearance.card_icon_backdrop_glass"), value: "glass" },
   ]
 
-  const fontFamilyOptions = [
-    { label: polyglot.t("appearance.font_family_system"), value: "system-ui" },
-    { label: "Inter", value: "'Inter', sans-serif" },
-    { label: "Lato", value: "'Lato', sans-serif" },
-    { label: "Sans-serif", value: "sans-serif" },
-    { label: "Serif", value: "serif" },
-    { label: "Fira Sans", value: "'Fira Sans', sans-serif" },
-    { label: "Open Sans", value: "'Open Sans', sans-serif" },
-    { label: "Source Sans Pro", value: "'Source Sans Pro', sans-serif" },
-    { label: "Source Serif Pro", value: "'Source Serif Pro', serif" },
-    {
-      label: polyglot.t("appearance.font_family_noto_sans"),
-      value: "'Noto Sans SC', sans-serif",
-    },
-    {
-      label: polyglot.t("appearance.font_family_noto_serif"),
-      value: "'Noto Serif SC', serif",
-    },
-    {
-      label: polyglot.t("appearance.font_family_lxgw_wenkai"),
-      value: "'LXGW WenKai Screen', sans-serif",
-    },
-  ]
+  const fontFamilyOptions = useFontFamilyOptions()
 
   const themeModeOptions = [
     { value: "system", icon: <IconDesktop />, label: polyglot.t("sidebar.theme_system") },
@@ -183,10 +163,8 @@ const Appearance = () => {
           }
         >
           <InputNumber
+            {...FONT_SIZE_RANGE}
             className="input-select"
-            max={1.25}
-            min={0.75}
-            step={0.05}
             suffix="rem"
             value={fontSize}
             onChange={(value) => updateSettings({ fontSize: value })}
@@ -195,10 +173,8 @@ const Appearance = () => {
 
         <SettingItem title={polyglot.t("appearance.article_width_label")}>
           <InputNumber
+            {...ARTICLE_WIDTH_RANGE}
             className="input-select"
-            max={100}
-            min={50}
-            step={2}
             suffix="%"
             value={articleWidth}
             onChange={(value) => updateSettings({ articleWidth: value })}

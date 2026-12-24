@@ -13,6 +13,7 @@ import StreamArticleCard from "@/components/Article/StreamArticleCard"
 import ReloadedFluxIcon from "@/components/icons/ReloadedFluxIcon"
 import LoadMore from "@/components/ui/LoadMore"
 import useLoadMore from "@/hooks/useLoadMore"
+import useTextSettingsAnchor from "@/hooks/useTextSettingsAnchor"
 import { contentState, filteredEntriesState, hasActiveFiltersState } from "@/store/contentState"
 import { settingsState } from "@/store/settingsState"
 import { streamAlignmentActiveState } from "@/store/streamAlignmentState"
@@ -39,6 +40,7 @@ const StoryStream = ({
   const hasActiveFilters = useStore(hasActiveFiltersState)
   const { animationsEnabled, orderBy, streamTimeline } = useStore(settingsState)
   const { loadingMore, handleLoadMore } = useLoadMore()
+  useTextSettingsAnchor(cardsRef, ".stream-story-card")
   const canLoadMore = loadMoreVisible && isArticleListReady && !loadingMore
 
   const checkAndLoadMore = useMemo(

@@ -1,0 +1,22 @@
+.reading-progress {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: var(--z-sticky);
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.reading-progress-bar {
+  height: 100%;
+  background-color: rgb(var(--primary-6));
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* On phones the pane has no bar above the article; clear the status bar. */
+@media screen and (max-width: 768px) {
+  .reading-progress {
+    top: env(safe-area-inset-top);
+  }
+}

@@ -215,6 +215,15 @@
     "start_reading": "Start reading",
     "mark_older_read": "Mark older than three days as read"
   },
+  "text_settings": {
+    "title": "Text settings",
+    "size": "Size",
+    "width": "Width",
+    "alignment": "Align",
+    "font": "App font",
+    "saved_note": "Saved for all articles",
+    "more": "More in Appearance"
+  },
   "article_toc": {
     "tooltip": "Table of Contents",
     "filter_headings": "Filter headings"

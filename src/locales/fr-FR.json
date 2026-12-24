@@ -215,6 +215,15 @@
     "start_reading": "Commencer la lecture",
     "mark_older_read": "Marquer comme lus ceux de plus de trois jours"
   },
+  "text_settings": {
+    "title": "Réglages du texte",
+    "size": "Taille",
+    "width": "Largeur",
+    "alignment": "Alignement",
+    "font": "Police",
+    "saved_note": "Enregistré pour tous les articles",
+    "more": "Plus dans Apparence"
+  },
   "article_toc": {
     "tooltip": "Table des matières",
     "filter_headings": "Filtrer les titres"
