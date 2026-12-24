@@ -205,6 +205,16 @@
     "load_more": "Mehr laden",
     "loading_more": "Weitere werden geladen…"
   },
+  "briefing": {
+    "unread_articles": "%{smart_count} ungelesener Artikel |||| %{smart_count} ungelesene Artikel",
+    "articles": "%{smart_count} Artikel |||| %{smart_count} Artikel",
+    "oldest_unread": "Der älteste ungelesene Artikel stammt von %{feed}, %{time}.",
+    "new_articles": "neu in 24 Stunden",
+    "estimated_reading": "geschätzte Lesezeit",
+    "feeds_with_unread": "Feed mit Ungelesenem |||| Feeds mit Ungelesenem",
+    "start_reading": "Lesen beginnen",
+    "mark_older_read": "Älter als drei Tage als gelesen markieren"
+  },
   "article_toc": {
     "tooltip": "Inhaltsverzeichnis",
     "filter_headings": "Überschriften filtern"

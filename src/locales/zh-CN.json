@@ -205,6 +205,16 @@
     "load_more": "加载更多",
     "loading_more": "正在加载更多…"
   },
+  "briefing": {
+    "unread_articles": "%{smart_count} 篇未读文章",
+    "articles": "%{smart_count} 篇文章",
+    "oldest_unread": "最早的未读文章来自 %{feed}，%{time}。",
+    "new_articles": "24 小时内新增",
+    "estimated_reading": "预计阅读时间",
+    "feeds_with_unread": "个订阅源有未读",
+    "start_reading": "开始阅读",
+    "mark_older_read": "将三天前的文章标为已读"
+  },
   "article_toc": {
     "tooltip": "目录大纲",
     "filter_headings": "筛选标题"

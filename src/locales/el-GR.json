@@ -205,6 +205,16 @@
     "load_more": "Φόρτωση περισσότερων",
     "loading_more": "Φόρτωση περισσότερων…"
   },
+  "briefing": {
+    "unread_articles": "%{smart_count} μη αναγνωσμένο άρθρο |||| %{smart_count} μη αναγνωσμένα άρθρα",
+    "articles": "%{smart_count} άρθρο |||| %{smart_count} άρθρα",
+    "oldest_unread": "Το παλαιότερο μη αναγνωσμένο άρθρο είναι από %{feed}, %{time}.",
+    "new_articles": "νέα σε 24 ώρες",
+    "estimated_reading": "εκτιμώμενη ανάγνωση",
+    "feeds_with_unread": "ροή με μη αναγνωσμένα |||| ροές με μη αναγνωσμένα",
+    "start_reading": "Έναρξη ανάγνωσης",
+    "mark_older_read": "Σήμανση παλαιότερων των τριών ημερών ως αναγνωσμένων"
+  },
   "article_toc": {
     "tooltip": "Πίνακας περιεχομένων",
     "filter_headings": "Φιλτράρισμα επικεφαλίδων"

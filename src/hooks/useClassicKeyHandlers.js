@@ -165,7 +165,11 @@ const useClassicKeyHandlers = ({ classicVirtualizerRef } = {}) => {
 
   // eslint-disable-next-line react-hooks/refs
   const navigateToNextArticle = withPhotoSliderCheck(() => {
-    const nextContent = getAdjacentEntry("next")
+    // With nothing open, "next" starts the list at its first unread article.
+    const entries = filteredEntriesState.get()
+    const nextContent = contentState.get().activeContent
+      ? getAdjacentEntry("next")
+      : (entries.find((entry) => entry.status === "unread") ?? entries[0])
 
     if (nextContent) {
       handleEntryClick(nextContent)

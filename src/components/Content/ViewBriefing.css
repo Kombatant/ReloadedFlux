@@ -1,0 +1,185 @@
+/* The pane holds one scrolling column; auto margins centre it while it fits. */
+.content-empty.content-empty--briefing {
+  display: block;
+  padding: 0;
+  overflow-y: auto;
+  container-type: inline-size;
+}
+
+/* A list opens its first article right after loading, which would flash the
+   briefing for a frame. Waiting a moment before fading in hides that. */
+.view-briefing {
+  box-sizing: border-box;
+  max-width: 640px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: var(--color-text-2);
+  animation: view-briefing-in var(--motion-base) ease 0.15s both;
+}
+
+@keyframes view-briefing-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.view-briefing-kicker {
+  color: var(--color-text-3);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.view-briefing-heading {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-1);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.view-briefing-summary {
+  margin: var(--space-1) 0 0;
+}
+
+.view-briefing-stats {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 10px;
+  margin: var(--space-5) 0 0;
+}
+
+.view-briefing-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: 10px var(--space-3);
+  border: 1px solid var(--color-border-2);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-fill-1);
+}
+
+.view-briefing-stat dt {
+  color: var(--color-text-3);
+  font-size: var(--font-size-xs);
+}
+
+.view-briefing-stat dd {
+  margin: 0;
+  color: var(--color-text-1);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.view-briefing-feeds {
+  margin: var(--space-4) calc(var(--space-2) * -1) 0;
+}
+
+.view-briefing-feed {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) 30% minmax(36px, auto);
+  gap: 10px;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--control-h-md);
+  margin: 0;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.view-briefing-feed:hover {
+  background-color: var(--color-fill-2);
+  color: var(--color-text-1);
+}
+
+.view-briefing-feed:focus-visible {
+  outline: 2px solid rgb(var(--primary-5));
+  outline-offset: -2px;
+}
+
+.view-briefing-feed-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.view-briefing-feed-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.view-briefing-feed-track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background-color: var(--color-fill-2);
+}
+
+.view-briefing-feed-track > span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background-color: rgba(var(--primary-6), 0.55);
+}
+
+.view-briefing-feed-count {
+  color: var(--color-text-3);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.view-briefing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+.view-briefing-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-6);
+  color: var(--color-text-3);
+  font-size: var(--font-size-sm);
+}
+
+.view-briefing-key {
+  padding: 0 5px;
+  border: 1px solid var(--color-border-3);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.arco-btn-primary .view-briefing-key {
+  margin-left: var(--space-2);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+@container (max-width: 480px) {
+  .view-briefing {
+    padding-inline: var(--space-4);
+  }
+
+  .view-briefing-stats {
+    grid-auto-flow: row;
+  }
+}

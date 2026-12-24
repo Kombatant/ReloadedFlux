@@ -39,6 +39,8 @@ import { Notification } from "@/utils/feedback"
 import { parseCoverImage } from "@/utils/images"
 import { extractEntryIdFromPath } from "@/utils/url"
 
+import ViewBriefing from "./ViewBriefing"
+
 import "./Content.css"
 
 const ClassicContent = ({ info, getEntries, markAllAsRead }) => {
@@ -430,6 +432,9 @@ const ClassicContent = ({ info, getEntries, markAllAsRead }) => {
     globalThis.addEventListener("pointerup", handlePointerUp)
   }
 
+  // A search narrows the list, so a summary of the whole view would not match it.
+  const showBriefing = !isBelowMedium && isArticleListReady && !filterString && !filterDate
+
   return (
     <div ref={contentSplitRef} className="content-split">
       <div
@@ -492,10 +497,22 @@ const ClassicContent = ({ info, getEntries, markAllAsRead }) => {
         </div>
       ) : (
         <div
-          className="content-empty content-wrapper"
           style={isBelowMedium ? undefined : { flex: 1, minWidth: 0 }}
+          className={
+            showBriefing
+              ? "content-empty content-wrapper content-empty--briefing"
+              : "content-empty content-wrapper"
+          }
         >
-          <EmptyState icon={<ReloadedFluxIcon />} title="ReloadedFlux" />
+          {showBriefing ? (
+            <ViewBriefing
+              classicVirtualizerRef={classicVirtualizerRef}
+              info={info}
+              markAllAsRead={markAllAsRead}
+            />
+          ) : (
+            <EmptyState icon={<ReloadedFluxIcon />} title="ReloadedFlux" />
+          )}
         </div>
       )}
     </div>

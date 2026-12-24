@@ -221,6 +221,16 @@
     "load_more": "Cargar más",
     "loading_more": "Cargando más…"
   },
+  "briefing": {
+    "unread_articles": "%{smart_count} artículo sin leer |||| %{smart_count} artículos sin leer",
+    "articles": "%{smart_count} artículo |||| %{smart_count} artículos",
+    "oldest_unread": "El artículo sin leer más antiguo es de %{feed}, %{time}.",
+    "new_articles": "nuevos en 24 horas",
+    "estimated_reading": "lectura estimada",
+    "feeds_with_unread": "fuente con artículos sin leer |||| fuentes con artículos sin leer",
+    "start_reading": "Empezar a leer",
+    "mark_older_read": "Marcar los de más de tres días como leídos"
+  },
   "article_toc": {
     "tooltip": "Tabla de contenidos",
     "filter_headings": "Filtrar títulos"
