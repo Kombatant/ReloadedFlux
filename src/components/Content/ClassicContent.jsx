@@ -22,6 +22,7 @@ import useContentContext from "@/hooks/useContentContext"
 import useDocumentTitle from "@/hooks/useDocumentTitle"
 import { polyglotState } from "@/hooks/useLanguage"
 import useScreenWidth from "@/hooks/useScreenWidth"
+import useSpaceToUpNext from "@/hooks/useSpaceToUpNext"
 import {
   contentState,
   filteredEntriesState,
@@ -200,6 +201,13 @@ const ClassicContent = ({ info, getEntries, markAllAsRead }) => {
     handleRefreshArticleList: fetchArticleListWithRelatedData,
     classicVirtualizerRef,
   })
+
+  // Space scrolls the open article, or the list when nothing is open.
+  useSpaceToUpNext(
+    () =>
+      entryDetailRef.current?.querySelector(".simplebar-content-wrapper") ??
+      entryListRef.current?.getScrollElement(),
+  )
 
   const handleSwiping = (eventData) => {
     setIsSwipingLeft(eventData.dir === "Left")
@@ -437,6 +445,7 @@ const ClassicContent = ({ info, getEntries, markAllAsRead }) => {
           cardsRef={cardsRef}
           getEntries={getEntries}
           handleEntryClick={handleEntryClick}
+          info={info}
           virtualizerRef={classicVirtualizerRef}
         />
       </div>

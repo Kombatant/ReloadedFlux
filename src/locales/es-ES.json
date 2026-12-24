@@ -215,6 +215,9 @@
     "stream_end_show_read": "Mostrar artículos leídos",
     "stream_end_refresh": "Actualizar",
     "stream_end_see_all": "Ir a Todos los artículos",
+    "up_next_continue": "Continuar con %{title}",
+    "up_next_unread": "%{smart_count} sin leer |||| %{smart_count} sin leer",
+    "end_unread_left": "%{smart_count} artículo sigue sin leer aquí. |||| %{smart_count} artículos siguen sin leer aquí.",
     "load_more": "Cargar más",
     "loading_more": "Cargando más…"
   },

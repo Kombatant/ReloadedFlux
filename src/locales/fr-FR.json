@@ -199,6 +199,9 @@
     "stream_end_show_read": "Afficher les articles lus",
     "stream_end_refresh": "Rafraîchir",
     "stream_end_see_all": "Aller à Tous les articles",
+    "up_next_continue": "Continuer avec %{title}",
+    "up_next_unread": "%{smart_count} non lu |||| %{smart_count} non lus",
+    "end_unread_left": "%{smart_count} article reste non lu ici. |||| %{smart_count} articles restent non lus ici.",
     "load_more": "Charger plus",
     "loading_more": "Chargement…"
   },

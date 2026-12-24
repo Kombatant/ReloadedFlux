@@ -1,24 +1,20 @@
-import { Avatar, Button } from "@arco-design/web-react"
-import { IconArrowRight, IconCheck, IconEye, IconRefresh } from "@arco-design/web-react/icon"
+import { Avatar } from "@arco-design/web-react"
 import { useStore } from "@nanostores/react"
 import { throttle } from "lodash-es"
 import { useEffect, useMemo, useState } from "react"
-import { useNavigate } from "react-router"
 import SimpleBar from "simplebar-react"
 import { Virtualizer } from "virtua"
 
+import CaughtUpCard from "@/components/Article/CaughtUpCard"
 import ContentToolbar, { StreamNavButtons } from "@/components/Article/ContentToolbar"
 import LoadingCards from "@/components/Article/LoadingCards"
 import SearchEmptyState from "@/components/Article/SearchEmptyState"
 import StreamArticleCard from "@/components/Article/StreamArticleCard"
 import ReloadedFluxIcon from "@/components/icons/ReloadedFluxIcon"
-import EmptyState from "@/components/ui/EmptyState"
 import LoadMore from "@/components/ui/LoadMore"
-import { polyglotState } from "@/hooks/useLanguage"
 import useLoadMore from "@/hooks/useLoadMore"
 import { contentState, filteredEntriesState, hasActiveFiltersState } from "@/store/contentState"
-import { categoriesState, feedsState } from "@/store/dataState"
-import { settingsState, updateSettings } from "@/store/settingsState"
+import { settingsState } from "@/store/settingsState"
 import { streamAlignmentActiveState } from "@/store/streamAlignmentState"
 import { getDayKey } from "@/utils/date"
 import { streamDebug } from "@/utils/stream-debug"
@@ -41,11 +37,7 @@ const StoryStream = ({
   const { activeContent, infoFrom, isArticleListReady, loadMoreVisible } = useStore(contentState)
   const filteredEntries = useStore(filteredEntriesState)
   const hasActiveFilters = useStore(hasActiveFiltersState)
-  const feeds = useStore(feedsState)
-  const categories = useStore(categoriesState)
-  const { animationsEnabled, orderBy, showStatus, streamTimeline } = useStore(settingsState)
-  const { polyglot } = useStore(polyglotState)
-  const navigate = useNavigate()
+  const { animationsEnabled, orderBy, streamTimeline } = useStore(settingsState)
   const { loadingMore, handleLoadMore } = useLoadMore()
   const canLoadMore = loadMoreVisible && isArticleListReady && !loadingMore
 
@@ -244,73 +236,6 @@ const StoryStream = ({
     [filteredEntries, streamTimeline, timelineDateField],
   )
 
-  // Name the feed/category in the end-of-feed subtitle; other views stay generic.
-  const sourceTitle = useMemo(() => {
-    if (infoFrom === "feed") {
-      return feeds.find((feed) => feed.id === Number(info.id))?.title
-    }
-    if (infoFrom === "category") {
-      return categories.find((category) => category.id === Number(info.id))?.title
-    }
-    return null
-  }, [categories, feeds, info.id, infoFrom])
-
-  // End-of-feed content: "all caught up" state + actions. Shown both when the feed
-  // is empty (no unread at all) and when scrolling past the last loaded card.
-  const isUnreadOnly = showStatus === "unread"
-  const canShowRead = isUnreadOnly && (infoFrom === "feed" || infoFrom === "category")
-  const refreshFeed = () =>
-    globalThis.dispatchEvent(
-      new CustomEvent("reloadedflux:refresh", {
-        detail: { from: info.from, id: info.id },
-      }),
-    )
-
-  const streamEndContent = (
-    <EmptyState
-      icon={<IconCheck />}
-      tone="success"
-      actions={
-        <>
-          {canShowRead ? (
-            <Button
-              icon={<IconEye />}
-              type="primary"
-              onClick={() => updateSettings({ showStatus: "all" })}
-            >
-              {polyglot.t("article_list.stream_end_show_read")}
-            </Button>
-          ) : null}
-          <Button
-            icon={<IconRefresh />}
-            type={canShowRead ? "secondary" : "primary"}
-            onClick={refreshFeed}
-          >
-            {polyglot.t("article_list.stream_end_refresh")}
-          </Button>
-        </>
-      }
-      description={
-        isUnreadOnly
-          ? sourceTitle
-            ? polyglot.t("article_list.stream_end_read_everything_in", { title: sourceTitle })
-            : polyglot.t("article_list.stream_end_read_everything")
-          : null
-      }
-      footer={
-        infoFrom === "all" ? null : (
-          <Button className="story-stream-end-link" type="text" onClick={() => navigate("/all")}>
-            {polyglot.t("article_list.stream_end_see_all")}
-            <IconArrowRight />
-          </Button>
-        )
-      }
-      title={polyglot.t(
-        isUnreadOnly ? "article_list.stream_end_caught_up" : "article_list.stream_end_reached_end",
-      )}
-    />
-  )
-
   return (
     <div className="article-container story-stream-layout">
       <div className="story-stream-toolbar">
@@ -341,7 +266,7 @@ const StoryStream = ({
         ) : null}
         {isArticleListReady && !hasEntries ? (
           <div className="story-stream-end story-stream-end-empty">
-            {hasActiveFilters ? <SearchEmptyState /> : streamEndContent}
+            {hasActiveFilters ? <SearchEmptyState /> : <CaughtUpCard info={info} />}
           </div>
         ) : null}
         {isArticleListReady && hasEntries ? (
@@ -387,7 +312,7 @@ const StoryStream = ({
                 <LoadMore loading={loadingMore} onLoad={() => handleLoadMore(getEntries)} />
               ) : (
                 <div className="story-stream-end" style={{ minHeight: spacerHeight || undefined }}>
-                  {hasActiveFilters ? <SearchEmptyState isEnd /> : streamEndContent}
+                  {hasActiveFilters ? <SearchEmptyState isEnd /> : <CaughtUpCard info={info} />}
                 </div>
               )}
             </Virtualizer>

@@ -1,0 +1,123 @@
+.up-next {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  margin-top: var(--space-4);
+}
+
+.up-next-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--control-h-md);
+  margin: 0;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-text-2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) ease;
+}
+
+.up-next-row:hover {
+  background-color: var(--color-fill-2);
+  color: var(--color-text-1);
+}
+
+.up-next-row:focus-visible {
+  outline: 2px solid rgb(var(--primary-5));
+  outline-offset: 1px;
+}
+
+.up-next-row-icon {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+}
+
+.up-next-row-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.up-next-row-title,
+.up-next-row-detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.up-next-row-count {
+  flex: 0 0 auto;
+  color: var(--color-text-3);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.up-next-row-hotkey {
+  flex: 0 0 auto;
+  padding: 0 5px;
+  border: 1px solid var(--color-border-3);
+  border-radius: 4px;
+  color: var(--color-text-3);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.up-next-row.is-primary {
+  margin-bottom: var(--space-1);
+  padding: 10px var(--space-3);
+  background-color: var(--color-primary-light-1);
+  color: rgb(var(--primary-6));
+}
+
+.up-next-row.is-primary:hover {
+  background-color: var(--color-primary-light-2);
+}
+
+.up-next-row.is-primary .up-next-row-title {
+  font-weight: 600;
+}
+
+.up-next-row-detail {
+  color: var(--color-text-3);
+  font-size: var(--font-size-xs);
+}
+
+.caught-up-card-actions {
+  margin-top: var(--space-3);
+}
+
+.caught-up-card-link {
+  margin-top: 6px;
+}
+
+.caught-up-card-link .arco-icon {
+  margin-left: 6px;
+}
+
+/* Classic: the narrow list column. */
+.caught-up-card--compact {
+  padding: var(--space-6) 0 var(--space-7);
+}
+
+.caught-up-card--compact .app-empty-state-title {
+  font-size: var(--font-size-lg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .up-next-row {
+    transition: none;
+  }
+}

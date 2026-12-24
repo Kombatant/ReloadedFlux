@@ -9,6 +9,7 @@ import useArticleList from "@/hooks/useArticleList"
 import useContentContext from "@/hooks/useContentContext"
 import useDocumentTitle from "@/hooks/useDocumentTitle"
 import { polyglotState } from "@/hooks/useLanguage"
+import useSpaceToUpNext from "@/hooks/useSpaceToUpNext"
 import useStreamHotkeys from "@/hooks/useStreamHotkeys"
 import useStreamKeyHandlers from "@/hooks/useStreamKeyHandlers"
 import {
@@ -290,6 +291,8 @@ const StreamContent = ({ info, getEntries, markAllAsRead }) => {
     handleRefreshArticleList: fetchArticleListWithRelatedData,
     streamVirtualizerRef,
   })
+
+  useSpaceToUpNext(() => entryListRef.current?.getScrollElement())
 
   useEffect(() => {
     if (duplicateHotkeys.length > 0) {

@@ -135,6 +135,17 @@ export const ContextProvider = ({ children }) => {
     }
   }, [flushPendingMarkAsRead, navigate])
 
+  // Leaves the open article for another list (up-next suggestions). Moving on
+  // counts as having read it, like stepping to the next article does.
+  const openSource = useCallback(
+    (path) => {
+      flushPendingMarkAsRead()
+      navigate(path)
+      setActiveContent(null)
+    },
+    [flushPendingMarkAsRead, navigate],
+  )
+
   const handleEntryClick = useCallback(
     async (entry) => {
       setIsArticleLoading(true)
@@ -178,12 +189,14 @@ export const ContextProvider = ({ children }) => {
       handleEntryClick,
       setActiveContent,
       closeActiveContent,
+      openSource,
     }),
     [
       cancelPendingMarkAsRead,
       closeActiveContent,
       flushPendingMarkAsRead,
       handleEntryClick,
+      openSource,
       scheduleMarkAsRead,
     ],
   )

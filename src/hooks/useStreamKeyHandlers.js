@@ -2,6 +2,7 @@ import { useStore } from "@nanostores/react"
 import { useEffect, useRef } from "react"
 
 import useContentContext from "@/hooks/useContentContext"
+import useOpenUpNext from "@/hooks/useOpenUpNext"
 import { contentState, filteredEntriesState } from "@/store/contentState"
 import { settingsState } from "@/store/settingsState"
 import { setStreamAlignmentActive } from "@/store/streamAlignmentState"
@@ -112,6 +113,7 @@ const useStreamKeyHandlers = ({ streamVirtualizerRef }) => {
   const { polyglot } = useStore(polyglotState)
 
   const { entryListRef, handleEntryClick, closeActiveContent } = useContentContext()
+  const openUpNext = useOpenUpNext()
   const streamAlignmentTaskRef = useRef({
     controller: null,
     waitController: null,
@@ -771,6 +773,9 @@ const useStreamKeyHandlers = ({ streamVirtualizerRef }) => {
     const { activeContent: latestActiveContent } = contentState.get()
     const filteredEntries = filteredEntriesState.get()
     if (!latestActiveContent) {
+      if (direction === "next" && filteredEntries.length === 0) {
+        openUpNext()
+      }
       return
     }
 
@@ -793,7 +798,7 @@ const useStreamKeyHandlers = ({ streamVirtualizerRef }) => {
       )
     } else if (direction === "prev") {
       Message.info(polyglot.t("actions.no_previous_unread_article"))
-    } else {
+    } else if (!openUpNext()) {
       Message.info(polyglot.t("actions.no_next_unread_article"))
     }
   })

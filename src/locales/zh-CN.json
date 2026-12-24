@@ -199,6 +199,9 @@
     "stream_end_show_read": "显示已读文章",
     "stream_end_refresh": "刷新",
     "stream_end_see_all": "前往全部文章",
+    "up_next_continue": "继续阅读 %{title}",
+    "up_next_unread": "%{smart_count} 篇未读",
+    "end_unread_left": "这里还有 %{smart_count} 篇文章未读。",
     "load_more": "加载更多",
     "loading_more": "正在加载更多…"
   },

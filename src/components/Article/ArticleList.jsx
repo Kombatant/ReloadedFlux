@@ -11,8 +11,10 @@ import LoadMore from "@/components/ui/LoadMore"
 import Ripple from "@/components/ui/Ripple"
 import useLoadMore from "@/hooks/useLoadMore"
 import { contentState, filteredEntriesState, hasActiveFiltersState } from "@/store/contentState"
+import { isListAtEndState } from "@/store/upNextState"
 
 import ArticleCard from "./ArticleCard"
+import CaughtUpCard from "./CaughtUpCard"
 import LoadingCards from "./LoadingCards"
 import SearchEmptyState from "./SearchEmptyState"
 
@@ -38,10 +40,11 @@ const LoadMoreComponent = ({ getEntries }) => {
 }
 
 const ArticleList = forwardRef(
-  ({ getEntries, handleEntryClick, cardsRef, virtualizerRef }, ref) => {
+  ({ getEntries, handleEntryClick, info, cardsRef, virtualizerRef }, ref) => {
     const { isArticleListReady, loadMoreVisible } = useStore(contentState)
     const filteredEntries = useStore(filteredEntriesState)
     const hasActiveFilters = useStore(hasActiveFiltersState)
+    const isListAtEnd = useStore(isListAtEndState)
 
     const { loadingMore, handleLoadMore } = useLoadMore()
     const canLoadMore = loadMoreVisible && isArticleListReady && !loadingMore
@@ -102,6 +105,7 @@ const ArticleList = forwardRef(
           </div>
         ) : null}
         <LoadMoreComponent getEntries={getEntries} />
+        {isListAtEnd ? <CaughtUpCard compact info={info} /> : null}
       </SimpleBar>
     )
   },
