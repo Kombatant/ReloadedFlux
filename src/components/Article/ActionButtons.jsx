@@ -18,6 +18,7 @@ import { useStore } from "@nanostores/react"
 import { memo, useState } from "react"
 
 import AiSpark from "@/components/icons/AiSpark"
+import TextSize from "@/components/icons/TextSize"
 import { AppMenu, AppMenuItemContent } from "@/components/ui/AppMenu"
 import IconButton from "@/components/ui/IconButton"
 import useClassicKeyHandlers from "@/hooks/useClassicKeyHandlers"
@@ -41,7 +42,7 @@ import { withHotkey } from "@/utils/hotkey-label"
 import ArticleActionBar from "./ArticleActionBar"
 import ArticleNavGroup from "./ArticleNavGroup"
 import ArticleTOC from "./ArticleTOC"
-import { TextSettingsButton, TextSettingsDrawer, TextSizeIcon } from "./TextSettings"
+import { TextSettingsButton, TextSettingsDrawer } from "./TextSettings"
 
 import "./ActionButtons.css"
 
@@ -251,7 +252,7 @@ const ActionButtons = () => {
 
             {isBelowMedium && (
               <Menu.Item key="text-settings" onClick={() => setTextSettingsVisible(true)}>
-                <AppMenuItemContent icon={<TextSizeIcon />}>
+                <AppMenuItemContent icon={<TextSize />}>
                   {polyglot.t("text_settings.title")}
                 </AppMenuItemContent>
               </Menu.Item>

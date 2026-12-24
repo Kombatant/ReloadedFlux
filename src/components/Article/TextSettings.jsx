@@ -2,6 +2,7 @@ import { Drawer, Dropdown, Select, Slider } from "@arco-design/web-react"
 import { useStore } from "@nanostores/react"
 import { useState } from "react"
 
+import TextSize from "@/components/icons/TextSize"
 import IconButton from "@/components/ui/IconButton"
 import SegmentedControl from "@/components/ui/SegmentedControl"
 import useFontFamilyOptions from "@/hooks/useFontFamilyOptions"
@@ -102,12 +103,6 @@ const TextSettingsPanel = ({ onClose }) => {
   )
 }
 
-export const TextSizeIcon = () => (
-  <span aria-hidden="true" className="text-settings-icon">
-    Aa
-  </span>
-)
-
 /** Desktop: the "Aa" toolbar button with the panel as its dropdown. */
 export const TextSettingsButton = () => {
   const { polyglot } = useStore(polyglotState)
@@ -127,7 +122,7 @@ export const TextSettingsButton = () => {
     >
       <IconButton
         aria-haspopup="dialog"
-        icon={<TextSizeIcon />}
+        icon={<TextSize />}
         label={polyglot.t("text_settings.title")}
         open={visible}
       />
