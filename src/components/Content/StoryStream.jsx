@@ -38,7 +38,7 @@ const StoryStream = ({
   const { activeContent, infoFrom, isArticleListReady, loadMoreVisible } = useStore(contentState)
   const filteredEntries = useStore(filteredEntriesState)
   const hasActiveFilters = useStore(hasActiveFiltersState)
-  const { animationsEnabled, orderBy, streamTimeline } = useStore(settingsState)
+  const { animationsEnabled, fontSize, orderBy, streamTimeline } = useStore(settingsState)
   const { loadingMore, handleLoadMore } = useLoadMore()
   useTextSettingsAnchor(cardsRef, ".stream-story-card")
   const canLoadMore = loadMoreVisible && isArticleListReady && !loadingMore
@@ -267,7 +267,10 @@ const StoryStream = ({
           </div>
         ) : null}
         {isArticleListReady && !hasEntries ? (
-          <div className="story-stream-end story-stream-end-empty">
+          <div
+            className="story-stream-end story-stream-end-empty"
+            style={{ fontSize: `${fontSize}rem` }}
+          >
             {hasActiveFilters ? <SearchEmptyState /> : <CaughtUpCard info={info} />}
           </div>
         ) : null}
@@ -313,7 +316,10 @@ const StoryStream = ({
               {loadMoreVisible ? (
                 <LoadMore loading={loadingMore} onLoad={() => handleLoadMore(getEntries)} />
               ) : (
-                <div className="story-stream-end" style={{ minHeight: spacerHeight || undefined }}>
+                <div
+                  className="story-stream-end"
+                  style={{ fontSize: `${fontSize}rem`, minHeight: spacerHeight || undefined }}
+                >
                   {hasActiveFilters ? <SearchEmptyState isEnd /> : <CaughtUpCard info={info} />}
                 </div>
               )}

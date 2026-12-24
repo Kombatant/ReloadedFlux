@@ -94,6 +94,51 @@
   padding-top: 64px;
 }
 
+/* Follows the article text size (set on .story-stream-end), like the cards above. */
+.story-stream-end .app-empty-state {
+  max-width: 30em;
+}
+
+.story-stream-end .app-empty-state-icon {
+  width: 2.75em;
+  height: 2.75em;
+  font-size: inherit;
+}
+
+.story-stream-end .app-empty-state-icon > svg {
+  font-size: 1.375em;
+}
+
+.story-stream-end .app-empty-state-title {
+  font-size: 1.25em;
+}
+
+.story-stream-end .app-empty-state-actions .arco-btn,
+.story-stream-end .caught-up-card-link {
+  height: auto;
+  min-height: var(--control-h-md);
+  font-size: inherit;
+}
+
+.story-stream-end .up-next-row {
+  min-height: 2.5em;
+}
+
+.story-stream-end .up-next-row-icon {
+  width: 1em;
+  height: 1em;
+  font-size: 1.15em;
+}
+
+.story-stream-end :is(.up-next-row-detail, .up-next-row-count) {
+  font-size: 0.875em;
+}
+
+.story-stream-end .up-next-row-hotkey {
+  font-size: 0.75em;
+  line-height: 1.5;
+}
+
 /* Empty feed (no unread at all): no cards above, so centre vertically. */
 .story-stream-end-empty {
   min-height: 60vh;
