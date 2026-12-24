@@ -1,7 +1,7 @@
 import { useStore } from "@nanostores/react"
 import { useEffect, useState } from "react"
 
-import PlyrPlayer from "@/components/ui/PlyrPlayer"
+import MediaPlayer from "@/components/ui/MediaPlayer"
 import { polyglotState } from "@/hooks/useLanguage"
 import { generateReadableDate } from "@/utils/date"
 import { fetchTweet } from "@/utils/tweet-api"
@@ -134,7 +134,7 @@ const TweetEmbed = ({ embed, onUnavailable }) => {
           ) : null}
 
           {media.videos.map((video) => (
-            <PlyrPlayer
+            <MediaPlayer
               key={video.url}
               poster={video.poster}
               sourceType={video.format}

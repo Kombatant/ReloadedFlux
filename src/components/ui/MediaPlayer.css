@@ -1,0 +1,35 @@
+.media-player {
+  --media-accent-color: rgb(var(--primary-6));
+  --media-accent-text-color: #fff;
+  --media-font-family: inherit;
+
+  color-scheme: light;
+  margin: 10px auto;
+}
+
+body[arco-theme="dark"] .media-player {
+  color-scheme: dark;
+}
+
+.media-player-audio {
+  max-width: 400px;
+}
+
+.media-player-placeholder {
+  aspect-ratio: 16 / 9;
+}
+
+.media-player-audio .media-player-placeholder {
+  aspect-ratio: auto;
+  height: 48px;
+}
+
+/* The player styles its own images (poster, seek preview) in cascade layers,
+   which the unlayered article image rules would otherwise override. */
+.article-body .media-player img:not(.icon-image, .media-player-cover) {
+  all: revert-layer;
+}
+
+.article-body .media-player .media-player-cover {
+  margin-top: 0;
+}

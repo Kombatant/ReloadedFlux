@@ -20,8 +20,7 @@
 
 .article-body audio,
 .article-body iframe,
-.article-body img:not(.icon-image),
-.article-body .plyr--video {
+.article-body img:not(.icon-image) {
   display: block;
   margin: 10px auto;
 }

@@ -9,7 +9,7 @@ import Zoom from "yet-another-react-lightbox/plugins/zoom"
 import "yet-another-react-lightbox/styles.css"
 import "yet-another-react-lightbox/plugins/counter.css"
 
-import PlyrPlayer from "@/components/ui/PlyrPlayer"
+import MediaPlayer from "@/components/ui/MediaPlayer"
 import { settingsState } from "@/store/settingsState"
 import { MIN_THUMBNAIL_SIZE } from "@/utils/constants"
 import htmlAttributesToProps from "@/utils/html"
@@ -29,7 +29,7 @@ const handleBskyVideo = (node) => {
     const thumbnailUrl = node.attribs.src
     const playlistUrl = thumbnailUrl.replace("thumbnail.jpg", "playlist.m3u8")
 
-    return <PlyrPlayer poster={thumbnailUrl} src={playlistUrl} />
+    return <MediaPlayer poster={thumbnailUrl} src={playlistUrl} />
   }
   return null
 }
@@ -274,7 +274,11 @@ const handleVideo = (node) => {
   }
 
   return (
-    <PlyrPlayer poster={node.attribs.poster} sourceType={sourceNode?.attribs.type} src={videoSrc} />
+    <MediaPlayer
+      poster={node.attribs.poster}
+      sourceType={sourceNode?.attribs.type}
+      src={videoSrc}
+    />
   )
 }
 
@@ -751,13 +755,11 @@ const ArticleBodyRenderer = ({
         }}
       >
         {isMedia && mediaPlayerEnclosure && (
-          <PlyrPlayer
+          <MediaPlayer
             enclosure={mediaPlayerEnclosure}
             poster={coverSource}
+            sourceType={mediaPlayerEnclosure.mime_type}
             src={mediaPlayerEnclosure.url}
-            style={{
-              maxWidth: mediaPlayerEnclosure.mime_type.startsWith("video/") ? "100%" : "400px",
-            }}
           />
         )}
         {parsedHtml}

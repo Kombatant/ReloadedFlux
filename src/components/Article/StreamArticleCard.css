@@ -225,10 +225,17 @@
   .stream-story-card
     .article-images-right
     .article-body
-    :is(pre, table, iframe, video, hr, figure, .image-wrapper, .code-block-container, .plyr):not(
-      .article-lead-image,
-      .article-lead-image *
-    ) {
+    :is(
+      pre,
+      table,
+      iframe,
+      video,
+      hr,
+      figure,
+      .image-wrapper,
+      .code-block-container,
+      .media-player
+    ):not(.article-lead-image, .article-lead-image *) {
     clear: right;
   }
 }

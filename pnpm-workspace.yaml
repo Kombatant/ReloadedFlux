@@ -11,7 +11,6 @@ overrides:
 allowBuilds:
   core-js: true
   esbuild: true
-  plyr: false
   simple-git-hooks: true
   unrs-resolver: true
 
