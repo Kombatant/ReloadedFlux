@@ -2,116 +2,38 @@
 
 Lire dans d'autres langues : [Deutsch](README.de-DE.md), [English](../README.md), [Español](README.es-ES.md), [简体中文](README.zh-CN.md)
 
-## Aperçu
+> [!IMPORTANT]  
+> Divers LLM ont servi de terrain de jeu pour générer du code et aider à forker, structurer et programmer le projet.
 
-ReloadedFlux est une interface web tierce pour [Miniflux](https://github.com/miniflux/v2), visant à offrir une expérience de lecture plus conviviale.
+ReloadedFlux est un lecteur web pour [Miniflux](https://miniflux.app). Au départ, c'était un fork de l'excellent ReactFlux, destiné à ajouter quelques fonctions qui me manquaient cruellement. Il est depuis devenu un projet à part entière :
 
-Versions Miniflux prises en charge : 2.1.4 et supérieures.
+- Disposition Combinée, avec les articles complets dans un flux continu
+  ![Disposition Combinée, thème sombre](../images/reloadedflux_combined.png)
 
-Les fonctionnalités principales incluent :
+- Disposition en Colonnes, avec la liste et l'article ouvert côte à côte dans des panneaux redimensionnables
+  ![Disposition en Colonnes, thème clair](../images/reloadedflux_columns.png)
 
-- Design d'interface moderne
-- Mise en page responsive avec support de gestes tactiles
-- Prise en charge du mode sombre et des thèmes personnalisés
-- Expérience de lecture personnalisable :
-  - Paramètres de police et de taille
-  - Ajustement de la largeur des articles
-  - Options d'alignement des titres
-  - Visionneuse d'images avec zoom et diaporama
-  - Amélioration des notes de bas de page
-  - Coloration syntaxique du code
-  - Temps de lecture estimé
-- Gestion des articles et des flux :
-  - Recherche avec une syntaxe similaire à Google
-  - Filtrage des articles par statut de lecture, date de publication, titre, contenu ou auteur
-  - Opérations par lot sur les flux
-  - Support de la récupération du texte intégral
-  - Dédoublonnage des articles par hash, titre ou URL
-  - Marquage automatique des articles comme lus lors du défilement
-- Fonctionnalités avancées :
-  - Raccourcis clavier (personnalisables)
-  - Mise à jour par lot de l'hôte des URLs de souscription filtrées (utile pour remplacer les instances RSSHub)
-  - Actualisation par lot des souscriptions récemment en erreur
-  - Sauvegarde d'articles vers des services tiers
-- Support multilingue (Deutsch / English / Español / Français / 简体中文)
-- D'autres fonctionnalités à découvrir...
+- Un aperçu des articles à lire dans la disposition en Colonnes quand aucun article n'est ouvert, et des suggestions pour continuer à la fin d'une liste
+  ![Aperçu avec le nombre d'articles non lus par flux](../images/reloadedflux_briefing.png)
 
-## Démo en ligne et captures d'écran
+- Résumés par IA avec Anthropic, Gemini, Perplexity, Ollama ou LM Studio
+  ![Résumé d'un article par IA](../images/reloadedflux_ai.png)
 
-Essayez ReloadedFlux avec notre [instance de démo en ligne](https://reloadedflux.pages.dev).
+- Vue chronologique facultative et arrière-plans de cartes aux couleurs de l'icône du flux
+  ![Vue chronologique avec arrière-plan de carte lumineux](../images/reloadedflux_timeline.png)
 
-Voyez à quoi ressemble ReloadedFlux dans différents thèmes :
+- Thèmes, polices et options de texte, avec aperçu en direct
+  ![Paramètres d'apparence](../images/reloadedflux_appearance.png)
 
-![screenshot](../images/screenshot.png)
-![devices](../images/devices.png)
+- Divers autres ajouts, dont le marquage comme lu selon l'ancienneté, les notifications par flux tant que l'application est ouverte, les avertissements pour les flux en erreur, la prise en charge de Full-Text RSS, l'intégration de publications des réseaux sociaux, les raccourcis clavier, l'import et l'export des paramètres et la traduction en grec
 
-## Démarrage rapide
+Je l'utilise tous les jours, mais il contient forcément des bugs. Comme d'habitude, vous l'utilisez à vos risques et périls. Pour en savoir plus sur l'origine du projet, consultez le README du projet d'origine, electh/ReactFlux:main.
 
-1. Assurez-vous d'avoir une instance fonctionnelle de Miniflux
-2. Utilisez directement notre [instance de démo en ligne](https://reloadedflux.pages.dev) ou déployez ReloadedFlux en utilisant l'une des méthodes ci-dessous
-3. Connectez-vous en utilisant votre nom d'utilisateur et mot de passe Miniflux ou la clé API (recommandé)
+# Installation
 
-## Déploiement
+Récupérez le contenu de la [branche `build`](https://github.com/Kombatant/ReloadedFlux/tree/build), qui suit `main`, et publiez-le sur votre serveur web préféré (oui, même Cloudflare Pages fonctionne). Les chemins inconnus doivent renvoyer `index.html`, et les notifications nécessitent HTTPS. Connectez-vous ensuite avec vos identifiants Miniflux ou un jeton d'API, et bonne lecture.
 
-### Cloudflare Pages
-
-ReloadedFlux est construit avec React et génère un ensemble de fichiers web statiques après la compilation, qui peuvent être directement déployés sur Cloudflare Pages.
-
-Vous pouvez le déployer sur Cloudflare Pages en sélectionnant `Framework preset` comme `Create React App`.
-
-### Utilisation des fichiers pré-construits
-
-Vous pouvez télécharger les fichiers pré-construits à partir de la branche `build` et les déployer sur n'importe quel service d'hébergement statique qui prend en charge les applications monopages (SPA).
-
-Assurez-vous de configurer la réécriture des URL pour rediriger toutes les requêtes vers `index.html`.
-
-Si vous déployez en utilisant Nginx, vous devrez peut-être ajouter la configuration suivante :
-
-```nginx
-location / {
-    try_files $uri $uri/ /index.html;
-}
-```
-
-Ou en utilisant Caddy, vous devrez peut-être ajouter la configuration suivante :
-
-```caddyfile
-try_files {path} {path}/ /index.html
-```
-
-### Vercel
-
-[![Déployer sur Vercel](https://vercel.com/button)](https://vercel.com/import/project?template=https://github.com/Kombatant/ReloadedFlux)
-
-### Docker
-
-[![dockeri.co](https://dockerico.blankenship.io/image/kombatant/reloadedflux)](https://hub.docker.com/r/kombatant/reloadedflux)
-
-```bash
-docker run -p 2000:2000 kombatant/reloadedflux
-```
-
-Ou en utilisant [Docker Compose](../docker-compose.yml):
-
-```bash
-docker-compose up -d
-```
-
-<!-- ### Zeabur (Obsolète, non recommandé)
-
-[![Déployer sur Zeabur](https://zeabur.com/button.svg)](https://zeabur.com/templates/OKXO3W) -->
-
-## Guide de traduction
-
-Pour nous aider à traduire ReloadedFlux dans votre langue, veuillez contribuer au dossier `locales` et envoyer une pull request.
-
-De plus, vous devez ajouter un fichier README pour la langue respective et le référencer dans tous les fichiers README existants.
-
-Vous devez également modifier certaines parties du code source pour inclure les packages de langue i18n pour `Arco Design` et `Day.js`.
-
-Pour des modifications détaillées, veuillez vous référer aux modifications dans la [PR #145](https://github.com/electh/ReactFlux/pull/145).
-
-### Traducteurs actuels
+# Traductions
 
 | Langue   | Traducteur                                      |
 | -------- | ----------------------------------------------- |
@@ -119,17 +41,3 @@ Pour des modifications détaillées, veuillez vous référer aux modifications d
 | Español  | [Victorhck](https://github.com/victorhck)       |
 | Français | [MickGe](https://github.com/MickGe)             |
 | 简体中文 | [Neko Aria](https://github.com/NekoAria)        |
-
-## Contributeurs
-
-> Merci à tous les contributeurs qui ont rendu ce projet encore plus génial !
-
-<a href="https://github.com/Kombatant/ReloadedFlux/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=Kombatant/ReloadedFlux" alt="Contributeurs pour ReloadedFlux" />
-</a>
-
-Créé avec [contrib.rocks](https://contrib.rocks).
-
-## Historique des étoiles
-
-[![Historique des étoiles](https://starchart.cc/Kombatant/ReloadedFlux.svg)](https://starchart.cc/Kombatant/ReloadedFlux)

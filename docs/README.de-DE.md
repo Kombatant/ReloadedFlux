@@ -2,116 +2,38 @@
 
 In anderen Sprachen lesen: [English](../README.md), [Español](README.es-ES.md), [Français](README.fr-FR.md), [简体中文](README.zh-CN.md)
 
-## Überblick
+> [!IMPORTANT]  
+> Verschiedene LLMs dienten als Spielwiese für die Codegenerierung und halfen dabei, das Projekt zu forken, zu strukturieren und zu programmieren.
 
-ReloadedFlux ist ein Drittanbieter-Web-Frontend für [Miniflux](https://github.com/miniflux/v2), das ein benutzerfreundlicheres Leseerlebnis bieten soll.
+ReloadedFlux ist ein Web-Reader für [Miniflux](https://miniflux.app). Angefangen hat er als Fork des hervorragenden ReactFlux, um ein paar Dinge zu ergänzen, die mir sehr gefehlt haben. Inzwischen ist daraus etwas Eigenes geworden:
 
-Unterstützte Miniflux-Versionen: 2.1.4 und höher.
+- Layout „Kombiniert“ mit vollständigen Artikeln in einem durchgehenden Strom
+  ![Layout „Kombiniert“, dunkles Design](../images/reloadedflux_combined.png)
 
-Die wichtigsten Merkmale sind:
+- Layout „Spalten“ mit der Liste und dem geöffneten Artikel nebeneinander, in Bereichen mit anpassbarer Größe
+  ![Layout „Spalten“, helles Design](../images/reloadedflux_columns.png)
 
-- Modernes Oberflächendesign
-- Responsives Layout mit Unterstützung von Touch-Gesten
-- Unterstützung für Darkmode und benutzerdefinierte Designs
-- Anpassbare Leseerfahrung:
-  - Einstellungen für Schriftfamilie und -größe
-  - Anpassung der Artikelbreite
-  - Optionen für Titelausrichtung
-  - Bildbetrachter mit Zoom und Diashow
-  - Fußnoten-Verbesserung
-  - Quelltext-Syntax-Hervorhebung
-  - Geschätzte Lesezeit
-- Verwaltung von Artikeln und Abonnements (_Feeds_):
-  - Google-artige Syntax für die Suche
-  - Filtern von Artikeln nach Lesestatus, Veröffentlichungsdatum, Titel, Inhalt oder Autor
-  - Stapel-Operationen für Abonnements (_Feeds_)
-  - Unterstützung für Volltextabruf
-  - Artikel nach Hashsumme, Titel oder URL de-duplizieren
-  - Artikel beim Scrollen automatisch als gelesen markieren
-- Erweiterte Funktionen:
-  - Tastenkürzel (anpassbar)
-  - Stapelaktualisierung des Hosts von gefilterten Abonnement-URLs (nützlich für den Austausch von RSSHub-Instanzen)
-  - Stapelaktualisierung fehlerhafter Abonnements
-  - Speichern von Artikeln in Diensten von Drittanbietern
-- I18n-Unterstützung (Deutsch / English / Español / Français / 简体中文)
-- Andere Funktionen warten darauf, entdeckt zu werden…
+- Eine Übersicht im Layout „Spalten“, wenn kein Artikel geöffnet ist, und Vorschläge zum Weiterlesen am Ende einer Liste
+  ![Übersicht mit ungelesenen Artikeln pro Feed](../images/reloadedflux_briefing.png)
 
-## Online-Demo & Screenshots
+- KI-Zusammenfassungen über Anthropic, Gemini, Perplexity, Ollama oder LM Studio
+  ![KI-Zusammenfassung eines Artikels](../images/reloadedflux_ai.png)
 
-ReloadedFlux mit unserer [Online-Demo-Instanz](https://reloadedflux.pages.dev) testen.
+- Optionale Zeitleistenansicht und Kartenhintergründe in den Farben des Feed-Symbols
+  ![Zeitleistenansicht mit leuchtendem Kartenhintergrund](../images/reloadedflux_timeline.png)
 
-So sieht ReloadedFlux in verschiedenen Designs aus:
+- Designs, Schriftarten und Textoptionen mit Live-Vorschau
+  ![Einstellungen zur Darstellung](../images/reloadedflux_appearance.png)
 
-![screenshot](../images/screenshot.png)
-![devices](../images/devices.png)
+- Verschiedene weitere Ergänzungen, darunter Als-gelesen-Markieren nach Alter, Benachrichtigungen pro Feed, solange die App geöffnet ist, Warnungen bei fehlerhaften Feeds, Unterstützung für Full-Text RSS, eingebettete Social-Media-Beiträge, Tastenkürzel, Import und Export der Einstellungen und eine griechische Übersetzung
 
-## Schnellstart
+Ich nutze ReloadedFlux täglich, aber Fehler gibt es bestimmt. Es gilt also das Übliche: Benutzung auf eigene Gefahr. Mehr über die Herkunft des Projekts steht in der README des Originals, electh/ReactFlux:main.
 
-1. Sicherstellen, dass eine funktionierende Miniflux-Instanz vorhanden ist
-2. Direkt unsere [Online-Demo-Instanz](https://reloadedflux.pages.dev) verwenden oder ReloadedFlux mit einer der folgenden Methoden einrichten
-3. Mit Miniflux-Benutzernamen und -Passwort oder mit API-Schlüssel (empfohlen) anmelden
+# Installation
 
-## Installation
+Lade den Inhalt des [Branches `build`](https://github.com/Kombatant/ReloadedFlux/tree/build) herunter, der `main` folgt, und veröffentliche ihn auf dem Webserver deiner Wahl (ja, sogar Cloudflare Pages funktioniert). Unbekannte Pfade müssen `index.html` ausliefern, und Benachrichtigungen benötigen HTTPS. Melde dich dann mit deinen Miniflux-Zugangsdaten oder einem API-Token an. Viel Spaß!
 
-### Cloudflare Pages
-
-ReloadedFlux wird mit React erstellt und generiert nach der Erstellung eine Reihe von statischen Webdateien, die direkt auf Cloudflare Pages bereitgestellt werden können.
-
-ReloadedFlux kann auf Cloudflare Pages eingerichtet werden, indem man `Framework preset` als `Create React App` auswählt.
-
-### Vorgenerierte Dateien verwenden
-
-Fertige Dateien können aus dem `build`-Zweig heruntergeladen und bei jedem statischen Hosting-Service eingesetzt werden, der Single-Page-Webanwendungen (SPA: _single-page applications_) unterstützt.
-
-Es sollte sichergestellt werden, dass das URL-Rewriting so konfiguriert ist, dass alle Anfragen auf `index.html` umgeleitet werden.
-
-Wird Nginx verwendet, muss möglicherweise folgende Konfiguration hinzugefügt werden:
-
-```nginx
-location / {
-    try_files $uri $uri/ /index.html;
-}
-```
-
-Wenn Caddy genutzt wird, muss möglicherweise diese Konfiguration hinzugefügt werden:
-
-```caddyfile
-try_files {path} {path}/ /index.html
-```
-
-### Vercel
-
-[![Deploy to Vercel](https://vercel.com/button)](https://vercel.com/import/project?template=https://github.com/Kombatant/ReloadedFlux)
-
-### Docker
-
-[![dockeri.co](https://dockerico.blankenship.io/image/kombatant/reloadedflux)](https://hub.docker.com/r/kombatant/reloadedflux)
-
-```bash
-docker run -p 2000:2000 kombatant/reloadedflux
-```
-
-Oder mit [Docker Compose](../docker-compose.yml):
-
-```bash
-docker-compose up -d
-```
-
-<!-- ### Zeabur (Veraltet, nicht empfohlen)
-
-[![Deploy to Zeabur](https://zeabur.com/button.svg)](https://zeabur.com/templates/OKXO3W) -->
-
-## Übersetzungsleitfaden
-
-Um uns bei der Übersetzung von ReloadedFlux in deine Sprache zu helfen, bitte den Ordner `locales` ergänzen und einen Pull-Request senden.
-
-Zusätzlich muss eine README-Datei für die jeweilige Sprache hinzufügt und diese in allen bestehenden README-Dateien referenziert werden.
-
-Es sollten auch Teile des Quellcodes geändert werden, um die i18n-Sprachpakete für `Arco Design` und `Day.js` einzubinden.
-
-Detaillierte Änderungen bitte [PR #145](https://github.com/electh/ReactFlux/pull/145) entnehmen.
-
-### Derzeit mit Übersetzungen Beitragende
+# Übersetzungen
 
 | Sprache  | Mitwirkende                                     |
 | -------- | ----------------------------------------------- |
@@ -119,17 +41,3 @@ Detaillierte Änderungen bitte [PR #145](https://github.com/electh/ReactFlux/pul
 | Español  | [Victorhck](https://github.com/victorhck)       |
 | Français | [MickGe](https://github.com/MickGe)             |
 | 简体中文 | [Neko Aria](https://github.com/NekoAria)        |
-
-## Mitwirkende
-
-> Danke an alle Mitwirkenden, die dieses Projekt noch großartiger gemacht haben!
-
-<a href="https://github.com/Kombatant/ReloadedFlux/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=Kombatant/ReloadedFlux" alt="An ReloadedFlux Mitwirkende" />
-</a>
-
-Erstellt mit [contrib.rocks](https://contrib.rocks).
-
-## Sternverlauf
-
-[![Star History](https://starchart.cc/Kombatant/ReloadedFlux.svg)](https://starchart.cc/Kombatant/ReloadedFlux)
