@@ -39,7 +39,7 @@
 
 .swipe-hint-label {
   overflow: hidden;
-  color: rgb(var(--primary-6));
+  color: var(--color-accent-text);
   font-size: var(--font-size-xs);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -60,6 +60,6 @@
 
 .swipe-hint-arrow {
   flex: 0 0 auto;
-  color: rgb(var(--primary-6));
+  color: var(--color-accent-text);
   font-size: 18px;
 }

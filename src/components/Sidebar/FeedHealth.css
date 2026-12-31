@@ -168,7 +168,7 @@
 }
 
 .feed-health-footer .app-inline-action {
-  color: rgb(var(--primary-6));
+  color: var(--color-accent-text);
 }
 
 .feed-health-footer .app-inline-action:disabled {

@@ -49,9 +49,9 @@
 }
 
 .app-layout-option input:checked + .app-layout-card {
-  border-color: rgb(var(--primary-6));
+  border-color: var(--color-accent-text);
   background-color: var(--color-primary-light-1);
-  color: rgb(var(--primary-6));
+  color: var(--color-accent-text);
   font-weight: 500;
 }
 

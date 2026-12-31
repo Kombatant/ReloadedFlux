@@ -89,7 +89,7 @@ body[arco-theme="dark"] .hero-dialog-logo {
 
 .hero-dialog-kicker {
   margin-bottom: var(--space-1);
-  color: rgb(var(--primary-6));
+  color: var(--color-accent-text);
   font-size: var(--font-size-xs);
   font-weight: 700;
   line-height: 1.2;
@@ -147,7 +147,7 @@ body[arco-theme="dark"] .hero-dialog-logo {
 .hero-dialog-link:hover {
   border-color: rgba(var(--primary-6), 0.4);
   background: var(--color-primary-light-1);
-  color: rgb(var(--primary-6));
+  color: var(--color-accent-text);
 }
 
 .hero-dialog-link:focus-visible {
@@ -210,7 +210,7 @@ body[arco-theme="dark"] .hero-dialog-logo {
 /* The highlighted row is the reason the dialog is open (e.g. the new build). */
 .hero-dialog-detail--highlight svg,
 .hero-dialog-detail--highlight strong {
-  color: rgb(var(--primary-6));
+  color: var(--color-accent-text);
 }
 
 @media screen and (max-width: 520px) {

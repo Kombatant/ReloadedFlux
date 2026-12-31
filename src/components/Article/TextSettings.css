@@ -47,7 +47,7 @@
 }
 
 .text-settings-footer .app-inline-action {
-  color: rgb(var(--primary-6));
+  color: var(--color-accent-text);
 }
 
 .text-settings-drawer .arco-drawer-content {

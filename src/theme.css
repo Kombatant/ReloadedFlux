@@ -25,8 +25,11 @@ body {
   --article-card-meta-color: var(--color-text-2);
   --article-card-subtle-color: var(--color-text-3);
 
-  /* Selected item in the sidebar (label, icon and count). */
-  --sidebar-selected-color: rgb(var(--primary-6));
+  /* The accent as text, icons and small marks (links, selected items, switched-on
+     controls). Palettes whose dark accent is too dark to read on a dark surface
+     lift it below; fills such as primary buttons keep --primary-6. */
+  --color-accent-text: rgb(var(--primary-6));
+  --color-accent-text-hover: rgb(var(--primary-5));
 
   /* Read articles fade in the stream and column views (the selected one never does). */
   --card-read-opacity: 0.5;
@@ -194,8 +197,8 @@ body[color-name="Green"] {
 }
 
 body[arco-theme="dark"][color-name="Green"] {
-  /* The dark accent is almost as dark as the selected row itself. */
-  --sidebar-selected-color: rgb(var(--primary-3));
+  --color-accent-text: rgb(var(--primary-3));
+  --color-accent-text-hover: rgb(var(--primary-2));
 
   --gray-1: 8, 14, 10;
   --gray-2: 11, 23, 16;
@@ -279,6 +282,9 @@ body[color-name="YInMn Blue"] {
 }
 
 body[arco-theme="dark"][color-name="YInMn Blue"] {
+  --color-accent-text: rgb(var(--primary-4));
+  --color-accent-text-hover: rgb(var(--primary-3));
+
   /* Darker grays with an extremely subtle blue hint (still reads gray) */
   --gray-1: 10, 10, 13;
   --gray-2: 16, 16, 20;

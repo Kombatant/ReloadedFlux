@@ -323,6 +323,6 @@
   width: 12px;
   height: 12px;
   margin-top: 24px;
-  border-color: rgb(var(--primary-6));
-  background-color: rgb(var(--primary-6));
+  border-color: var(--color-accent-text);
+  background-color: var(--color-accent-text);
 }

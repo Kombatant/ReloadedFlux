@@ -9,7 +9,7 @@
 
 .reading-progress-bar {
   height: 100%;
-  background-color: rgb(var(--primary-6));
+  background-color: var(--color-accent-text);
   transform: scaleX(0);
   transform-origin: left;
 }

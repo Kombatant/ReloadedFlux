@@ -22,7 +22,7 @@
 
 .app-icon-button.arco-btn-text.is-active:not(.arco-btn-disabled),
 .app-icon-button.arco-btn-text.is-active:not(.arco-btn-disabled):not(.arco-btn-loading):hover {
-  color: rgb(var(--primary-6));
+  color: var(--color-accent-text);
 }
 
 .app-icon-button.arco-btn-text.is-starred:not(.arco-btn-disabled),
@@ -92,7 +92,7 @@
 }
 
 .app-toolbar-button.arco-btn-text.is-active:not(.arco-btn-disabled) {
-  color: rgb(var(--primary-6));
+  color: var(--color-accent-text);
 }
 
 .app-toolbar-button.arco-btn-text.arco-btn-disabled {
@@ -207,7 +207,7 @@
 .app-segment.is-selected {
   background-color: var(--color-bg-1);
   box-shadow: var(--elev-raised);
-  color: rgb(var(--primary-6));
+  color: var(--color-accent-text);
   cursor: default;
 }
 
@@ -296,7 +296,7 @@ body[arco-theme="dark"] .app-segment.is-selected {
 .app-menu-item.is-checked,
 .app-menu-item.is-checked .app-menu-item-icon,
 .app-menu-item.is-checked .app-menu-item-suffix {
-  color: rgb(var(--primary-6));
+  color: var(--color-accent-text);
   font-weight: 500;
 }
 
@@ -399,8 +399,8 @@ body[arco-theme="dark"] .app-segment.is-selected {
 }
 
 .app-add-tag.arco-tag:hover {
-  border-color: rgb(var(--primary-6));
-  color: rgb(var(--primary-6));
+  border-color: var(--color-accent-text);
+  color: var(--color-accent-text);
 }
 
 /* EmptyState */
@@ -432,7 +432,7 @@ body[arco-theme="dark"] .app-segment.is-selected {
 
 .app-empty-state-icon--primary {
   background: var(--color-primary-light-1);
-  color: rgb(var(--primary-6));
+  color: var(--color-accent-text);
 }
 
 .app-empty-state-icon--success {

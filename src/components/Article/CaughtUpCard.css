@@ -79,7 +79,7 @@
   margin-bottom: var(--space-1);
   padding: 10px var(--space-3);
   background-color: var(--color-primary-light-1);
-  color: rgb(var(--primary-6));
+  color: var(--color-accent-text);
 }
 
 .up-next-row.is-primary:hover {

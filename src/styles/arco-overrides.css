@@ -23,6 +23,22 @@
   }
 }
 
+/* Arco writes accent text with the raw accent, which some dark palettes make too
+   dark to read (see --color-accent-text in theme.css). */
+.arco-btn-text:not(.arco-btn-disabled),
+.arco-btn-text:not(.arco-btn-disabled):not(.arco-btn-loading):hover,
+.arco-btn-text:not(.arco-btn-disabled):not(.arco-btn-loading):active,
+.arco-pagination-item-active,
+.arco-pagination-item-prev:not(.arco-pagination-item-disabled):hover,
+.arco-pagination-item-next:not(.arco-pagination-item-disabled):hover,
+.arco-spin-icon,
+.arco-spin-tip,
+.arco-message-info .arco-message-icon,
+.arco-message-loading .arco-message-icon,
+.arco-notification-info .arco-notification-icon {
+  color: var(--color-accent-text);
+}
+
 /* Let long dropdown menus (context menus, mark-read) grow to the viewport. */
 .arco-dropdown-menu {
   max-height: 100%;

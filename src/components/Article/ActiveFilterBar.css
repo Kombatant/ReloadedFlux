@@ -30,7 +30,7 @@
 
 .active-filter-bar-icon {
   flex: none;
-  color: rgb(var(--primary-6));
+  color: var(--color-accent-text);
   font-size: var(--icon-md);
 }
 
@@ -106,7 +106,7 @@
   height: var(--control-h-sm);
   padding: 0 10px;
   border-radius: var(--radius-md);
-  color: rgb(var(--primary-6));
+  color: var(--color-accent-text);
   font-weight: 500;
   white-space: nowrap;
 }

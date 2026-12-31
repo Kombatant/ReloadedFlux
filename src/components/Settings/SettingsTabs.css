@@ -88,7 +88,7 @@
 .settings-nav-item.is-active {
   background-color: var(--color-bg-1);
   box-shadow: var(--elev-raised);
-  color: rgb(var(--primary-6));
+  color: var(--color-accent-text);
   font-weight: 500;
 }
 
@@ -116,7 +116,7 @@
 
 .settings-pane-kicker {
   margin-bottom: var(--space-1);
-  color: rgb(var(--primary-6));
+  color: var(--color-accent-text);
   font-size: var(--font-size-xs);
   font-weight: 700;
   line-height: 1.2;

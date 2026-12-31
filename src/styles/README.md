@@ -17,6 +17,7 @@ shared pieces below instead of styling Arco components per screen.
 | Elevation       | `--elev-raised`, `--elev-1` … `--elev-3`                                                                      |
 | Surfaces        | `--surface-popup`, `--surface-popup-border` (menus, popovers, search)                                         |
 | Cards, panes    | `--card-surface`, `--card-sheen`, `--card-edge*`, `--card-shadow*`, `--card-radius`, `--card-selected-border` |
+| Accent text     | `--color-accent-text` for links, selected labels and icons (`theme.css`); `--primary-6` only for fills        |
 | Other           | `--color-star`, z-index scale `--z-*`                                                                         |
 
 Colour always comes from Arco tokens (`--color-*`, `--primary-*`, `--gray-*`)

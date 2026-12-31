@@ -13,8 +13,8 @@
 }
 
 .article-body a:hover {
-  border-bottom: 1px dotted rgb(var(--primary-5)); /* 设置链接文字颜色 */
-  color: rgb(var(--primary-5));
+  border-bottom: 1px dotted var(--color-accent-text-hover); /* 设置链接文字颜色 */
+  color: var(--color-accent-text-hover);
   text-decoration: none;
 }
 
@@ -120,8 +120,8 @@
 /* 文章内容链接样式 */
 .article-body a {
   transition: color 0.1s linear;
-  border-bottom: 1px dotted rgb(var(--primary-6)); /* 设置链接文字颜色 */
-  color: rgb(var(--primary-6));
+  border-bottom: 1px dotted var(--color-accent-text); /* 设置链接文字颜色 */
+  color: var(--color-accent-text);
   text-decoration: none;
 }
 
