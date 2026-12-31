@@ -36,15 +36,33 @@
       href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaiscreen/result.css"
     />
     <title>ReloadedFlux</title>
-    <script type="module" crossorigin src="/assets/index-8WRAYdWy.js"></script>
+    <script type="module" crossorigin src="/assets/index-Cd8q8PRb.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-Dd404Og2.js">
     <link rel="modulepreload" crossorigin href="/assets/arco-CYUEXRji.js">
     <link rel="modulepreload" crossorigin href="/assets/react-BIUGLWI9.js">
     <link rel="modulepreload" crossorigin href="/assets/highlight-N1SvrdZN.js">
     <link rel="stylesheet" crossorigin href="/assets/arco-M2_g7iu5.css">
-    <link rel="stylesheet" crossorigin href="/assets/index-BFcgVXKL.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-BxWFFMfi.css">
   <link rel="manifest" href="/manifest.webmanifest"></head>
   <body>
+    <script>
+      // Paint the saved theme before the app loads, so a dark one never starts on a white page.
+      try {
+        const settings = JSON.parse(localStorage.getItem("settings")) ?? {}
+        const mode = settings.themeMode ?? "system"
+        const isSystemDark = matchMedia("(prefers-color-scheme: dark)").matches
+        if (mode === "dark" || (mode === "system" && isSystemDark)) {
+          document.body.setAttribute("arco-theme", "dark")
+          document.body.setAttribute("color-name", settings.themeColor ?? "Blue")
+          document.body.style.colorScheme = "dark"
+          if (settings.oledMode || settings.themeColor === "OLED") {
+            document.body.dataset.oled = "on"
+          }
+        }
+      } catch {
+        // Without readable settings the app starts on its own defaults.
+      }
+    </script>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
     <div class="spinner">
