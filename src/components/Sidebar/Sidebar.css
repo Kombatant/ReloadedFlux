@@ -275,6 +275,44 @@
   background-color: transparent;
 }
 
+/* Room for the selected row's outline and shadow. Arco clips each group at the
+   rows' own edges, but only needs to while a group opens or closes (it then has
+   a pixel height inline). The feed list scrolls, so it has to keep clipping: it
+   gets padding for the outline and gives the space back as negative margin. */
+.sidebar-container
+  :is(
+    .arco-collapse,
+    .arco-collapse-item,
+    .arco-collapse-item-header,
+    .arco-collapse-item-content-expanded:not([style*="px"])
+  ) {
+  overflow: visible;
+}
+
+.sidebar-container .arco-collapse-item-content [data-simplebar] {
+  margin: -4px calc(var(--space-2) * -1) 0;
+  padding: 4px var(--space-2) 0;
+}
+
+/* Scrollbars run in the 8px gutter beside the rows, never over them. A long
+   feed group has its own inside the sidebar's, in the same gutter, so the
+   sidebar's steps aside while the pointer is over a group that scrolls. */
+.sidebar-scroll-area .simplebar-track.simplebar-vertical {
+  width: var(--space-2);
+}
+
+.sidebar-scroll-area
+  > [data-simplebar]:has(
+    .arco-collapse-item-content
+      [data-simplebar]:hover
+      > .simplebar-track.simplebar-vertical[style*="visible"]
+  )
+  > .simplebar-track.simplebar-vertical {
+  /* Moved, not hidden: SimpleBar takes any press inside a track's box, so a
+     transparent one would swallow drags meant for the group's bar. */
+  transform: translateX(-100vw);
+}
+
 .category-title:hover {
   background-color: var(--highlight-hover);
 }
@@ -285,8 +323,9 @@
   color: var(--color-accent-text) !important;
 }
 
-/* Arco colours the selected item's icon separately from its label. */
-.sidebar-container .arco-menu-selected .custom-menu-item > span > .arco-icon {
+/* Arco colours the selected item's icons separately from its label. */
+.sidebar-container .arco-menu-selected .custom-menu-item > span > .arco-icon,
+.sidebar-container .arco-menu-item.arco-menu-selected .sidebar-row-actions .arco-icon {
   color: var(--color-accent-text);
 }
 

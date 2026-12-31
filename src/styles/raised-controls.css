@@ -8,7 +8,9 @@
    - On hover both get the same accent outline and deeper shadow.
    - The parts of a group (segments, steppers, buttons on a shared track) are
      highlighted, while the group around them reacts as one control.
-   - Rows in a list, links and disabled controls are never raised.
+   - The current place (selected sidebar row, active Settings page) and a
+     switched-on pin are raised over their accent tint.
+   - Other rows in a list, links and disabled controls are never raised.
 
    Only box-shadow draws the outline, so borders stay free for focus and
    selection. The look comes from the --control-* tokens (tokens.css).
@@ -70,6 +72,24 @@
   &:hover,
   &[aria-expanded="true"] {
     box-shadow: var(--control-shadow-hover);
+  }
+}
+
+/* The current place, and the pin while it is on */
+:is(
+  .sidebar-container .arco-menu-selected,
+  .sidebar-container .submenu-active,
+  .settings-nav-item.is-active,
+  .sidebar-pin-button.arco-btn.is-active
+) {
+  background-image: var(--control-sheen-selected);
+  box-shadow: var(--control-shadow-selected);
+  transition: box-shadow var(--motion-fast) ease;
+
+  &:hover {
+    box-shadow:
+      0 0 0 1px var(--control-edge-hover),
+      var(--control-drop-tight);
   }
 }
 

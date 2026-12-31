@@ -474,7 +474,7 @@ const CategoryGroup = ({
         key={category.id}
         expandIcon={<IconRight />}
         name={`/category/${category.id}`}
-        style={{ position: "relative", overflow: "hidden" }}
+        style={{ position: "relative" }}
         header={
           <CategoryTitle
             category={category}

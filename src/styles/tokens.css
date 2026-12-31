@@ -115,6 +115,15 @@ body {
   --control-shadow:
     0 0 0 1px var(--control-edge), 0 -1px 0 var(--control-edge-top), var(--control-drop);
   --control-shadow-hover: 0 0 0 1px var(--control-edge-hover), var(--control-drop-hover);
+  /* A raised control that is switched on or marks where you are: the same light
+     over the accent tint, with the outline tinted to match. The shadow is short
+     enough for the 4px between sidebar rows. */
+  --control-sheen-selected: linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent);
+  --control-drop-tight:
+    0 1px 2px rgba(var(--gray-10), 0.16), 0 2px 4px -1px rgba(var(--gray-10), 0.24);
+  --control-shadow-selected:
+    0 0 0 1px color-mix(in srgb, var(--color-accent-text) 30%, transparent),
+    0 -1px 0 var(--control-edge-top), var(--control-drop-tight);
 
   /* Elevation */
   --elev-raised: 0 1px 2px rgba(0, 0, 0, 0.1);
@@ -147,6 +156,9 @@ body[arco-theme="dark"] {
   --control-bg: linear-gradient(180deg, rgba(var(--gray-9), 0.12), rgba(var(--gray-9), 0.06));
   --control-bg-hover: linear-gradient(180deg, rgba(var(--gray-9), 0.2), rgba(var(--gray-9), 0.12));
   --control-drop: 0 1px 2px rgba(0, 0, 0, 0.6), 0 3px 8px -2px rgba(0, 0, 0, 0.7);
+  /* Fades out above the text, which needs the darker tint behind it. */
+  --control-sheen-selected: linear-gradient(180deg, rgba(var(--gray-9), 0.1), transparent 34%);
+  --control-drop-tight: 0 1px 2px rgba(0, 0, 0, 0.7), 0 2px 4px -1px rgba(0, 0, 0, 0.85);
   --control-drop-hover: 0 2px 4px rgba(0, 0, 0, 0.6), 0 8px 18px -4px rgba(0, 0, 0, 0.9);
   --surface-notification: var(--surface-popup);
   --card-surface: var(--color-bg-1);
