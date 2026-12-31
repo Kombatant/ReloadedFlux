@@ -124,9 +124,15 @@ const Appearance = () => {
 
         <SettingItem
           description={polyglot.t("appearance.oled_mode_description")}
+          disabled={!isDark}
+          disabledLabel={polyglot.t("settings.disabled_label")}
           title={polyglot.t("appearance.oled_mode_label")}
         >
-          <Switch checked={oledMode} onChange={(value) => updateSettings({ oledMode: value })} />
+          <Switch
+            checked={oledMode}
+            disabled={!isDark}
+            onChange={(value) => updateSettings({ oledMode: value })}
+          />
         </SettingItem>
 
         <SettingItem
