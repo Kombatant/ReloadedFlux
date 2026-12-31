@@ -39,6 +39,23 @@
   color: var(--color-accent-text);
 }
 
+/* Rows Arco highlights itself, on the shared highlight colours. */
+.arco-dropdown-menu-item:not(.arco-dropdown-menu-item-disabled):hover,
+.arco-menu-light .arco-menu-item:not(.arco-menu-disabled, .arco-menu-selected):hover,
+.arco-select-popup
+  .arco-select-option:not(.arco-select-option-disabled, .arco-select-option-selected):hover,
+.arco-select-popup
+  .arco-select-option-hover:not(.arco-select-option-disabled, .arco-select-option-selected),
+.arco-picker-cell:not(.arco-picker-cell-selected):hover .arco-picker-date-value {
+  background-color: var(--highlight-hover);
+}
+
+.arco-select-popup .arco-select-option.arco-select-option-selected,
+.arco-pagination-item.arco-pagination-item-active {
+  background-color: var(--highlight-selected);
+  color: var(--color-accent-text);
+}
+
 /* Let long dropdown menus (context menus, mark-read) grow to the viewport. */
 .arco-dropdown-menu {
   max-height: 100%;
@@ -68,6 +85,18 @@
 /* Confirmations have no title bar, so the band washes the whole dialog. */
 .arco-modal-wrapper .arco-modal-simple:not(.hero-dialog) {
   background: var(--surface-band);
+}
+
+/* Popup notifications float over everything: a surface that stands off the
+   cards, the same lit top edge, the top elevation. The attribute selectors
+   outrank Arco's per-type colours. */
+.arco-notification[class*="arco-notification-"],
+.arco-message[class*="arco-message-"] {
+  border-color: var(--surface-popup-border);
+  border-top-color: var(--control-edge-top);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-notification);
+  box-shadow: var(--elev-3);
 }
 
 /* Popconfirm is the same confirmation in a bubble: same surface. The band

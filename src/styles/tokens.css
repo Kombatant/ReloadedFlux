@@ -65,6 +65,8 @@ body {
      the sidebar surface lifted a little toward the next step. */
   --surface-popup: color-mix(in srgb, var(--color-neutral-2) 70%, var(--color-neutral-3));
   --surface-popup-border: var(--color-border-2);
+  /* Popup notifications: the cards' surface in light mode, the menus' in dark. */
+  --surface-notification: var(--card-surface);
   /* Dialog band: the accent-tinted wash behind a dialog's heading (hero
      header, form dialog title bar, Settings rail). */
   --surface-band:
@@ -94,6 +96,26 @@ body {
     var(--card-shadow-hover);
   --card-selected-border: var(--card-selected-accent, rgb(var(--primary-6)));
 
+  /* Highlighted rows and parts: menu items, list rows, segments. Translucent, so
+     they show on every surface; Arco's opaque light fills match the menus and
+     the app background and disappear on them. */
+  --highlight-hover: rgba(var(--gray-10), 0.08);
+  --highlight-selected: rgba(var(--primary-6), 0.18);
+
+  /* Raised controls (raised-controls.css): one resting look and one hover look,
+     lit like the cards. The outline is part of the shadow. */
+  --control-edge: rgba(var(--gray-10), 0.12);
+  --control-edge-top: var(--control-edge);
+  --control-edge-hover: color-mix(in srgb, var(--color-accent-text) 55%, transparent);
+  --control-bg: linear-gradient(var(--card-surface), var(--card-surface));
+  --control-bg-hover: var(--control-bg);
+  --control-drop: 0 1px 2px rgba(var(--gray-10), 0.12), 0 3px 7px -2px rgba(var(--gray-10), 0.18);
+  --control-drop-hover:
+    0 2px 4px rgba(var(--gray-10), 0.16), 0 8px 16px -4px rgba(var(--gray-10), 0.38);
+  --control-shadow:
+    0 0 0 1px var(--control-edge), 0 -1px 0 var(--control-edge-top), var(--control-drop);
+  --control-shadow-hover: 0 0 0 1px var(--control-edge-hover), var(--control-drop-hover);
+
   /* Elevation */
   --elev-raised: 0 1px 2px rgba(0, 0, 0, 0.1);
   --elev-1: var(--shadow);
@@ -115,6 +137,18 @@ body[arco-theme="dark"] {
   --elev-2: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
   --elev-3: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
 
+  --highlight-hover: rgba(var(--gray-9), 0.1);
+  --highlight-selected: color-mix(in srgb, var(--color-accent-text) 20%, transparent);
+
+  /* Translucent, so controls stay in tone on every dark surface. */
+  --control-edge: rgba(var(--gray-9), 0.14);
+  --control-edge-top: rgba(var(--gray-9), 0.24);
+  --control-edge-hover: color-mix(in srgb, var(--color-accent-text) 65%, transparent);
+  --control-bg: linear-gradient(180deg, rgba(var(--gray-9), 0.12), rgba(var(--gray-9), 0.06));
+  --control-bg-hover: linear-gradient(180deg, rgba(var(--gray-9), 0.2), rgba(var(--gray-9), 0.12));
+  --control-drop: 0 1px 2px rgba(0, 0, 0, 0.6), 0 3px 8px -2px rgba(0, 0, 0, 0.7);
+  --control-drop-hover: 0 2px 4px rgba(0, 0, 0, 0.6), 0 8px 18px -4px rgba(0, 0, 0, 0.9);
+  --surface-notification: var(--surface-popup);
   --card-surface: var(--color-bg-1);
   --card-sheen: linear-gradient(180deg, rgba(var(--gray-9), 0.035), rgba(var(--gray-9), 0) 140px);
   --card-edge: rgba(var(--gray-9), 0.12);

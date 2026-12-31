@@ -204,13 +204,7 @@ body[arco-theme="dark"] .item-count-feed {
 }
 
 .sidebar-pin-button.is-active {
-  background-color: var(--color-primary-light-1);
-}
-
-body:not([arco-theme="dark"])
-  .sidebar-pin-button.app-icon-button.arco-btn-text.is-active:not(.arco-btn-disabled) {
-  background-color: rgba(var(--primary-6), 0.16);
-  box-shadow: inset 0 0 0 1px rgba(var(--primary-6), 0.32);
+  background-color: var(--highlight-selected);
 }
 
 /* Section captions ("Articles", "Feeds") share the menu section-title style. */
@@ -287,12 +281,12 @@ body:not([arco-theme="dark"])
 }
 
 .category-title:hover {
-  background-color: var(--color-neutral-3);
+  background-color: var(--highlight-hover);
 }
 
 .submenu-active,
 .sidebar-container .arco-menu-selected {
-  background-color: var(--color-neutral-3) !important;
+  background-color: var(--highlight-selected) !important;
   color: var(--color-accent-text) !important;
 }
 
@@ -333,7 +327,7 @@ body:not([arco-theme="dark"])
 }
 
 .sidebar-container .arco-icon-hover.arco-collapse-item-icon-hover:hover::before {
-  background-color: var(--color-neutral-3);
+  background-color: var(--highlight-hover);
 }
 
 .sidebar-container {
@@ -373,5 +367,5 @@ body:not([arco-theme="dark"])
 .sidebar-container .arco-menu-light .arco-menu-group-title:hover,
 .sidebar-container .arco-menu-light .arco-menu-pop-header:hover,
 .sidebar-container .arco-menu-light .arco-menu-inline-header:hover {
-  background-color: var(--color-neutral-3);
+  background-color: var(--highlight-hover);
 }

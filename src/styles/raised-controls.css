@@ -1,0 +1,153 @@
+/* ---------------------------------------------------------------------------
+   How controls stand off the page. One rule for the whole app, so no control
+   needs hover styling of its own:
+
+   - Boxed controls (push buttons, selects, fields, switches, segmented controls,
+     control groups, option cards, clickable tags, swatches) are raised at rest.
+   - Ghost controls (icon and text buttons, close buttons) are flat at rest.
+   - On hover both get the same accent outline and deeper shadow.
+   - The parts of a group (segments, steppers, buttons on a shared track) are
+     highlighted, while the group around them reacts as one control.
+   - Rows in a list, links and disabled controls are never raised.
+
+   Only box-shadow draws the outline, so borders stay free for focus and
+   selection. The look comes from the --control-* tokens (tokens.css).
+   --------------------------------------------------------------------------- */
+
+/* Boxed controls on the neutral surface */
+:is(
+  .app-control-group,
+  .app-segmented,
+  .arco-btn.arco-btn-secondary:not(
+      .arco-btn-disabled,
+      .profile-menu-trigger,
+      [class*="arco-btn-status-"]
+    ),
+  .arco-select:not(.arco-select-disabled, .arco-select-error, .arco-input-group-wrapper *)
+    > .arco-select-view,
+  .arco-input-group-wrapper:not(:has(.arco-input-disabled)),
+  .arco-input-inner-wrapper:not(
+    .arco-input-inner-wrapper-disabled,
+    .arco-input-inner-wrapper-error,
+    .arco-input-group-wrapper *
+  ),
+  .arco-input:not(
+    .arco-input-disabled,
+    .arco-input-error,
+    .arco-input-inner-wrapper *,
+    .arco-input-group-wrapper *
+  ),
+  .arco-textarea:not(.arco-textarea-disabled, .arco-textarea-error),
+  .arco-tag:is(.tag-style, .hotkey-tag, .app-add-tag):not(.arco-tag-red),
+  .app-layout-option:not(.is-disabled) input:not(:checked) + .app-layout-card
+) {
+  background-color: transparent;
+  background-image: var(--control-bg);
+  box-shadow: var(--control-shadow);
+  transition: box-shadow var(--motion-fast) ease;
+
+  &:hover {
+    background-image: var(--control-bg-hover);
+    box-shadow: var(--control-shadow-hover);
+  }
+}
+
+/* Boxed controls that carry a colour of their own */
+:is(
+  .arco-btn.arco-btn-primary:not(.arco-btn-disabled, .arco-btn-loading),
+  .arco-btn.arco-btn-secondary[class*="arco-btn-status-"]:not(.arco-btn-disabled),
+  .arco-btn.profile-menu-trigger:not(.arco-btn-disabled),
+  .arco-switch:not(.arco-switch-disabled),
+  .arco-select-error > .arco-select-view,
+  .arco-input-inner-wrapper-error,
+  .arco-tag.arco-tag-red.hotkey-tag,
+  .arco-pagination-item-active,
+  .app-layout-option:not(.is-disabled) input:checked + .app-layout-card,
+  .up-next-row.is-primary
+) {
+  box-shadow: var(--control-shadow);
+
+  &:hover,
+  &[aria-expanded="true"] {
+    box-shadow: var(--control-shadow-hover);
+  }
+}
+
+/* Ghost controls */
+:is(
+  .arco-btn.arco-btn-text:not(.arco-btn-disabled, .arco-btn-loading, .app-control-group *):hover,
+  .arco-btn.arco-btn-text.is-open:not(.arco-btn-disabled, .app-control-group *),
+  .up-next-row:not(.is-primary):hover,
+  .active-filter-chip-remove:hover,
+  .active-filter-bar-clear:hover,
+  .arco-pagination-item:not(.arco-pagination-item-disabled, .arco-pagination-item-active):hover
+),
+.arco-icon-hover:is(.arco-modal-close-icon, .arco-drawer-close-icon):hover::before,
+:is(.arco-notification-close-btn, .arco-message-close-btn) .arco-icon-hover:hover::before {
+  background-image: var(--control-bg-hover);
+  box-shadow: var(--control-shadow-hover);
+}
+
+/* Linked cards inside an article have a border already; swap it for the outline. */
+:is(.social-embed-placeholder, .social-card-clickable):hover {
+  border-color: transparent;
+  box-shadow: var(--control-shadow-hover);
+}
+
+/* Parts of a group */
+.app-segment:not(.is-selected):hover,
+.app-control-group .arco-btn.arco-btn-text:not(.arco-btn-disabled, .arco-btn-loading):hover,
+.app-control-group .arco-btn.arco-btn-text.is-open:not(.arco-btn-disabled),
+.arco-input-number-step-button:not(.arco-input-number-step-button-disabled):hover,
+.arco-input-group-addbefore .arco-select:not(.arco-select-disabled):hover .arco-select-view {
+  background-color: var(--highlight-hover);
+  color: var(--color-text-1);
+}
+
+/* A field with buttons or units attached is one box: the wrapper is raised and
+   its pieces let that surface through. */
+.arco-input-group-wrapper:not(:has(.arco-input-disabled)) {
+  border-radius: var(--border-radius-small);
+
+  &
+    :is(
+      .arco-input-group-addbefore,
+      .arco-input-group-addafter,
+      .arco-input-inner-wrapper,
+      .arco-input-number-step-button:not(:hover)
+    ) {
+    background-color: transparent;
+  }
+}
+
+/* The field being edited keeps a solid accent outline, hovered or not. */
+:is(.arco-input-group-wrapper, .arco-input-inner-wrapper, .arco-input, .arco-textarea):not(
+    .arco-input-group-wrapper *,
+    .arco-input-inner-wrapper *
+  ):focus-within {
+  border-color: transparent;
+  box-shadow:
+    0 0 0 1px var(--color-accent-text),
+    var(--control-drop-hover);
+}
+
+.arco-input-group-wrapper .arco-input-inner-wrapper-focus {
+  border-color: transparent;
+}
+
+/* Small marks: the knob, the thumb and the tick box are what stands up. */
+.arco-switch-dot {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.arco-slider-button::after,
+.arco-checkbox:not(.arco-checkbox-disabled) .arco-checkbox-mask,
+.arco-radio:not(.arco-radio-disabled) .arco-radio-mask {
+  box-shadow: var(--control-drop);
+}
+
+.arco-slider:hover .arco-slider-button::after,
+.arco-checkbox:not(.arco-checkbox-disabled):hover .arco-checkbox-mask,
+.arco-radio:not(.arco-radio-disabled):hover .arco-radio-mask {
+  box-shadow: var(--control-shadow-hover);
+}

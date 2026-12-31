@@ -50,11 +50,6 @@
   background-color: var(--brand-icon-background);
 }
 
-.profile-menu-trigger.arco-btn:not(.arco-btn-disabled):hover,
-.profile-menu-trigger.arco-btn[aria-expanded="true"] {
-  box-shadow: 0 0 0 2px var(--color-border-3);
-}
-
 .profile-menu-trigger.arco-btn:focus-visible {
   outline: 2px solid rgb(var(--primary-6));
   outline-offset: 3px;

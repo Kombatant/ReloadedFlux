@@ -80,14 +80,13 @@
 }
 
 .settings-nav-item:hover {
-  background-color: var(--color-fill-2);
+  background-color: var(--highlight-hover);
   color: var(--color-text-1);
 }
 
 /* Raised like the selected segment of a SegmentedControl. */
 .settings-nav-item.is-active {
-  background-color: var(--color-bg-1);
-  box-shadow: var(--elev-raised);
+  background-color: var(--highlight-selected);
   color: var(--color-accent-text);
   font-weight: 500;
 }

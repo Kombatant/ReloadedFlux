@@ -22,7 +22,9 @@
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: background-color var(--motion-fast) ease;
+  transition:
+    background-color var(--motion-fast) ease,
+    box-shadow var(--motion-fast) ease;
 }
 
 .up-next-row:hover {

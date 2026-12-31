@@ -1,7 +1,8 @@
 /* ---------------------------------------------------------------------------
    Shared control skins (direction A, "ghost buttons"). Every action button,
    segmented control and menu in the app renders through these classes, so
-   Classic, Stream, Settings and the sidebar look and behave the same.
+   Classic, Stream, Settings and the sidebar look and behave the same. Which of
+   them are raised, and when, is decided in styles/raised-controls.css.
    --------------------------------------------------------------------------- */
 
 /* IconButton: borderless 32px 8px-radius square, neutral until hovered. */
@@ -11,7 +12,6 @@
 
 .app-icon-button.arco-btn-text:not(.arco-btn-disabled):not(.arco-btn-loading):hover,
 .app-icon-button.arco-btn-text.is-open:not(.arco-btn-disabled) {
-  background-color: var(--color-fill-2);
   color: var(--color-text-1);
 }
 
@@ -47,7 +47,10 @@
   border-radius: var(--radius-md);
   transition:
     background-color var(--motion-fast) ease,
-    color var(--motion-fast) ease;
+    border-color var(--motion-fast) ease,
+    box-shadow var(--motion-fast) ease,
+    color var(--motion-fast) ease,
+    transform var(--motion-fast) ease;
 }
 
 .app-icon-button.arco-btn > svg,
@@ -73,7 +76,10 @@
   font-weight: 500;
   transition:
     background-color var(--motion-fast) ease,
-    color var(--motion-fast) ease;
+    border-color var(--motion-fast) ease,
+    box-shadow var(--motion-fast) ease,
+    color var(--motion-fast) ease,
+    transform var(--motion-fast) ease;
 }
 
 .app-toolbar-button.app-toolbar-button--icon-only.arco-btn {
@@ -87,7 +93,6 @@
 
 .app-toolbar-button.arco-btn-text:not(.arco-btn-disabled):not(.arco-btn-loading):hover,
 .app-toolbar-button.arco-btn-text.is-open:not(.arco-btn-disabled) {
-  background-color: var(--color-fill-2);
   color: var(--color-text-1);
 }
 
@@ -128,7 +133,7 @@
   line-height: 16px;
 }
 
-/* Control group: related ghost buttons on one quiet track (reading pane
+/* Control group: related ghost buttons on one raised track (reading pane
    prev/next, the Classic list's tools). Buttons inside drop to 28px. */
 .app-control-group {
   display: inline-flex;
@@ -136,9 +141,7 @@
   align-items: center;
   gap: 2px;
   padding: 2px;
-  border: 1px solid var(--color-border-2);
   border-radius: var(--radius-md);
-  background-color: var(--color-fill-1);
 }
 
 .app-control-group .app-icon-button.arco-btn {
@@ -155,7 +158,7 @@
   border-radius: var(--radius-sm);
 }
 
-/* SegmentedControl: fill-2 track, the selected segment raised on bg-1. */
+/* SegmentedControl: raised track, the selected segment tinted with the accent. */
 .app-segmented {
   display: inline-grid;
   flex: 0 0 auto;
@@ -166,7 +169,6 @@
   height: var(--control-h-md);
   padding: 3px;
   border-radius: var(--radius-md);
-  background-color: var(--color-fill-2);
 }
 
 /* CustomTooltip wraps each segment in a span; that span is the grid item. */
@@ -205,17 +207,9 @@
 }
 
 .app-segment.is-selected {
-  background-color: var(--color-bg-1);
-  box-shadow: var(--elev-raised);
+  background-color: var(--highlight-selected);
   color: var(--color-accent-text);
   cursor: default;
-}
-
-/* On dark surfaces a raised grey thumb muddies the accent text; use the same
-   primary tint as other selected states instead. */
-body[arco-theme="dark"] .app-segment.is-selected {
-  background-color: var(--color-primary-light-1);
-  box-shadow: none;
 }
 
 .app-segment:focus-visible {
@@ -258,7 +252,11 @@ body[arco-theme="dark"] .app-segment.is-selected {
 }
 
 .app-menu .arco-dropdown-menu-item:not(.arco-dropdown-menu-item-disabled):hover {
-  background-color: var(--color-fill-2);
+  background-color: var(--highlight-hover);
+}
+
+.app-menu .arco-dropdown-menu-item:has(.app-menu-item.is-checked) {
+  background-color: var(--highlight-selected);
 }
 
 .app-menu-item {
@@ -393,13 +391,10 @@ body[arco-theme="dark"] .app-segment.is-selected {
 .app-add-tag.arco-tag {
   width: 32px;
   justify-content: center;
-  border: 1px dashed var(--color-border-3);
-  background-color: transparent;
   cursor: pointer;
 }
 
 .app-add-tag.arco-tag:hover {
-  border-color: var(--color-accent-text);
   color: var(--color-accent-text);
 }
 

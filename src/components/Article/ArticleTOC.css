@@ -31,5 +31,5 @@
 }
 
 .toc-menu-container .arco-menu-item:hover {
-  background-color: var(--color-fill-2);
+  background-color: var(--highlight-hover);
 }

@@ -47,7 +47,7 @@
 
 .feed-health-row:hover,
 .feed-health-row[aria-expanded="true"] {
-  background-color: var(--color-neutral-3);
+  background-color: var(--highlight-hover);
 }
 
 .feed-health-row:focus-visible {
