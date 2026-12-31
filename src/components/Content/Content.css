@@ -5,19 +5,23 @@
   overflow: hidden;
 }
 
+/* The reading pane (and its empty state) floats like the article cards. */
 .article-container {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  background-color: var(--color-bg-1);
+  background-color: var(--card-surface);
+  background-image: var(--card-sheen);
   position: relative;
   overflow: hidden;
   flex: 1;
   min-width: 0;
   width: auto;
-  border: 1px solid var(--pane-border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--pane-shadow);
+  border: 1px solid var(--card-edge);
+  border-top-color: var(--card-edge-top);
+  border-bottom-color: var(--card-edge-bottom);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
   margin: 10px 10px 10px 0;
   min-height: 0;
 }
@@ -30,52 +34,23 @@
   align-items: center;
   padding: 40px 16px;
   color: var(--color-text-3);
-  background-color: var(--color-bg-1);
+  background-color: var(--card-surface);
+  background-image: var(--card-sheen);
   position: relative;
   overflow: hidden;
-  border: 1px solid var(--pane-border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--pane-shadow);
+  border: 1px solid var(--card-edge);
+  border-top-color: var(--card-edge-top);
+  border-bottom-color: var(--card-edge-bottom);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
   margin: 10px 10px 10px 0;
   min-width: 0;
-}
-
-.article-container::before,
-.content-empty::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
 }
 
 .article-container > *,
 .content-empty > * {
   position: relative;
   z-index: 1;
-}
-
-body:not([arco-theme="dark"]) .article-container::before,
-body:not([arco-theme="dark"]) .content-empty::before {
-  background-image: linear-gradient(
-    180deg,
-    var(--color-neutral-2) 0%,
-    var(--color-bg-1) 5%,
-    var(--color-bg-1) 95%,
-    var(--color-neutral-2) 100%
-  );
-}
-
-body[arco-theme="dark"] .article-container::before,
-body[arco-theme="dark"] .content-empty::before {
-  background-image: linear-gradient(
-    180deg,
-    rgba(23, 23, 26, 0) 0%,
-    rgba(0, 0, 0, 1) 5%,
-    rgba(0, 0, 0, 1) 95%,
-    rgba(23, 23, 26, 0) 100%
-  );
 }
 
 .entry-col {
@@ -101,7 +76,7 @@ body[arco-theme="dark"] .content-empty::before {
     box-shadow: none;
     margin: 0;
     padding-bottom: env(safe-area-inset-bottom) !important;
-    background-color: var(--color-bg-1);
+    background: var(--color-bg-1);
   }
   .content-empty {
     display: none;

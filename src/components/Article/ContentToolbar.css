@@ -14,7 +14,7 @@
 }
 
 /* Classic sits on the list column's surface (no block of its own) and insets
-   its title to line up with the card text below (list 10px + card 12px). */
+   its title to line up with the card text below (list 14px + card 12px). */
 .content-toolbar--classic {
   padding: 2px 14px 10px 12px;
   background-color: transparent;

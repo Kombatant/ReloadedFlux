@@ -1,7 +1,12 @@
-/* The Stream pane meets the sidebar without a line (App.css hides the sidebar
-   edge and splitter); fill, radius and shadow still set it apart. */
+/* The Stream pane has no frame: it paints the app background, so the cards are
+   the only surfaces and float straight on it. It runs to the window's bottom
+   edge; a gap there would slice the last card along a visible line. */
 .article-container.story-stream-layout {
+  margin-bottom: 0;
   border-color: transparent;
+  border-radius: 0;
+  background: var(--color-neutral-2);
+  box-shadow: none;
 }
 
 .story-stream-toolbar {
@@ -10,8 +15,7 @@
   position: relative;
   z-index: 3;
   padding: 8px 18px 10px;
-  background:
-    linear-gradient(180deg, rgba(var(--primary-6), 0.08) 0%, transparent 45%), var(--color-bg-1);
+  background: var(--color-neutral-2);
 }
 
 /* Instead of a hard border, the toolbar's bottom edge fades out over the list,
@@ -26,8 +30,8 @@
   height: var(--story-stream-toolbar-fade);
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--color-bg-1) 88%, transparent) 0%,
-    color-mix(in srgb, var(--color-bg-1) 45%, transparent) 50%,
+    color-mix(in srgb, var(--color-neutral-2) 88%, transparent) 0%,
+    color-mix(in srgb, var(--color-neutral-2) 45%, transparent) 50%,
     transparent 100%
   );
   pointer-events: none;

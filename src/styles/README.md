@@ -6,18 +6,18 @@ shared pieces below instead of styling Arco components per screen.
 
 ## Tokens (`tokens.css`)
 
-| Group           | Tokens                                                                                                      |
-| --------------- | ----------------------------------------------------------------------------------------------------------- |
-| Radius          | `--radius-xs` 4 · `--radius-sm` 6 · `--radius-md` 8 · `--radius-lg` 10 · `--radius-pill` · `--radius-round` |
-| Control size    | `--control-h-sm` 28 · `--control-h-md` 32 · `--control-h-lg` 40 · `--icon-sm/md/lg` 12/16/20                |
-| Settings widths | `--control-w-sm` (selects, numbers) · `--control-w-lg` (free text, model names)                             |
-| Spacing         | `--space-1` … `--space-8` (4px steps)                                                                       |
-| Type            | `--font-size-xs` … `--font-size-xl`, `--font-size-title`                                                    |
-| Motion          | `--motion-fast/base/slow`, `--ease-standard`; `body[data-animations="off"]` mirrors the in-app toggle       |
-| Elevation       | `--elev-raised`, `--elev-1` … `--elev-3`                                                                    |
-| Surfaces        | `--surface-popup`, `--surface-popup-border` (menus, popovers, search)                                       |
-| Cards           | `--card-radius`, `--card-border`, `--card-hover-bg`, `--card-selected-border`                               |
-| Other           | `--color-star`, z-index scale `--z-*`                                                                       |
+| Group           | Tokens                                                                                                        |
+| --------------- | ------------------------------------------------------------------------------------------------------------- |
+| Radius          | `--radius-xs` 4 · `--radius-sm` 6 · `--radius-md` 8 · `--radius-lg` 10 · `--radius-pill` · `--radius-round`   |
+| Control size    | `--control-h-sm` 28 · `--control-h-md` 32 · `--control-h-lg` 40 · `--icon-sm/md/lg` 12/16/20                  |
+| Settings widths | `--control-w-sm` (selects, numbers) · `--control-w-lg` (free text, model names)                               |
+| Spacing         | `--space-1` … `--space-8` (4px steps)                                                                         |
+| Type            | `--font-size-xs` … `--font-size-xl`, `--font-size-title`                                                      |
+| Motion          | `--motion-fast/base/slow`, `--ease-standard`; `body[data-animations="off"]` mirrors the in-app toggle         |
+| Elevation       | `--elev-raised`, `--elev-1` … `--elev-3`                                                                      |
+| Surfaces        | `--surface-popup`, `--surface-popup-border` (menus, popovers, search)                                         |
+| Cards, panes    | `--card-surface`, `--card-sheen`, `--card-edge*`, `--card-shadow*`, `--card-radius`, `--card-selected-border` |
+| Other           | `--color-star`, z-index scale `--z-*`                                                                         |
 
 Colour always comes from Arco tokens (`--color-*`, `--primary-*`, `--gray-*`)
 as overridden per palette in `theme.css`. Dark-mode fills are derived from the

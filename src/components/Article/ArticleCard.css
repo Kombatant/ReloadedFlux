@@ -164,14 +164,20 @@
 
 .card-wrapper {
   position: relative;
-  border: 1px solid transparent;
+  border: 1px solid var(--card-edge);
+  border-top-color: var(--card-edge-top);
+  border-bottom-color: var(--card-edge-bottom);
   border-radius: var(--card-radius);
-  background-color: transparent;
+  background-color: var(--card-surface);
+  background-image: var(--card-sheen);
+  box-shadow: var(--card-shadow);
   cursor: pointer;
   transition:
     background-color var(--motion-base),
     border-color var(--motion-base),
-    opacity var(--motion-base);
+    box-shadow var(--motion-base),
+    opacity var(--motion-base),
+    transform var(--motion-base) var(--ease-standard);
   padding: 11px;
   user-select: none;
   overflow: hidden;
@@ -180,8 +186,16 @@
   transform: translateZ(0);
 }
 
-.card-wrapper:hover {
-  background-color: var(--card-hover-bg);
+.card-wrapper:hover,
+.card-wrapper:focus-visible {
+  border-color: color-mix(in srgb, var(--card-selected-accent) 45%, transparent);
+  box-shadow: var(--card-shadow-hover);
+}
+
+@media (hover: hover) {
+  body[data-animations="on"] .card-wrapper:hover:not(.selected) {
+    transform: translate3d(0, -2px, 0);
+  }
 }
 
 .card-wrapper.selected {
@@ -189,12 +203,21 @@
   background-color: color-mix(
     in srgb,
     var(--card-selected-accent) var(--card-selected-tint),
-    transparent
+    var(--card-surface)
   );
+  box-shadow: var(--card-shadow-selected);
+  /* No transform here: scroll alignment measures the selected card, so a hover
+     lift has to drop at once instead of easing back. */
+  transition:
+    background-color var(--motion-base),
+    border-color var(--motion-base),
+    box-shadow var(--motion-base),
+    opacity var(--motion-base);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .card-wrapper,
+  .card-wrapper.selected,
   .card-content {
     transition: none;
   }

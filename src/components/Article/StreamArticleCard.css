@@ -1,33 +1,10 @@
 .card-wrapper.stream-story-card {
-  border: 1px solid var(--card-border);
-  border-radius: var(--card-radius);
-  background-color: var(--color-bg-1);
-  box-shadow: var(--elev-1);
-  margin-bottom: 16px;
+  margin-bottom: 20px;
   padding: 0;
   scroll-margin-block: 8px;
-  transition:
-    background-color var(--motion-base) ease,
-    border-color var(--motion-base) ease,
-    box-shadow var(--motion-base) ease;
   cursor: default;
   user-select: text;
   -webkit-user-select: text;
-}
-
-.card-wrapper.stream-story-card:hover,
-.card-wrapper.stream-story-card:focus-visible {
-  border-color: color-mix(in srgb, var(--card-selected-accent) 45%, transparent);
-  box-shadow: var(--elev-2);
-}
-
-.card-wrapper.stream-story-card.selected {
-  background-color: color-mix(
-    in srgb,
-    var(--card-selected-accent) var(--card-selected-tint),
-    var(--color-bg-1)
-  );
-  border-color: var(--card-selected-border);
 }
 
 /* Read cards fade their content (not the card surface), matching column mode.
@@ -41,7 +18,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card-wrapper.stream-story-card,
   .card-wrapper.stream-story-card > * {
     transition: none;
   }
@@ -339,8 +315,8 @@
   margin-top: 25px;
   border: 2px solid var(--color-text-4);
   border-radius: 50%;
-  background-color: var(--color-bg-1);
-  box-shadow: 0 0 0 4px var(--color-bg-1);
+  background-color: var(--color-neutral-2);
+  box-shadow: 0 0 0 4px var(--color-neutral-2);
 }
 
 .stream-timeline-node.is-unread {

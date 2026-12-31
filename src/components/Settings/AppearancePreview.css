@@ -17,7 +17,7 @@
 .settings-preview-frame {
   border: 1px solid var(--color-border-2);
   border-radius: var(--radius-md);
-  background-color: var(--color-bg-1);
+  background-color: var(--card-surface);
   overflow: hidden;
   pointer-events: none;
   user-select: none;
@@ -34,7 +34,8 @@
 }
 
 .settings-preview-cards .settings-preview-frame {
-  padding: var(--space-2);
+  padding: var(--space-4);
+  background-color: var(--color-neutral-2);
 }
 
 /* Phone text runs longer; keep the image (and edge-to-edge) in view. */

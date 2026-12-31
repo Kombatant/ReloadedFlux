@@ -7,9 +7,22 @@
   overscroll-behavior-y: contain;
 }
 
+/* Classic: side room for the cards' shadows, which the list would clip. */
+.entry-col .entry-list {
+  padding: 10px 14px;
+}
+
+.entry-list-item {
+  padding-bottom: 12px;
+}
+
 @media screen and (max-width: 768px) {
   .entry-list {
     width: calc(100% - 20px);
+  }
+
+  .entry-col .entry-list {
+    width: calc(100% - 28px);
   }
 }
 

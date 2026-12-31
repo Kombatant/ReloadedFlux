@@ -1,4 +1,3 @@
-import { Divider } from "@arco-design/web-react"
 import { useStore } from "@nanostores/react"
 import { throttle } from "lodash-es"
 import { forwardRef, useEffect, useMemo } from "react"
@@ -81,19 +80,11 @@ const ArticleList = forwardRef(
                 }
               }}
             >
-              {filteredEntries.map((entry, index) => (
-                <div key={entry.id}>
+              {filteredEntries.map((entry) => (
+                <div key={entry.id} className="entry-list-item">
                   <ArticleCard entry={entry} handleEntryClick={handleEntryClick}>
                     <Ripple color="var(--color-text-4)" duration={1000} />
                   </ArticleCard>
-                  {index < filteredEntries.length - 1 && (
-                    <Divider
-                      style={{
-                        margin: "8px 0",
-                        borderBottom: "1px solid var(--color-border-2)",
-                      }}
-                    />
-                  )}
                 </div>
               ))}
             </Virtualizer>
