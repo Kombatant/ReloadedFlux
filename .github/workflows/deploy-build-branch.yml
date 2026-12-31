@@ -11,8 +11,6 @@ on:
       - ".husky/**"
       - ".prettierignore"
       - ".prettierrc"
-      - "Caddyfile"
-      - "Dockerfile"
       - "docs/**"
       - "eslint.config.mjs"
       - "README.md"
