@@ -38,6 +38,10 @@ body {
 }
 
 body:not([arco-theme="dark"]) {
+  /* Secondary text (counts, captions, hints). Arco's gray-6 is too pale on the
+     tinted light backgrounds; this keeps it at 4.5:1, still below text-2. */
+  --color-text-3: rgb(var(--gray-7));
+
   --article-card-title-color: rgb(var(--gray-10));
   --article-card-title-read-color: rgba(var(--gray-10), 0.72);
   --article-card-preview-color: rgba(var(--gray-10), 0.84);
@@ -47,6 +51,16 @@ body:not([arco-theme="dark"]) {
   /* One step darker than the accent so light accents (Yellow) stay visible. */
   --card-selected-accent: rgb(var(--primary-7));
   --card-selected-tint: 3%;
+}
+
+/* Palettes whose gray-7 is still too pale for that. */
+body:not([arco-theme="dark"]):is(
+    [color-name="Yellow"],
+    [color-name="Green"],
+    [color-name="Blue"],
+    [color-name="YInMn Blue"]
+  ) {
+  --color-text-3: color-mix(in srgb, rgb(var(--gray-8)) 60%, rgb(var(--gray-7)));
 }
 
 body[arco-theme="dark"] {

@@ -133,10 +133,6 @@
   font-weight: 400;
 }
 
-body[arco-theme="dark"] .content-toolbar-count--feed {
-  color: var(--color-text-4);
-}
-
 .content-toolbar-actions {
   display: flex;
   flex: 0 0 auto;

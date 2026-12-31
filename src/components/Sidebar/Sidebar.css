@@ -39,11 +39,6 @@
   font-weight: 400;
 }
 
-/* text-4 is too faint on light backgrounds, but in dark it keeps feeds a step below categories. */
-body[arco-theme="dark"] .item-count-feed {
-  color: var(--color-text-4);
-}
-
 .sidebar-container .arco-menu-selected .item-count,
 .submenu-active .unread-count {
   color: var(--color-accent-text);
