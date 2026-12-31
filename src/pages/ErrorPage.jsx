@@ -6,12 +6,14 @@ import { useNavigate, useRouteError } from "react-router"
 
 import EmptyState from "@/components/ui/EmptyState"
 import useLanguage, { polyglotState } from "@/hooks/useLanguage"
+import useTheme from "@/hooks/useTheme"
 import hideSpinner from "@/utils/loading"
 
 import "./ErrorPage.css"
 
 const ErrorPage = () => {
   useLanguage()
+  useTheme()
   const { polyglot } = useStore(polyglotState)
   const navigate = useNavigate()
   const error = useRouteError()

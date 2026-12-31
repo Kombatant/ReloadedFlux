@@ -89,6 +89,10 @@ a.social-card-header:hover .social-card-name {
   background-color: #101010;
 }
 
+body[arco-theme="dark"] .social-card-glyph-threads {
+  box-shadow: 0 0 0 1px rgba(var(--gray-9), 0.28);
+}
+
 .social-card-glyph-facebook {
   background-color: #0866ff;
 }

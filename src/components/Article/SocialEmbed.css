@@ -37,6 +37,11 @@
   background-color: #0f1419;
 }
 
+/* A near-black mark needs an outline to show on a dark card. */
+body[arco-theme="dark"] .social-embed-icon-twitter {
+  box-shadow: 0 0 0 1px rgba(var(--gray-9), 0.28);
+}
+
 .social-embed-icon-facebookVideo {
   background-color: #0866ff;
 }
