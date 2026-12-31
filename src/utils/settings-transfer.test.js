@@ -218,3 +218,13 @@ test("sanitizeSettings validates the content fetcher settings", () => {
   assert.equal(valid.contentFetcher, "fulltextrss")
   assert.equal(valid.fullTextRssUrl, "https://ftr.example.com")
 })
+
+test("sanitizeSettings turns the retired OLED palette into OLED mode on Gray", () => {
+  const migrated = sanitizeSettings({ themeColor: "OLED", oledMode: false })
+  assert.equal(migrated.themeColor, "Gray")
+  assert.equal(migrated.oledMode, true)
+
+  const settings = sanitizeSettings({ themeColor: "Red" })
+  assert.equal(settings.themeColor, "Red")
+  assert.equal(settings.oledMode, false)
+})

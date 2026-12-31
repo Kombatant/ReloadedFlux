@@ -12,6 +12,8 @@ import { Message } from "@/utils/feedback"
 import { LANGUAGE_DISPLAY_NAMES, SUPPORTED_LANGUAGES, SyntaxHighlighter } from "@/utils/highlighter"
 import "./CodeBlock.css"
 
+const codeSurface = { background: "var(--surface-code)" }
+
 const CodeBlock = ({ children }) => {
   const { polyglot } = useStore(polyglotState)
 
@@ -48,7 +50,12 @@ const CodeBlock = ({ children }) => {
         <LanguageSelector language={language} setLanguage={setLanguage} />
         <CopyButton onClick={copyToClipboard} />
       </div>
-      <SyntaxHighlighter language={language} showLineNumbers={true} style={atomOneDark}>
+      <SyntaxHighlighter
+        customStyle={codeSurface}
+        language={language}
+        showLineNumbers={true}
+        style={atomOneDark}
+      >
         {code}
       </SyntaxHighlighter>
     </div>

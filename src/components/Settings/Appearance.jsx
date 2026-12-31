@@ -9,14 +9,7 @@ import useFontFamilyOptions from "@/hooks/useFontFamilyOptions"
 import { polyglotState } from "@/hooks/useLanguage"
 import useScreenWidth from "@/hooks/useScreenWidth"
 import { settingsState, updateSettings } from "@/store/settingsState"
-import {
-  applyColor,
-  colors,
-  getDisplayColorValue,
-  isDarkOnlyColor,
-  isLightOnlyColor,
-  isModeRestrictedColor,
-} from "@/utils/colors"
+import { applyColor, colors, getDisplayColorValue } from "@/utils/colors"
 import { ARTICLE_WIDTH_RANGE, FONT_SIZE_RANGE } from "@/utils/constants"
 
 import { ArticleCardPreview, ArticleTextPreview } from "./AppearancePreview"
@@ -56,6 +49,7 @@ const Appearance = () => {
     edgeToEdgeImages,
     fontFamily,
     fontSize,
+    oledMode,
     showDetailedRelativeTime,
     showEstimatedReadingTime,
     showFeedIcon,
@@ -106,34 +100,33 @@ const Appearance = () => {
             className="color-swatches"
             role="radiogroup"
           >
-            {Object.keys(colors)
-              .filter((colorName) => !isModeRestrictedColor(colorName, isDark))
-              .map((colorName) => {
-                const hex = colors[colorName]?.light || getDisplayColorValue(colorName)
-                let tooltip = `${colorName} — ${hex}`
-                if (isDarkOnlyColor(colorName)) {
-                  tooltip = polyglot.t("appearance.theme_color_oled_description")
-                } else if (isLightOnlyColor(colorName)) {
-                  tooltip = polyglot.t("appearance.theme_color_gray_description")
-                }
-                const isSelected = colorName === themeColor
-                return (
-                  <CustomTooltip key={colorName} mini content={tooltip}>
-                    <button
-                      aria-checked={isSelected}
-                      className={isSelected ? "color-swatch is-selected" : "color-swatch"}
-                      role="radio"
-                      style={{ "--swatch-color": getDisplayColorValue(colorName) }}
-                      type="button"
-                      aria-label={polyglot.t("appearance.theme_color_aria_label", {
-                        color: colorName,
-                      })}
-                      onClick={() => handleConfigChange({ themeColor: colorName })}
-                    />
-                  </CustomTooltip>
-                )
-              })}
+            {Object.keys(colors).map((colorName) => {
+              const tooltip = `${colorName} — ${colors[colorName].light}`
+              const isSelected = colorName === themeColor
+              return (
+                <CustomTooltip key={colorName} mini content={tooltip}>
+                  <button
+                    aria-checked={isSelected}
+                    className={isSelected ? "color-swatch is-selected" : "color-swatch"}
+                    role="radio"
+                    style={{ "--swatch-color": getDisplayColorValue(colorName, isDark) }}
+                    type="button"
+                    aria-label={polyglot.t("appearance.theme_color_aria_label", {
+                      color: colorName,
+                    })}
+                    onClick={() => handleConfigChange({ themeColor: colorName })}
+                  />
+                </CustomTooltip>
+              )
+            })}
           </div>
+        </SettingItem>
+
+        <SettingItem
+          description={polyglot.t("appearance.oled_mode_description")}
+          title={polyglot.t("appearance.oled_mode_label")}
+        >
+          <Switch checked={oledMode} onChange={(value) => updateSettings({ oledMode: value })} />
         </SettingItem>
 
         <SettingItem

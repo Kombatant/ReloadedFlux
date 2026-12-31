@@ -61,10 +61,14 @@
 body {
   --color-star: #f7ba1e;
   /* Menus and popovers are built from the active palette's own greys (so
-     YInMn Blue, OLED etc. stay in tone) instead of Arco's generic popup grey:
+     YInMn Blue, Gray etc. stay in tone) instead of Arco's generic popup grey:
      the sidebar surface lifted a little toward the next step. */
   --surface-popup: color-mix(in srgb, var(--color-neutral-2) 70%, var(--color-neutral-3));
   --surface-popup-border: var(--color-border-2);
+  /* The strip of actions along the top of an article. */
+  --surface-bar: var(--color-fill-1);
+  /* Code keeps one dark surface in both themes, for its light syntax colours. */
+  --surface-code: #282c34;
   /* Popup notifications: the cards' surface in light mode, the menus' in dark. */
   --surface-notification: var(--card-surface);
   /* Dialog band: the accent-tinted wash behind a dialog's heading (hero
@@ -76,7 +80,7 @@ body {
   /* Floating surfaces: Classic list cards, Stream cards and the reading pane
      all sit on the app background (--color-neutral-2). Light mode lifts them
      with a whiter surface and a shadow. Dark mode keeps them near-black (pure
-     black on OLED), so there the lit top edge does most of the lifting.
+     black in OLED mode), so there the lit top edge does most of the lifting.
      Shadows reach at most ~14px sideways, so the lists' padding never cuts
      them off. */
   --card-radius: var(--radius-lg);

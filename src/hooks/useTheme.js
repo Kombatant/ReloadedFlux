@@ -1,12 +1,12 @@
 import { useStore } from "@nanostores/react"
 import { useEffect, useState } from "react"
 
-import { settingsState, updateSettings } from "@/store/settingsState"
-import { applyColor, getModeFallbackColor, isModeRestrictedColor } from "@/utils/colors"
+import { settingsState } from "@/store/settingsState"
+import { applyColor, applyOledMode } from "@/utils/colors"
 import { prefersReducedMotion } from "@/utils/scroll-timing"
 
 const useTheme = () => {
-  const { animationsEnabled, themeColor, themeMode } = useStore(settingsState)
+  const { animationsEnabled, oledMode, themeColor, themeMode } = useStore(settingsState)
   const [isSystemDark, setIsSystemDark] = useState(
     globalThis.matchMedia("(prefers-color-scheme: dark)").matches,
   )
@@ -28,11 +28,6 @@ const useTheme = () => {
   useEffect(() => {
     const effectiveDark = themeMode === "system" ? isSystemDark : themeMode === "dark"
 
-    if (isModeRestrictedColor(themeColor, effectiveDark)) {
-      updateSettings({ themeColor: getModeFallbackColor(themeColor) })
-      return
-    }
-
     const mode = effectiveDark ? "dark" : "light"
     const previousMode = document.body.getAttribute("arco-theme")
     let cancelled = false
@@ -41,6 +36,7 @@ const useTheme = () => {
         return
       }
       applyColor(themeColor)
+      applyOledMode(effectiveDark && oledMode)
       document.body.setAttribute("arco-theme", mode)
       document.body.style.colorScheme = mode
     }
@@ -64,7 +60,7 @@ const useTheme = () => {
       cancelled = true
       transition.skipTransition()
     }
-  }, [animationsEnabled, isSystemDark, themeMode, themeColor])
+  }, [animationsEnabled, isSystemDark, oledMode, themeMode, themeColor])
 }
 
 export default useTheme

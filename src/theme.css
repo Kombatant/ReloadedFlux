@@ -73,7 +73,7 @@ body[arco-theme="dark"] {
   --color-accent-text: rgb(var(--primary-4));
   --color-accent-text-hover: rgb(var(--primary-3));
 
-  /* One step lighter than the accent so dark accents (Green, OLED) stay visible. */
+  /* One step lighter than the accent so dark accents (Green) stay visible. */
   --card-selected-accent: rgb(var(--primary-4));
   --card-selected-tint: 3%;
 }
@@ -384,7 +384,7 @@ body[arco-theme="dark"] .arco-radio-button::after {
   background-color: transparent;
 }
 
-/* Gray: neutral paper-like light theme. Light-only — no dark variant. */
+/* Gray: neutral, with no tint of its own. */
 body[color-name="Gray"] {
   --gray-1: 250, 250, 250;
   --gray-2: 244, 244, 245;
@@ -405,9 +405,7 @@ body[color-name="Gray"] {
   --color-bg-popup: var(--color-bg-2);
 }
 
-/* OLED-friendly: pure black backgrounds for OLED panels (power savings, deep contrast).
-   Dark-only theme — no light variant. */
-body[arco-theme="dark"][color-name="OLED"] {
+body[arco-theme="dark"][color-name="Gray"] {
   --gray-1: 10, 10, 10;
   --gray-2: 18, 18, 18;
   --gray-3: 30, 30, 30;
@@ -426,6 +424,36 @@ body[arco-theme="dark"][color-name="OLED"] {
   --color-bg-5: rgb(40 40 40);
   --color-bg-popup: var(--color-bg-3);
   --color-menu-dark-bg: var(--color-bg-popup);
+}
+
+/* OLED mode: pure black behind every dark palette, so an OLED screen switches
+   those pixels off. The palette's colour stays in text, outlines, menus and the
+   selection. It has to follow the palettes above, which it overrides, and --gray-2
+   is the app background. Shadows do not show on black, so outlines do their work:
+   brighter around cards, brightest around dialogs. */
+body[arco-theme="dark"][data-oled="on"] {
+  --gray-2: 0, 0, 0;
+  --color-bg-1: rgb(0 0 0);
+  --color-bg-2: rgb(0 0 0);
+  --color-bg-3: color-mix(in srgb, rgb(var(--gray-3)) 28%, #000);
+  --color-bg-4: color-mix(in srgb, rgb(var(--gray-4)) 38%, #000);
+  --color-bg-5: color-mix(in srgb, rgb(var(--gray-5)) 45%, #000);
+  --color-border-1: var(--color-neutral-3);
+  --color-mask-bg: rgba(0, 0, 0, 0.72);
+  --color-spin-layer-bg: rgba(0, 0, 0, 0.6);
+  --color-tooltip-bg: rgb(var(--gray-4));
+
+  --surface-popup-border: var(--color-border-3);
+  --surface-bar: transparent;
+  --surface-code: color-mix(in srgb, rgb(var(--gray-3)) 55%, #000);
+
+  --card-sheen: none;
+  --card-selected-tint: 0%;
+  --card-edge: rgba(var(--gray-7), 0.26);
+  --card-edge-top: rgba(var(--gray-7), 0.54);
+
+  --elev-2: 0 0 0 1px rgba(var(--gray-7), 0.12);
+  --elev-3: 0 0 0 1px rgba(var(--gray-7), 0.42);
 }
 
 /* Shared by every Book & Spark brand icon, including modal portals. */

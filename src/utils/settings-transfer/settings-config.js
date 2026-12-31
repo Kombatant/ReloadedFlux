@@ -18,7 +18,6 @@ export const THEME_COLOR_NAMES = [
   "Blue",
   "YInMn Blue",
   "Violet",
-  "OLED",
   "Gray",
 ]
 
@@ -52,6 +51,7 @@ const BOOLEAN_SETTINGS_KEYS = [
   "enableContextMenu",
   "enableSwipeGesture",
   "markReadOnScroll",
+  "oledMode",
   "showDetailedRelativeTime",
   "showEstimatedReadingTime",
   "showFeedIcon",
@@ -171,6 +171,7 @@ export const createDefaultSettings = (language = "en-CA") => ({
   markReadAfterSeconds: 3,
   markReadOnScroll: false,
   notificationCheckMinutes: 5,
+  oledMode: false,
   orderBy: "created_at",
   orderDirection: "desc",
   pageSize: 100,
@@ -218,6 +219,12 @@ export const sanitizeSettings = (value, defaultSettings = createDefaultSettings(
   // Briefly an on/off switch before it gained a second style.
   if (typeof storedValue.cardIconBackdrop === "boolean") {
     storedValue.cardIconBackdrop = storedValue.cardIconBackdrop ? "icon" : "off"
+  }
+
+  // OLED was a palette of its own before it became a mode for every palette.
+  if (storedValue.themeColor === "OLED") {
+    storedValue.themeColor = "Gray"
+    storedValue.oledMode = true
   }
 
   const sanitizedSettings = { ...defaultSettings, ...storedValue }

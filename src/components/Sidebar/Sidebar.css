@@ -376,6 +376,11 @@
   background-color: var(--color-neutral-2);
 }
 
+/* Black over a dimmed black page leaves the drawer without an edge. */
+body[data-oled="on"] .sidebar-drawer {
+  border-right: 1px solid var(--card-edge);
+}
+
 .sidebar-pinned-header {
   flex: 0 0 auto;
   padding: 10px 12px 0;

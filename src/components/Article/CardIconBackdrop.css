@@ -80,6 +80,28 @@ body[arco-theme="dark"] .card-icon-backdrop-glass {
   --icon-backdrop-glass-grain: 0.35;
 }
 
+/* OLED mode: no frost or grain, which would light the whole card. The colours,
+   the sheen and the bevel carry the glass instead, so they are stronger here. */
+body[arco-theme="dark"][data-oled="on"] .card-icon-backdrop-glass {
+  --icon-backdrop-opacity: 0.15;
+  --icon-backdrop-wash-opacity: 0.075;
+  --icon-backdrop-glass-frost: transparent;
+  --icon-backdrop-glass-frost-end: transparent;
+  --icon-backdrop-glass-sheen: rgba(255, 255, 255, 0.04);
+  --icon-backdrop-glass-edge: rgba(255, 255, 255, 0.17);
+  --icon-backdrop-glass-grain: 0;
+}
+
+/* The drifting colour is too faint to follow on black, so the selected card, the
+   only one it moves on, glows brighter. */
+body[arco-theme="dark"][data-oled="on"] .card-wrapper.selected .card-icon-backdrop-glass {
+  --icon-backdrop-opacity: 0.32;
+}
+
+body[data-oled="on"] .card-icon-backdrop-glass .card-icon-backdrop-image {
+  transition: opacity var(--motion-base);
+}
+
 .card-icon-backdrop-glass .card-icon-backdrop-image,
 .card-icon-backdrop-glass .card-icon-backdrop-wash {
   filter: blur(var(--icon-backdrop-blur)) saturate(1.2);

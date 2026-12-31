@@ -22,7 +22,7 @@ ReloadedFlux is a web reader for [Miniflux](https://miniflux.app). It started as
 - Optional timeline view, and card backgrounds coloured by the feed icon
   ![Timeline view with the glow card background](images/reloadedflux_timeline.png)
 
-- Themes, fonts and text options, with a live preview
+- Themes with an OLED mode, fonts and text options, with a live preview
   ![Appearance settings](images/reloadedflux_appearance.png)
 
 - Various other additions, including mark as read by age, per-feed notifications while the app is open, warnings for failing feeds, Full-Text RSS support, social media embeds, keyboard shortcuts, settings import/export and Greek localization

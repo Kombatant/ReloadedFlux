@@ -22,7 +22,7 @@ ReloadedFlux 是 [Miniflux](https://miniflux.app) 的网页阅读器。它最初
 - 可选的时间线视图，以及取自订阅源图标颜色的卡片背景
   ![带光晕卡片背景的时间线视图](../images/reloadedflux_timeline.png)
 
-- 主题、字体和文本选项，并提供实时预览
+- 主题（含 OLED 模式）、字体和文本选项，并提供实时预览
   ![外观设置](../images/reloadedflux_appearance.png)
 
 - 其他新增功能，包括按发布时间批量标为已读、应用打开期间按订阅源发送通知、订阅源更新失败提醒、Full-Text RSS 支持、社交媒体帖子嵌入、快捷键、设置导入与导出，以及希腊语界面

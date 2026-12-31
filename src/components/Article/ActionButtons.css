@@ -28,6 +28,11 @@
   background-color: var(--surface-popup);
 }
 
+/* Always on screen, so OLED mode keeps it black too. */
+body[data-oled="on"] .action-buttons.mobile {
+  background-color: var(--color-bg-1);
+}
+
 .mobile-buttons {
   display: flex;
   align-items: center;
