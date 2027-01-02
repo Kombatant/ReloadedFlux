@@ -5,6 +5,7 @@ import test from "node:test"
 import {
   buildEmbedUrl,
   buildHandle,
+  isBlueskyEmbedLink,
   matchSocialEmbed,
   parseInstagramAttribution,
 } from "./social-embeds.js"
@@ -33,6 +34,13 @@ test("parseInstagramAttribution handles missing names and handles", () => {
     name: null,
   })
   assert.equal(parse("View this post on Instagram"), null)
+})
+
+test("isBlueskyEmbedLink tells the embed snippet from a cited post", () => {
+  const post = "https://bsky.app/profile/did:plc:abc/post/3n4s"
+  assert.equal(isBlueskyEmbedLink(`${post}?ref_src=embed`), true)
+  assert.equal(isBlueskyEmbedLink(`${post}?lang=el&ref_src=embed`), true)
+  assert.equal(isBlueskyEmbedLink(post), false)
 })
 
 test("Bluesky embeds are addressed by DID", async (context) => {

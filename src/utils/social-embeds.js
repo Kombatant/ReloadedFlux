@@ -116,6 +116,9 @@ const SOCIAL_EMBED_PLATFORMS = [
   {
     id: "bluesky",
     aspectRatio: "600 / 500",
+    // The fallback is a readable quote, so hiding it behind a button would be a
+    // step back. Loaded right away, and the quote returns if that fails.
+    isAutoLoaded: true,
     labelKey: "content.social_embed_load_bluesky",
     maxWidth: 600,
     mode: "iframe",
@@ -224,6 +227,10 @@ export const matchSocialEmbed = (permalink) => {
 
   return null
 }
+
+// Bluesky's embed snippet holds the post's text and marks its links as its own,
+// which tells it from a quote that merely cites a post.
+export const isBlueskyEmbedLink = (permalink) => /[?&]ref_src=embed\b/.test(permalink)
 
 // May return a promise; it rejects when the post cannot be embedded.
 export const buildEmbedUrl = ({ match, platform }, options = {}) =>

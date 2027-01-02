@@ -22,6 +22,13 @@ const SOURCE_CREATORS = { instagram: createInstagramSource, tiktok: createTikTok
 
 const resolveTheme = () => (document.body.getAttribute("arco-theme") === "dark" ? "dark" : "light")
 
+// How long an auto-loaded frame may take to report its height once loaded. An
+// unreachable one still counts as loaded, and never does.
+const HEIGHT_TIMEOUT_MS = 8000
+
+// Stream cards unmount as they scroll away; this lets a post return at its height.
+const frameHeights = new Map()
+
 /**
  * The platform's own embed view.
  *
@@ -33,19 +40,35 @@ const FrameEmbed = ({ embed, onUnavailable }) => {
   const { permalink, platform } = embed
   const frameRef = useRef(null)
   const [src, setSrc] = useState(null)
-  const [height, setHeight] = useState(null)
+  const [height, setHeight] = useState(() => frameHeights.get(permalink) ?? null)
+  const hasReportedRef = useRef(false)
+  const timeoutRef = useRef(null)
 
   useEffect(() => {
     const handleMessage = ({ data, source }) => {
       const isFromFrame = source !== null && source === frameRef.current?.contentWindow
       if (isFromFrame && Number.isFinite(data?.height) && data.height > 0) {
+        hasReportedRef.current = true
+        clearTimeout(timeoutRef.current)
+        frameHeights.set(permalink, Math.ceil(data.height))
         setHeight(Math.ceil(data.height))
       }
     }
 
     window.addEventListener("message", handleMessage)
-    return () => window.removeEventListener("message", handleMessage)
-  }, [])
+    return () => {
+      clearTimeout(timeoutRef.current)
+      window.removeEventListener("message", handleMessage)
+    }
+  }, [permalink])
+
+  const handleLoad = ({ currentTarget }) => {
+    currentTarget.contentWindow.postMessage({ id: 1, type: "setHeight" }, "*")
+    if (platform.isAutoLoaded && !hasReportedRef.current) {
+      clearTimeout(timeoutRef.current)
+      timeoutRef.current = setTimeout(onUnavailable, HEIGHT_TIMEOUT_MS)
+    }
+  }
 
   useEffect(() => {
     let isSubscribed = true
@@ -88,16 +111,16 @@ const FrameEmbed = ({ embed, onUnavailable }) => {
           src={src}
           title={permalink}
           onError={onUnavailable}
-          onLoad={({ currentTarget }) =>
-            currentTarget.contentWindow.postMessage({ id: 1, type: "setHeight" }, "*")
-          }
+          onLoad={handleLoad}
         />
       )}
     </div>
   )
 }
 
-const SocialEmbed = ({ embed, fallbackText }) => {
+// `quote` is the original blockquote when it holds the post's text; it is shown
+// if the post cannot be.
+const SocialEmbed = ({ embed, fallbackText, quote = null }) => {
   const { polyglot } = useStore(polyglotState)
   const settings = useStore(settingsState)
   const { permalink, platform } = embed
@@ -114,7 +137,7 @@ const SocialEmbed = ({ embed, fallbackText }) => {
   // Stable so the embeds' loading effects do not re-run on every render.
   const handleServiceUnavailable = useCallback(() => setFailedServiceKey(serviceKey), [serviceKey])
 
-  const [isLoaded, setIsLoaded] = useState(false)
+  const [isLoaded, setIsLoaded] = useState(platform.isAutoLoaded ?? false)
   const [hasFailed, setHasFailed] = useState(false)
   const handleUnavailable = useCallback(() => setHasFailed(true), [])
 
@@ -141,6 +164,10 @@ const SocialEmbed = ({ embed, fallbackText }) => {
         onUnavailable={handleServiceUnavailable}
       />
     )
+  }
+
+  if (hasFailed && platform.isAutoLoaded && quote) {
+    return quote
   }
 
   const handle = buildHandle(embed)

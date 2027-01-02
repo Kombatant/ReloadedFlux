@@ -14,7 +14,7 @@ import { settingsState } from "@/store/settingsState"
 import { MIN_THUMBNAIL_SIZE } from "@/utils/constants"
 import htmlAttributesToProps from "@/utils/html"
 import { extractImageSources, getCachedImageMetadata, preloadImageMetadata } from "@/utils/images"
-import { matchSocialEmbed } from "@/utils/social-embeds"
+import { isBlueskyEmbedLink, matchSocialEmbed } from "@/utils/social-embeds"
 
 import CodeBlock from "./CodeBlock"
 import ImageLinkTag from "./ImageLinkTag"
@@ -398,6 +398,10 @@ const isEmbedPlaceholder = (node, embed) => {
     return hasTweetAttribution(node, embed.permalink)
   }
 
+  if (embed.platform.id === "bluesky" && isBlueskyEmbedLink(embed.permalink)) {
+    return true
+  }
+
   // Every other platform's fallback keeps its wording inside the permalink
   // anchors, so any prose of its own means this is a real quote.
   return collectTextOutsideLinks(node).length === 0
@@ -421,7 +425,7 @@ const collectAllText = (node) => {
   return text
 }
 
-const handleBlockquote = (node) => {
+const handleBlockquote = (node, options) => {
   // Sanitizers strip the class hook and the platform <script>, so the embed
   // arrives as a bare blockquote. Detect it by the permalink that survives.
   const permalink = findSocialPermalink(node)
@@ -436,7 +440,17 @@ const handleBlockquote = (node) => {
     return node
   }
 
-  return <SocialEmbed embed={embed} fallbackText={collectAllText(node)} />
+  return (
+    <SocialEmbed
+      embed={embed}
+      fallbackText={collectAllText(node)}
+      quote={
+        collectTextOutsideLinks(node) ? (
+          <blockquote>{domToReact(node.children, options)}</blockquote>
+        ) : null
+      }
+    />
+  )
 }
 
 const PARAGRAPH_BLOCK_CHILDREN = new Set(["figure", "iframe", "img", "pre", "table", "video"])
@@ -640,7 +654,7 @@ const getHtmlParserOptions = (imageSources, togglePhotoSlider, leadImage = null)
         return handleContentTable(node)
       }
       case "blockquote": {
-        return handleBlockquote(node)
+        return handleBlockquote(node, options)
       }
       default: {
         return node
