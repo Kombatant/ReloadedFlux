@@ -24,12 +24,16 @@ export const THEME_COLOR_NAMES = [
 // Locales shipped in src/locales; keep in sync with @/utils/locales
 export const SUPPORTED_LANGUAGES = ["en-CA", "de-DE", "es-ES", "fr-FR", "zh-CN", "el-GR"]
 
+// Public mirrors on offer; @/utils/instagram-mirrors maps each to its media host
+export const INSTAGRAM_MIRROR_HOSTS = ["zzinstagram.com", "eeinstagram.com", "uuinstagram.com"]
+
 const ENUM_VALUES = {
   aiProvider: ["none", ...AI_PROVIDER_KEYS],
   cardIconBackdrop: ["off", "icon", "glow", "glass"],
   contentFetcher: ["miniflux", "fulltextrss"],
   coverDisplayMode: ["auto", "banner", "thumbnail"],
   homePage: ["all", "today", "starred", "history"],
+  instagramMirror: ["off", ...INSTAGRAM_MIRROR_HOSTS, "custom"],
   language: SUPPORTED_LANGUAGES,
   layoutMode: ["classic", "stream"],
   markReadBy: ["view", "manually"],
@@ -165,6 +169,8 @@ export const createDefaultSettings = (language = "en-CA") => ({
   fontSize: 1.05,
   fullTextRssUrl: "",
   homePage: "all",
+  instagramMirror: "off",
+  instagramMirrorUrl: "",
   language,
   layoutMode: "classic",
   markReadBy: "view",
@@ -335,6 +341,11 @@ export const sanitizeSettings = (value, defaultSettings = createDefaultSettings(
     defaultSettings.homePage,
     ENUM_VALUES.homePage,
   )
+  sanitizedSettings.instagramMirror = sanitizeEnum(
+    storedValue.instagramMirror,
+    defaultSettings.instagramMirror,
+    ENUM_VALUES.instagramMirror,
+  )
   sanitizedSettings.layoutMode = sanitizeEnum(
     storedValue.layoutMode,
     defaultSettings.layoutMode,
@@ -385,6 +396,11 @@ export const sanitizeSettings = (value, defaultSettings = createDefaultSettings(
   sanitizedSettings.fullTextRssUrl = sanitizeString(
     storedValue.fullTextRssUrl,
     defaultSettings.fullTextRssUrl,
+    { trim: true },
+  )
+  sanitizedSettings.instagramMirrorUrl = sanitizeString(
+    storedValue.instagramMirrorUrl,
+    defaultSettings.instagramMirrorUrl,
     { trim: true },
   )
   sanitizedSettings.language = sanitizeEnum(

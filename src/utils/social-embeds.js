@@ -38,7 +38,8 @@ const SOCIAL_EMBED_PLATFORMS = [
     // Every /embed/ variant (plain, captioned, no-trailing-slash) responds with
     // x-frame-options: DENY for a plain iframe request, so an iframe would only
     // ever paint a blank box. Instagram's own embed.js negotiates this; we have
-    // no equivalent after sanitization strips it.
+    // no equivalent after sanitization strips it. SocialEmbed can load the media
+    // through a mirror site instead when one is set; see instagram-mirrors.js.
     mode: "card",
     pattern: /(?:^|\/\/|\.)instagram\.com\/(?:p|reel|reels|tv)\/(?<shortcode>[\w-]+)/,
     // Instagram post permalinks carry only the shortcode, never the author, so

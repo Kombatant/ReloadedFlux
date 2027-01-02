@@ -12,8 +12,11 @@ import SocialCard from "./SocialCard"
  * CORS-enabled content API, so the post itself cannot be rendered client-side.
  * What is available is surfaced instead: Threads names the author in its
  * permalink, and Instagram's embed fallback carries an attribution line.
+ *
+ * A `body` (Instagram media loaded through a mirror) makes it a regular card
+ * with its own controls instead of one big link.
  */
-const MetaPostCard = ({ embed, fallbackText }) => {
+const MetaPostCard = ({ body, embed, fallbackText }) => {
   const { polyglot } = useStore(polyglotState)
   const { permalink, platform } = embed
 
@@ -30,13 +33,29 @@ const MetaPostCard = ({ embed, fallbackText }) => {
     kindKey ?? (isReel ? "content.instagram_card_reel" : "content.instagram_card_post"),
   )
 
+  const label = polyglot.t(platform.labelKey)
+
   return (
     <SocialCard
-      isLink
-      footer={<span>{polyglot.t(platform.labelKey)}</span>}
+      body={body}
       href={permalink}
+      isLink={!body}
       platformId={platform.id}
       subtitle={handle ? `@${handle} · ${kind}` : kind}
+      footer={
+        body ? (
+          <a
+            href={permalink}
+            rel="noopener noreferrer"
+            target="_blank"
+            onClick={(event) => event.stopPropagation()}
+          >
+            {label}
+          </a>
+        ) : (
+          <span>{label}</span>
+        )
+      }
       name={
         attribution?.name ?? handle ?? polyglot.t(`content.social_embed_platform_${platform.id}`)
       }

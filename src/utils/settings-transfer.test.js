@@ -228,3 +228,21 @@ test("sanitizeSettings turns the retired OLED palette into OLED mode on Gray", (
   assert.equal(settings.themeColor, "Red")
   assert.equal(settings.oledMode, false)
 })
+
+test("sanitizeSettings validates the Instagram mirror settings", () => {
+  const defaults = createDefaultSettings("en-CA")
+
+  const invalid = sanitizeSettings(
+    { instagramMirror: "elsewhere", instagramMirrorUrl: 42 },
+    defaults,
+  )
+  assert.equal(invalid.instagramMirror, "off")
+  assert.equal(invalid.instagramMirrorUrl, "")
+
+  const valid = sanitizeSettings(
+    { instagramMirror: "custom", instagramMirrorUrl: "  www.zzinstagram.com " },
+    defaults,
+  )
+  assert.equal(valid.instagramMirror, "custom")
+  assert.equal(valid.instagramMirrorUrl, "www.zzinstagram.com")
+})

@@ -2,8 +2,11 @@ import { useStore } from "@nanostores/react"
 import { useCallback, useState } from "react"
 
 import { polyglotState } from "@/hooks/useLanguage"
+import { settingsState } from "@/store/settingsState"
+import { getCachedInstagramPost, getInstagramMirrorOrigin } from "@/utils/instagram-mirrors"
 import { buildEmbedUrl, buildHandle } from "@/utils/social-embeds"
 
+import InstagramEmbed from "./InstagramEmbed"
 import MetaPostCard from "./MetaPostCard"
 import TweetEmbed from "./TweetEmbed"
 
@@ -15,7 +18,19 @@ const resolveTheme = () => (document.body.getAttribute("arco-theme") === "dark" 
 
 const SocialEmbed = ({ embed, fallbackText }) => {
   const { polyglot } = useStore(polyglotState)
+  const { instagramMirror, instagramMirrorUrl } = useStore(settingsState)
   const { permalink, platform } = embed
+
+  const mirrorOrigin =
+    platform.id === "instagram"
+      ? getInstagramMirrorOrigin({ instagramMirror, instagramMirrorUrl })
+      : null
+  // Kept per mirror, so switching to another one gives the post a new chance.
+  const [failedMirrorOrigin, setFailedMirrorOrigin] = useState(null)
+  const handleMirrorUnavailable = useCallback(
+    () => setFailedMirrorOrigin(mirrorOrigin),
+    [mirrorOrigin],
+  )
 
   // Native tweets are a plain JSON fetch with no third-party framing or
   // cookies, so they render immediately rather than behind a click gate.
@@ -24,6 +39,22 @@ const SocialEmbed = ({ embed, fallbackText }) => {
 
   // Stable so TweetEmbed's fetch effect does not re-run on every render.
   const handleUnavailable = useCallback(() => setHasFailed(true), [])
+
+  if (
+    mirrorOrigin &&
+    mirrorOrigin !== failedMirrorOrigin &&
+    !getCachedInstagramPost(mirrorOrigin, embed.match.groups.shortcode).isUnavailable
+  ) {
+    return (
+      <InstagramEmbed
+        key={`${mirrorOrigin}/${embed.match.groups.shortcode}`}
+        embed={embed}
+        fallbackText={fallbackText}
+        origin={mirrorOrigin}
+        onUnavailable={handleMirrorUnavailable}
+      />
+    )
+  }
 
   const handle = buildHandle(embed)
   // "tweet" fetches JSON and renders natively; "iframe" frames the platform's

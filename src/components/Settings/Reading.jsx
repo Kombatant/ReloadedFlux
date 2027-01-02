@@ -5,18 +5,29 @@ import { polyglotState } from "@/hooks/useLanguage"
 import useScreenWidth from "@/hooks/useScreenWidth"
 import { dataState } from "@/store/dataState"
 import { settingsState, updateSettings } from "@/store/settingsState"
+import { normalizeMirrorOrigin } from "@/utils/instagram-mirrors"
+import { INSTAGRAM_MIRROR_HOSTS } from "@/utils/settings-transfer/settings-config"
 import compareVersions from "@/utils/version"
 
 import SettingItem from "./SettingItem"
 import SettingsSection from "./SettingsSection"
 
 const commitFullTextRssUrl = (value) => updateSettings({ fullTextRssUrl: value.trim() })
+const commitInstagramMirrorUrl = (value) => updateSettings({ instagramMirrorUrl: value.trim() })
+
+// Names the host that really gets the requests when a mirror hands them on
+const getMirrorLabel = (host) => {
+  const mediaHost = new URL(normalizeMirrorOrigin(host)).host
+  return mediaHost === host ? host : `${host} (${mediaHost.split(".", 1)[0]})`
+}
 
 const Reading = () => {
   const {
     contentFetcher,
     enableSwipeGesture,
     fullTextRssUrl,
+    instagramMirror,
+    instagramMirrorUrl,
     markReadAfterSeconds,
     markReadBy,
     markReadOnScroll,
@@ -40,6 +51,12 @@ const Reading = () => {
   const contentFetcherOptions = [
     { label: polyglot.t("settings.content_fetcher_option_miniflux"), value: "miniflux" },
     { label: polyglot.t("settings.content_fetcher_option_fulltextrss"), value: "fulltextrss" },
+  ]
+
+  const instagramMirrorOptions = [
+    { label: polyglot.t("settings.instagram_mirror_option_off"), value: "off" },
+    ...INSTAGRAM_MIRROR_HOSTS.map((host) => ({ label: getMirrorLabel(host), value: host })),
+    { label: polyglot.t("settings.instagram_mirror_option_custom"), value: "custom" },
   ]
 
   return (
@@ -194,6 +211,45 @@ const Reading = () => {
             <Switch
               checked={updateContentOnFetch}
               onChange={(value) => updateSettings({ updateContentOnFetch: value })}
+            />
+          </SettingItem>
+        )}
+      </SettingsSection>
+
+      <SettingsSection title={polyglot.t("settings.group.embeds")}>
+        <SettingItem
+          description={polyglot.t("settings.instagram_mirror_description")}
+          title={polyglot.t("settings.instagram_mirror_label")}
+        >
+          <Select
+            className="input-wide"
+            getPopupContainer={() => document.body}
+            value={instagramMirror}
+            onChange={(value) => updateSettings({ instagramMirror: value })}
+          >
+            {instagramMirrorOptions.map(({ label, value }) => (
+              <Select.Option key={value} value={value}>
+                {label}
+              </Select.Option>
+            ))}
+          </Select>
+        </SettingItem>
+
+        {instagramMirror === "custom" && (
+          <SettingItem
+            nested
+            description={polyglot.t("settings.instagram_mirror_url_description")}
+            title={polyglot.t("settings.instagram_mirror_url_label")}
+          >
+            <Input
+              key={instagramMirrorUrl}
+              allowClear
+              className="input-wide"
+              defaultValue={instagramMirrorUrl}
+              placeholder={polyglot.t("settings.instagram_mirror_url_placeholder")}
+              onBlur={(event) => commitInstagramMirrorUrl(event.target.value)}
+              onClear={() => commitInstagramMirrorUrl("")}
+              onPressEnter={(event) => commitInstagramMirrorUrl(event.target.value)}
             />
           </SettingItem>
         )}
