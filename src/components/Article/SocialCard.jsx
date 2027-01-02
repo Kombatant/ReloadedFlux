@@ -10,18 +10,22 @@
 import "./SocialCard.css"
 
 const SocialCard = ({ avatar, body, footer, href, isLink = false, name, platformId, subtitle }) => {
+  const logo = (
+    <span aria-hidden="true" className={`social-card-logo social-card-logo-${platformId}`} />
+  )
+
   const header = (
     <>
       {avatar ? (
         <img alt="" className="social-card-avatar" loading="lazy" src={avatar} />
       ) : (
-        <span aria-hidden="true" className={`social-card-glyph social-card-glyph-${platformId}`} />
+        <span className={`social-card-glyph social-card-glyph-${platformId}`}>{logo}</span>
       )}
       <span className="social-card-identity">
         <span className="social-card-name">{name}</span>
         {subtitle ? <span className="social-card-subtitle">{subtitle}</span> : null}
       </span>
-      <span aria-hidden="true" className={`social-card-logo social-card-logo-${platformId}`} />
+      {avatar ? logo : null}
     </>
   )
 

@@ -12,16 +12,28 @@
   text-decoration: none;
 }
 
+/* Undo the article's link styling. Its dotted underline would otherwise replace
+   the card's own bottom border. */
 .article-body a.social-card,
-.article-body a.social-card-header {
+.article-body a.social-card:hover,
+.article-body a.social-card-header,
+.article-body a.social-card-header:hover {
   border-bottom: none;
   color: inherit;
 }
 
-.article-body a.social-card:hover,
-.article-body a.social-card-header:hover {
-  border-bottom: none;
-  color: inherit;
+/* Arco spaces links out from the text around them; these stand on their own. */
+.article-body a.social-card-header,
+.article-body .social-card-footer a {
+  margin-inline: 0;
+}
+
+.article-body a.social-card {
+  border-bottom: 1px solid var(--color-border-2);
+}
+
+.article-body a.social-card:hover {
+  border-bottom: 1px solid var(--color-border-3);
 }
 
 .social-card-clickable {
@@ -73,9 +85,13 @@ a.social-card-header:hover .social-card-name {
   object-fit: cover;
 }
 
-/* Stand-in when a platform exposes no avatar (Instagram has no content API). */
+/* Stand-in when a platform exposes no avatar (Instagram has no content API).
+   It holds the logo that otherwise sits at the end of the header. */
 .social-card-glyph {
+  display: flex;
   flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
   width: 40px;
   height: 40px;
   border-radius: 50%;
@@ -85,11 +101,15 @@ a.social-card-header:hover .social-card-name {
   background: linear-gradient(45deg, #f09433, #dc2743 50%, #bc1888);
 }
 
-.social-card-glyph-threads {
+.social-card-glyph-threads,
+.social-card-glyph-tiktok,
+.social-card-glyph-twitter {
   background-color: #101010;
 }
 
-body[arco-theme="dark"] .social-card-glyph-threads {
+body[arco-theme="dark"] .social-card-glyph-threads,
+body[arco-theme="dark"] .social-card-glyph-tiktok,
+body[arco-theme="dark"] .social-card-glyph-twitter {
   box-shadow: 0 0 0 1px rgba(var(--gray-9), 0.28);
 }
 
@@ -131,6 +151,13 @@ body[arco-theme="dark"] .social-card-glyph-threads {
   background-color: var(--color-text-2);
 }
 
+.social-card-glyph .social-card-logo {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  background-color: #fff;
+}
+
 .social-card-logo-twitter {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z'/%3E%3C/svg%3E")
     center / contain no-repeat;
@@ -158,6 +185,11 @@ body[arco-theme="dark"] .social-card-glyph-threads {
 
 .social-card-logo-threads {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16.2 11.15c-.1-.05-.2-.09-.3-.13-.18-3.25-1.95-5.11-4.93-5.13h-.04c-1.78 0-3.26.76-4.17 2.14l1.64 1.12c.68-1.03 1.75-1.25 2.53-1.25h.03c.97.01 1.7.29 2.17.84.35.4.58.95.69 1.65-.85-.14-1.76-.19-2.74-.13-2.75.16-4.52 1.76-4.4 3.99.06 1.13.62 2.1 1.59 2.74.81.53 1.86.79 2.95.73 1.44-.08 2.57-.63 3.36-1.63.6-.76.98-1.74 1.15-2.98.7.42 1.21.97 1.5 1.64.48 1.13.51 2.99-1 4.5-1.33 1.32-2.92 1.9-5.33 1.91-2.67-.02-4.69-.88-6-2.55C5.66 17.06 5.03 15.1 5 12.5c.03-2.6.66-4.56 1.87-6.11 1.31-1.67 3.33-2.53 6-2.55 2.69.02 4.75.88 6.11 2.56.67.82 1.17 1.86 1.5 3.07l1.92-.51c-.4-1.49-1.03-2.78-1.89-3.83C18.77 3.02 16.16 1.92 12.87 1.9h-.01c-3.28.02-5.86 1.13-7.66 3.29C3.6 7.21 2.78 9.66 2.75 12.49v.02c.03 2.83.85 5.28 2.45 7.3 1.8 2.16 4.38 3.27 7.66 3.29h.01c2.92-.02 4.98-.79 6.68-2.48 2.22-2.22 2.15-5-.58-7.47zm-4.9 4.88c-1.2.07-2.45-.47-2.51-1.61-.05-.85.6-1.79 2.59-1.9.23-.01.45-.02.67-.02.72 0 1.4.07 2.01.2-.23 2.85-1.57 3.27-2.76 3.33z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.social-card-logo-tiktok {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z'/%3E%3C/svg%3E")
     center / contain no-repeat;
 }
 

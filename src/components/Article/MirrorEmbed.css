@@ -1,15 +1,15 @@
-.instagram-embed-frame {
+.mirror-embed-frame {
   width: 100%;
-  max-width: calc(600px * var(--instagram-aspect-ratio));
+  max-width: calc(600px * var(--mirror-aspect-ratio));
   margin: 12px auto 0;
-  aspect-ratio: var(--instagram-aspect-ratio);
+  aspect-ratio: var(--mirror-aspect-ratio);
   border-radius: var(--border-radius-medium);
   overflow: hidden;
   background-color: var(--color-fill-2);
 }
 
-.instagram-embed-frame .media-player,
-.instagram-embed-frame .media-player > * {
+.mirror-embed-frame .media-player,
+.mirror-embed-frame .media-player > * {
   width: 100%;
   height: 100%;
   margin: 0;
@@ -17,7 +17,7 @@
 
 /* Scoped through .article-body to outrank `.article-body img:not(.icon-image)`,
    which would otherwise add vertical margins. */
-.article-body .instagram-embed-frame > img:not(.icon-image) {
+.article-body .mirror-embed-frame > img:not(.icon-image) {
   display: block;
   width: 100%;
   height: 100%;
@@ -27,7 +27,7 @@
   object-fit: contain;
 }
 
-.instagram-embed-nav {
+.mirror-embed-nav {
   display: flex;
   align-items: center;
   justify-content: center;

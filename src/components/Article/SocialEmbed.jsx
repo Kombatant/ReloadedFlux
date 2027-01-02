@@ -1,67 +1,152 @@
 import { useStore } from "@nanostores/react"
-import { useCallback, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 
 import { polyglotState } from "@/hooks/useLanguage"
 import { settingsState } from "@/store/settingsState"
-import { getCachedInstagramPost, getInstagramMirrorOrigin } from "@/utils/instagram-mirrors"
+import { createInstagramSource } from "@/utils/instagram-mirrors"
+import { getCachedPost } from "@/utils/media-mirrors"
 import { buildEmbedUrl, buildHandle } from "@/utils/social-embeds"
+import { createTikTokSource } from "@/utils/tiktok-proxies"
+import { getTwitterProxyOrigin } from "@/utils/tweet-api"
 
-import InstagramEmbed from "./InstagramEmbed"
-import MetaPostCard from "./MetaPostCard"
+import MirrorEmbed from "./MirrorEmbed"
+import PostCard from "./PostCard"
 import TweetEmbed from "./TweetEmbed"
 
 import "./SocialEmbed.css"
 
-const META_CARD_PLATFORMS = new Set(["facebook", "instagram", "threads"])
+const CARD_PLATFORMS = new Set(["facebook", "instagram", "threads", "tiktok", "twitter"])
+
+// Platforms whose media can come from a mirror site set by the user
+const SOURCE_CREATORS = { instagram: createInstagramSource, tiktok: createTikTokSource }
 
 const resolveTheme = () => (document.body.getAttribute("arco-theme") === "dark" ? "dark" : "light")
 
+/**
+ * The platform's own embed view.
+ *
+ * Bluesky and Mastodon tell the embedding page how tall the post is: Bluesky by
+ * itself, Mastodon once asked. Until then, and for the others, the frame keeps
+ * the platform's typical proportions.
+ */
+const FrameEmbed = ({ embed, onUnavailable }) => {
+  const { permalink, platform } = embed
+  const frameRef = useRef(null)
+  const [src, setSrc] = useState(null)
+  const [height, setHeight] = useState(null)
+
+  useEffect(() => {
+    const handleMessage = ({ data, source }) => {
+      const isFromFrame = source !== null && source === frameRef.current?.contentWindow
+      if (isFromFrame && Number.isFinite(data?.height) && data.height > 0) {
+        setHeight(Math.ceil(data.height))
+      }
+    }
+
+    window.addEventListener("message", handleMessage)
+    return () => window.removeEventListener("message", handleMessage)
+  }, [])
+
+  useEffect(() => {
+    let isSubscribed = true
+
+    const resolveSrc = async () => {
+      try {
+        const url = await buildEmbedUrl(embed, { theme: resolveTheme() })
+        if (isSubscribed) {
+          setSrc(url)
+        }
+      } catch {
+        if (isSubscribed) {
+          onUnavailable()
+        }
+      }
+    }
+
+    void resolveSrc()
+    return () => {
+      isSubscribed = false
+    }
+  }, [embed, onUnavailable])
+
+  return (
+    <div
+      className="social-embed"
+      style={{
+        maxWidth: platform.maxWidth,
+        ...(height ? { height } : { aspectRatio: platform.aspectRatio }),
+      }}
+    >
+      {src && (
+        <iframe
+          ref={frameRef}
+          allowFullScreen
+          allow="clipboard-write; encrypted-media; picture-in-picture; web-share"
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
+          scrolling="no"
+          src={src}
+          title={permalink}
+          onError={onUnavailable}
+          onLoad={({ currentTarget }) =>
+            currentTarget.contentWindow.postMessage({ id: 1, type: "setHeight" }, "*")
+          }
+        />
+      )}
+    </div>
+  )
+}
+
 const SocialEmbed = ({ embed, fallbackText }) => {
   const { polyglot } = useStore(polyglotState)
-  const { instagramMirror, instagramMirrorUrl } = useStore(settingsState)
+  const settings = useStore(settingsState)
   const { permalink, platform } = embed
 
-  const mirrorOrigin =
-    platform.id === "instagram"
-      ? getInstagramMirrorOrigin({ instagramMirror, instagramMirrorUrl })
-      : null
-  // Kept per mirror, so switching to another one gives the post a new chance.
-  const [failedMirrorOrigin, setFailedMirrorOrigin] = useState(null)
-  const handleMirrorUnavailable = useCallback(
-    () => setFailedMirrorOrigin(mirrorOrigin),
-    [mirrorOrigin],
+  const source = useMemo(
+    () => SOURCE_CREATORS[platform.id]?.(embed, settings) ?? null,
+    [embed, platform.id, settings],
   )
+  const tweetOrigin = platform.mode === "tweet" ? getTwitterProxyOrigin(settings) : null
+  // Failures are kept per service, so switching to another one gives the post a
+  // new chance.
+  const serviceKey = source?.key ?? tweetOrigin
+  const [failedServiceKey, setFailedServiceKey] = useState(null)
+  // Stable so the embeds' loading effects do not re-run on every render.
+  const handleServiceUnavailable = useCallback(() => setFailedServiceKey(serviceKey), [serviceKey])
+
+  const [isLoaded, setIsLoaded] = useState(false)
+  const [hasFailed, setHasFailed] = useState(false)
+  const handleUnavailable = useCallback(() => setHasFailed(true), [])
+
+  if (source && source.key !== failedServiceKey && !getCachedPost(source.key).isUnavailable) {
+    return (
+      <MirrorEmbed
+        key={source.key}
+        embed={embed}
+        fallbackText={fallbackText}
+        source={source}
+        onUnavailable={handleServiceUnavailable}
+      />
+    )
+  }
 
   // Native tweets are a plain JSON fetch with no third-party framing or
   // cookies, so they render immediately rather than behind a click gate.
-  const [isLoaded, setIsLoaded] = useState(platform.mode === "tweet")
-  const [hasFailed, setHasFailed] = useState(false)
-
-  // Stable so TweetEmbed's fetch effect does not re-run on every render.
-  const handleUnavailable = useCallback(() => setHasFailed(true), [])
-
-  if (
-    mirrorOrigin &&
-    mirrorOrigin !== failedMirrorOrigin &&
-    !getCachedInstagramPost(mirrorOrigin, embed.match.groups.shortcode).isUnavailable
-  ) {
+  if (tweetOrigin && tweetOrigin !== failedServiceKey) {
     return (
-      <InstagramEmbed
-        key={`${mirrorOrigin}/${embed.match.groups.shortcode}`}
+      <TweetEmbed
+        key={tweetOrigin}
         embed={embed}
-        fallbackText={fallbackText}
-        origin={mirrorOrigin}
-        onUnavailable={handleMirrorUnavailable}
+        origin={tweetOrigin}
+        onUnavailable={handleServiceUnavailable}
       />
     )
   }
 
   const handle = buildHandle(embed)
-  // "tweet" fetches JSON and renders natively; "iframe" frames the platform's
-  // embed view; "card" (and anything that has failed) shows a link card.
-  const isNativeTweet = platform.mode === "tweet" && !hasFailed
-  const canFrame = platform.mode === "iframe" && !hasFailed
-  const canLoad = isNativeTweet || canFrame
+  // "iframe" frames the platform's embed view, unless the user chose a service
+  // that failed; anything else, and anything that has failed, shows a link card.
+  const canLoad = platform.mode === "iframe" && !serviceKey && !hasFailed
 
   const label = canLoad
     ? polyglot.t(platform.labelKey)
@@ -70,9 +155,7 @@ const SocialEmbed = ({ embed, fallbackText }) => {
       })
 
   // A failed load must revert to the placeholder, so gate on both.
-  const showPlaceholder = !isLoaded || hasFailed
-
-  if (showPlaceholder) {
+  if (!isLoaded || hasFailed) {
     const placeholderContent = (
       <>
         <span aria-hidden="true" className={`social-embed-icon social-embed-icon-${platform.id}`} />
@@ -84,9 +167,10 @@ const SocialEmbed = ({ embed, fallbackText }) => {
     )
 
     // Meta's platforms block framing and expose no content API, so they get a
-    // rich card shaped like the tweet card rather than the generic chip.
-    if (!canLoad && META_CARD_PLATFORMS.has(platform.id)) {
-      return <MetaPostCard embed={embed} fallbackText={fallbackText} />
+    // rich card shaped like the tweet card rather than the generic chip. So does
+    // a tweet or TikTok that no proxy may load, or could.
+    if (!canLoad && CARD_PLATFORMS.has(platform.id)) {
+      return <PostCard embed={embed} fallbackText={fallbackText} />
     }
 
     // Reached when an iframe platform fails to load. An anchor rather than a
@@ -120,25 +204,7 @@ const SocialEmbed = ({ embed, fallbackText }) => {
     )
   }
 
-  if (isNativeTweet) {
-    return <TweetEmbed embed={embed} onUnavailable={handleUnavailable} />
-  }
-
-  return (
-    <div className="social-embed" style={{ aspectRatio: platform.aspectRatio }}>
-      <iframe
-        allowFullScreen
-        allow="clipboard-write; encrypted-media; picture-in-picture; web-share"
-        loading="lazy"
-        referrerPolicy="strict-origin-when-cross-origin"
-        scrolling="no"
-        src={buildEmbedUrl(embed, { theme: resolveTheme() })}
-        style={{ maxWidth: platform.maxWidth }}
-        title={permalink}
-        onError={() => setHasFailed(true)}
-      />
-    </div>
-  )
+  return <FrameEmbed embed={embed} onUnavailable={handleUnavailable} />
 }
 
 export default SocialEmbed

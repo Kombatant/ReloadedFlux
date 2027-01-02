@@ -27,6 +27,12 @@ export const SUPPORTED_LANGUAGES = ["en-CA", "de-DE", "es-ES", "fr-FR", "zh-CN",
 // Public mirrors on offer; @/utils/instagram-mirrors maps each to its media host
 export const INSTAGRAM_MIRROR_HOSTS = ["zzinstagram.com", "eeinstagram.com", "uuinstagram.com"]
 
+// Proxies with an API a browser can call; see @/utils/tweet-api
+export const TWITTER_PROXY_HOSTS = ["fxtwitter.com", "vxtwitter.com"]
+
+// Proxies serving the video itself; see @/utils/tiktok-proxies
+export const TIKTOK_PROXY_HOSTS = ["tikwm.com", "tnktok.com"]
+
 const ENUM_VALUES = {
   aiProvider: ["none", ...AI_PROVIDER_KEYS],
   cardIconBackdrop: ["off", "icon", "glow", "glass"],
@@ -45,7 +51,9 @@ const ENUM_VALUES = {
   streamImageLayout: ["full", "capped", "right"],
   themeColor: THEME_COLOR_NAMES,
   themeMode: ["system", "light", "dark"],
+  tiktokProxy: ["off", ...TIKTOK_PROXY_HOSTS, "custom"],
   titleAlignment: ["left", "center", "justify"],
+  twitterProxy: ["off", ...TWITTER_PROXY_HOSTS, "custom"],
 }
 
 const BOOLEAN_SETTINGS_KEYS = [
@@ -194,7 +202,11 @@ export const createDefaultSettings = (language = "en-CA") => ({
   swipeSensitivity: 1,
   themeColor: "Blue",
   themeMode: "system",
+  tiktokProxy: "off",
+  tiktokProxyUrl: "",
   titleAlignment: "center",
+  twitterProxy: "fxtwitter.com",
+  twitterProxyUrl: "",
   updateContentOnFetch: false,
 })
 
@@ -386,10 +398,30 @@ export const sanitizeSettings = (value, defaultSettings = createDefaultSettings(
     defaultSettings.themeMode,
     ENUM_VALUES.themeMode,
   )
+  sanitizedSettings.tiktokProxy = sanitizeEnum(
+    storedValue.tiktokProxy,
+    defaultSettings.tiktokProxy,
+    ENUM_VALUES.tiktokProxy,
+  )
+  sanitizedSettings.tiktokProxyUrl = sanitizeString(
+    storedValue.tiktokProxyUrl,
+    defaultSettings.tiktokProxyUrl,
+    { trim: true },
+  )
   sanitizedSettings.titleAlignment = sanitizeEnum(
     storedValue.titleAlignment,
     defaultSettings.titleAlignment,
     ENUM_VALUES.titleAlignment,
+  )
+  sanitizedSettings.twitterProxy = sanitizeEnum(
+    storedValue.twitterProxy,
+    defaultSettings.twitterProxy,
+    ENUM_VALUES.twitterProxy,
+  )
+  sanitizedSettings.twitterProxyUrl = sanitizeString(
+    storedValue.twitterProxyUrl,
+    defaultSettings.twitterProxyUrl,
+    { trim: true },
   )
 
   sanitizedSettings.fontFamily = sanitizeString(storedValue.fontFamily, defaultSettings.fontFamily)

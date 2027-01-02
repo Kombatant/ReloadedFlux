@@ -20,6 +20,17 @@
     border-color 0.2s ease;
 }
 
+/* The article's links have a dotted underline, which would replace the bottom
+   border and recolour the label. */
+.article-body a.social-embed-placeholder {
+  border-bottom: 1px solid var(--color-border-2);
+  color: var(--color-text-2);
+}
+
+.article-body a.social-embed-placeholder:hover {
+  border-bottom: 1px solid var(--color-border-3);
+}
+
 .social-embed-placeholder:hover {
   background-color: var(--color-fill-2);
   border-color: var(--color-border-3);
@@ -90,9 +101,17 @@ body[arco-theme="dark"] .social-embed-icon-twitter {
   background-color: var(--color-bg-2);
 }
 
-.social-embed iframe {
+/* Scoped through .article-body to outrank `.article-body iframe`, which would
+   otherwise make every frame 16:9 and cut the post off.
+   The embedded pages declare no colour scheme, so the frame has to be light even
+   in the dark theme: browsers put an opaque white backdrop behind a mismatch.
+   Bluesky still turns dark, as its address says so. */
+.article-body .social-embed iframe {
   display: block;
   width: 100%;
   height: 100%;
+  margin: 0;
   border: 0;
+  aspect-ratio: auto;
+  color-scheme: light;
 }

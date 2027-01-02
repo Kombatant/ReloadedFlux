@@ -2,7 +2,12 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 
-import { parseInstagramAttribution } from "./social-embeds.js"
+import {
+  buildEmbedUrl,
+  buildHandle,
+  matchSocialEmbed,
+  parseInstagramAttribution,
+} from "./social-embeds.js"
 
 const parse = (text) => parseInstagramAttribution(text)
 
@@ -28,4 +33,26 @@ test("parseInstagramAttribution handles missing names and handles", () => {
     name: null,
   })
   assert.equal(parse("View this post on Instagram"), null)
+})
+
+test("Bluesky embeds are addressed by DID", async (context) => {
+  const requests = []
+  context.mock.method(globalThis, "fetch", async (url) => {
+    requests.push(url)
+    return Response.json(url.endsWith("=bsky.app") ? { did: "did:plc:abc" } : { error: "No" })
+  })
+  const embedUrl =
+    "https://embed.bsky.app/embed/did:plc:abc/app.bsky.feed.post/3n4s?id=1&colorMode=light"
+
+  const byDid = matchSocialEmbed("https://bsky.app/profile/did:plc:abc/post/3n4s?ref_src=embed")
+  assert.equal(await buildEmbedUrl(byDid), embedUrl)
+  assert.equal(buildHandle(byDid), null)
+  assert.equal(requests.length, 0)
+
+  const byHandle = matchSocialEmbed("https://bsky.app/profile/bsky.app/post/3n4s")
+  assert.equal(await buildEmbedUrl(byHandle), embedUrl)
+  assert.equal(buildHandle(byHandle), "bsky.app")
+
+  const unknown = matchSocialEmbed("https://bsky.app/profile/gone.example/post/3n4s")
+  await assert.rejects(async () => buildEmbedUrl(unknown))
 })

@@ -1,16 +1,26 @@
 /**
- * Fetch tweet data via FxTwitter's JSON API.
+ * Fetch tweet data through a third-party proxy's JSON API.
  *
  * X blocks framing and its unofficial embed endpoint is unreliable, but
- * FxTwitter exposes the tweet as CORS-enabled JSON (access-control-allow-origin:
- * *), so the post can be fetched and rendered natively instead of iframed.
+ * FxTwitter and vxTwitter expose the tweet as CORS-enabled JSON
+ * (access-control-allow-origin: *), so the post can be fetched and rendered
+ * natively instead of iframed.
  *
- * Note this is the api.* host, not fxtwitter.com itself — the HTML site
- * User-Agent-sniffs and redirects browsers to x.com, so only the API is usable
+ * Note this is their api.* host, not the site itself: the HTML sites
+ * User-Agent-sniff and redirect browsers to x.com, so only the API is usable
  * from the client.
  */
 
-const API_BASE = "https://api.fxtwitter.com"
+// eslint-disable-next-line import/extensions
+import { resolveEmbedOrigin } from "./embed-origin.js"
+
+const PROXY_API_HOSTS = {
+  "fixupx.com": "api.fxtwitter.com",
+  "fixvx.com": "api.vxtwitter.com",
+  "fxtwitter.com": "api.fxtwitter.com",
+  "vxtwitter.com": "api.vxtwitter.com",
+}
+
 const REQUEST_TIMEOUT_MS = 10_000
 
 // Tweets are immutable, so a fetched result stays valid for the session. Shared
@@ -37,7 +47,7 @@ const normalizeMedia = (media) => {
   }
 }
 
-const normalizeTweet = (tweet) => ({
+const normalizeFxTweet = (tweet) => ({
   author: {
     avatarUrl: tweet.author?.avatar_url ?? null,
     name: tweet.author?.name ?? null,
@@ -54,8 +64,69 @@ const normalizeTweet = (tweet) => ({
   views: tweet.views ?? null,
 })
 
-export const fetchTweet = async (handle, id) => {
-  const cacheKey = `${handle}/${id}`
+// vxTwitter reports the 48px avatar, too small for a card
+const enlargeAvatar = (url) => url?.replace(/_normal(\.\w+)$/, "_200x200$1") ?? null
+
+const normalizeVxTweet = (tweet) => {
+  const media = tweet.media_extended ?? []
+
+  return {
+    author: {
+      avatarUrl: enlargeAvatar(tweet.user_profile_image_url),
+      name: tweet.user_name ?? null,
+      screenName: tweet.user_screen_name ?? null,
+    },
+    createdAt: tweet.date ?? null,
+    createdTimestamp: tweet.date_epoch ?? null,
+    likes: tweet.likes ?? 0,
+    media: {
+      photos: media
+        .filter(({ type }) => type === "image")
+        .map(({ size, url }) => ({ height: size?.height, url, width: size?.width })),
+      // GIFs are served as looping MP4s
+      videos: media
+        .filter(({ type }) => type === "video" || type === "gif")
+        .map(({ thumbnail_url, type, url }) => ({
+          format: "video/mp4",
+          poster: thumbnail_url,
+          type,
+          url,
+        })),
+    },
+    replies: tweet.replies ?? 0,
+    retweets: tweet.retweets ?? 0,
+    text: tweet.text ?? "",
+    url: tweet.tweetURL ?? null,
+    views: null,
+  }
+}
+
+/**
+ * Both proxies take the same path but answer differently. Going by the answer
+ * rather than the host lets a custom proxy run either one.
+ */
+export const normalizeTweetResponse = (payload) => {
+  if (payload?.code === 200 && payload.tweet) {
+    return normalizeFxTweet(payload.tweet)
+  }
+  if (payload?.tweetID) {
+    return normalizeVxTweet(payload)
+  }
+  throw new Error(`The Twitter proxy returned no tweet (code ${payload?.code})`)
+}
+
+export const getTwitterProxyOrigin = ({ twitterProxy, twitterProxyUrl }) => {
+  if (!twitterProxy || twitterProxy === "off") {
+    return null
+  }
+  return resolveEmbedOrigin(
+    twitterProxy === "custom" ? twitterProxyUrl : twitterProxy,
+    PROXY_API_HOSTS,
+  )
+}
+
+export const fetchTweet = async (origin, handle, id) => {
+  const cacheKey = `${origin}/${handle}/${id}`
 
   const cached = tweetCache.get(cacheKey)
   if (cached) {
@@ -67,20 +138,15 @@ export const fetchTweet = async (handle, id) => {
     const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS)
 
     try {
-      const response = await fetch(`${API_BASE}/${handle}/status/${id}`, {
+      const response = await fetch(`${origin}/${handle}/status/${id}`, {
         signal: controller.signal,
       })
 
       if (!response.ok) {
-        throw new Error(`FxTwitter responded ${response.status}`)
+        throw new Error(`The Twitter proxy responded ${response.status}`)
       }
 
-      const payload = await response.json()
-      if (payload.code !== 200 || !payload.tweet) {
-        throw new Error(`FxTwitter returned code ${payload.code}`)
-      }
-
-      return normalizeTweet(payload.tweet)
+      return normalizeTweetResponse(await response.json())
     } finally {
       clearTimeout(timeoutId)
     }

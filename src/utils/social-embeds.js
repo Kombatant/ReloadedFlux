@@ -31,10 +31,24 @@ const MASTODON_EXCLUDED_HOSTS = new Set([
   "x.com",
 ])
 
+const resolveBlueskyDid = async (handle) => {
+  if (handle.startsWith("did:")) {
+    return handle
+  }
+
+  const response = await fetch(
+    `https://public.api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle=${encodeURIComponent(handle)}`,
+  )
+  const { did } = await response.json()
+  if (!did) {
+    throw new Error(`Bluesky does not know ${handle}`)
+  }
+  return did
+}
+
 const SOCIAL_EMBED_PLATFORMS = [
   {
     id: "instagram",
-    labelKey: "content.social_embed_open_instagram",
     // Every /embed/ variant (plain, captioned, no-trailing-slash) responds with
     // x-frame-options: DENY for a plain iframe request, so an iframe would only
     // ever paint a blank box. Instagram's own embed.js negotiates this; we have
@@ -48,7 +62,6 @@ const SOCIAL_EMBED_PLATFORMS = [
   },
   {
     id: "threads",
-    labelKey: "content.social_embed_open_threads",
     // Meta serves Threads embeds with x-frame-options: DENY exactly like
     // Instagram, and exposes no CORS-enabled content API, so it gets the same
     // link-card treatment. Both .net and .com hosts are in circulation.
@@ -59,7 +72,8 @@ const SOCIAL_EMBED_PLATFORMS = [
   },
   {
     id: "facebookVideo",
-    aspectRatio: "500 / 480",
+    // The player fills the width and does not report its height; most are 16:9.
+    aspectRatio: "16 / 9",
     labelKey: "content.social_embed_load_facebook_video",
     maxWidth: 500,
     // Unlike plugins/post.php, plugins/video.php serves without
@@ -77,7 +91,6 @@ const SOCIAL_EMBED_PLATFORMS = [
   },
   {
     id: "facebook",
-    labelKey: "content.social_embed_open_facebook",
     // plugins/post.php answers x-frame-options: DENY like the rest of Meta, and
     // there is no CORS-enabled content API, so posts get the link card.
     // plugins/video.php is the exception — it frames cleanly — but it is only
@@ -93,9 +106,10 @@ const SOCIAL_EMBED_PLATFORMS = [
     // here; they resolve to the same tweet id.
     pattern:
       /(?:^|\/\/|\.)(?:twitter|x|fxtwitter|vxtwitter|fixupx)\.com\/(?<handle>[\w.]+)\/status(?:es)?\/(?<id>\d+)/,
-    // X blocks framing and publishes no usable embed URL, but FxTwitter's JSON
-    // API is CORS-enabled, so the tweet is fetched and rendered natively.
-    // Falls back to the link card if that fetch fails (outage, deleted tweet).
+    // X blocks framing and publishes no usable embed URL, but proxies such as
+    // FxTwitter have a CORS-enabled JSON API, so the tweet is fetched from the one
+    // chosen in the settings and rendered natively. Falls back to the link card if
+    // that is off or the fetch fails (outage, deleted tweet).
     mode: "tweet",
     toHandle: ({ groups }) => groups.handle,
   },
@@ -106,19 +120,25 @@ const SOCIAL_EMBED_PLATFORMS = [
     maxWidth: 600,
     mode: "iframe",
     pattern: /(?:^|\/\/|\.)bsky\.app\/profile\/(?<handle>[\w.:-]+)\/post\/(?<rkey>[\w]+)/,
-    toEmbedUrl: ({ groups }) =>
-      `https://embed.bsky.app/embed/${groups.handle}/app.bsky.feed.post/${groups.rkey}`,
-    toHandle: ({ groups }) => groups.handle,
+    // The embed view only takes the account's DID, which the post's own link may
+    // carry but a handle has to be looked up for.
+    // It reports its height only when given an id.
+    toEmbedUrl: async ({ groups }, { theme }) => {
+      const did = await resolveBlueskyDid(groups.handle)
+      return `https://embed.bsky.app/embed/${did}/app.bsky.feed.post/${groups.rkey}?id=1&colorMode=${theme}`
+    },
+    toHandle: ({ groups }) => (groups.handle.startsWith("did:") ? null : groups.handle),
   },
   {
     id: "tiktok",
-    // Tall portrait video plus a caption strip.
-    aspectRatio: "325 / 750",
+    // The size TikTok's own oEmbed gives this player.
+    aspectRatio: "325 / 578",
     labelKey: "content.social_embed_load_tiktok",
     maxWidth: 325,
     mode: "iframe",
     pattern: /(?:^|\/\/|\.)tiktok\.com\/@(?<handle>[\w.-]+)\/video\/(?<id>\d+)/,
-    toEmbedUrl: ({ groups }) => `https://www.tiktok.com/embed/v2/${groups.id}`,
+    toEmbedUrl: ({ groups }) =>
+      `https://www.tiktok.com/player/v1/${groups.id}?music_info=1&description=1`,
     toHandle: ({ groups }) => groups.handle,
   },
   {
@@ -205,6 +225,7 @@ export const matchSocialEmbed = (permalink) => {
   return null
 }
 
+// May return a promise; it rejects when the post cannot be embedded.
 export const buildEmbedUrl = ({ match, platform }, options = {}) =>
   platform.toEmbedUrl?.(match, { theme: options.theme ?? "light" }) ?? null
 

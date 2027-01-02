@@ -73,7 +73,7 @@ const renderTweetText = (text) =>
     return <span key={key}>{part}</span>
   })
 
-const TweetEmbed = ({ embed, onUnavailable }) => {
+const TweetEmbed = ({ embed, origin, onUnavailable }) => {
   const { polyglot } = useStore(polyglotState)
   const { handle: authorHandle, id } = embed.match.groups
   const { permalink } = embed
@@ -85,7 +85,7 @@ const TweetEmbed = ({ embed, onUnavailable }) => {
 
     const load = async () => {
       try {
-        const result = await fetchTweet(authorHandle, id)
+        const result = await fetchTweet(origin, authorHandle, id)
         if (!controller.signal.aborted) {
           setTweet(result)
         }
@@ -99,7 +99,7 @@ const TweetEmbed = ({ embed, onUnavailable }) => {
     load()
 
     return () => controller.abort()
-  }, [authorHandle, id, onUnavailable])
+  }, [authorHandle, id, onUnavailable, origin])
 
   if (!tweet) {
     return null

@@ -5,33 +5,24 @@ import { useEffect, useRef, useState } from "react"
 
 import MediaPlayer from "@/components/ui/MediaPlayer"
 import { polyglotState } from "@/hooks/useLanguage"
-import {
-  cacheInstagramPost,
-  getCachedInstagramPost,
-  loadInstagramItem,
-  MAX_POST_ITEMS,
-} from "@/utils/instagram-mirrors"
+import { cachePost, getCachedPost } from "@/utils/media-mirrors"
 
-import MetaPostCard from "./MetaPostCard"
+import PostCard from "./PostCard"
 
-import "./InstagramEmbed.css"
-
-const REEL_ASPECT_RATIO = 9 / 16
-const POST_ASPECT_RATIO = 4 / 5
+import "./MirrorEmbed.css"
 
 /**
- * An Instagram post with its photos and videos, loaded through the mirror site
- * chosen in the settings. Mount it keyed on the mirror and post.
+ * A post with its photos and videos, loaded through the mirror site chosen in
+ * the settings. Mount it keyed on `source.key`; media-mirrors.js describes the
+ * source.
  */
-const InstagramEmbed = ({ embed, fallbackText, origin, onUnavailable }) => {
+const MirrorEmbed = ({ embed, fallbackText, source, onUnavailable }) => {
   const { polyglot } = useStore(polyglotState)
-  const { shortcode } = embed.match.groups
-  const isReel = /\/reels?\//.test(embed.permalink)
 
   const frameRef = useRef(null)
   const [isVisible, setIsVisible] = useState(false)
   const [index, setIndex] = useState(0)
-  const [post, setPost] = useState(() => getCachedInstagramPost(origin, shortcode))
+  const [post, setPost] = useState(() => getCachedPost(source.key))
   const { isComplete, items } = post
 
   // An article can hold dozens of posts; only load the ones scrolled to.
@@ -62,23 +53,18 @@ const InstagramEmbed = ({ embed, fallbackText, origin, onUnavailable }) => {
     const { signal } = controller
 
     const loadNextItem = async () => {
-      const item = await loadInstagramItem({
-        origin,
-        position: items.length + 1,
-        shortcode,
-        signal,
-      })
+      const item = await source.loadItem({ position: items.length + 1, signal })
       if (signal.aborted) {
         return
       }
 
       const nextItems = item ? [...items, item] : items
       const nextPost = {
-        isComplete: !item || isReel || nextItems.length >= MAX_POST_ITEMS,
+        isComplete: !item || nextItems.length >= source.maxItems,
         isUnavailable: nextItems.length === 0,
         items: nextItems,
       }
-      cacheInstagramPost(origin, shortcode, nextPost)
+      cachePost(source.key, nextPost)
       setPost(nextPost)
       if (nextPost.isUnavailable) {
         onUnavailable()
@@ -87,31 +73,27 @@ const InstagramEmbed = ({ embed, fallbackText, origin, onUnavailable }) => {
 
     void loadNextItem()
     return () => controller.abort()
-  }, [isReel, items, needsNextItem, onUnavailable, origin, shortcode])
+  }, [items, needsNextItem, onUnavailable, source])
 
   // Every item shares the first one's frame, as on Instagram, so paging through
   // a post never moves the article.
   const [firstItem] = items
   const aspectRatio =
-    firstItem?.width && firstItem.height
-      ? firstItem.width / firstItem.height
-      : isReel
-        ? REEL_ASPECT_RATIO
-        : POST_ASPECT_RATIO
+    firstItem?.width && firstItem.height ? firstItem.width / firstItem.height : source.aspectRatio
   const item = items[index]
 
   const media = (
     <>
       <div
         ref={frameRef}
-        className="instagram-embed-frame"
-        style={{ "--instagram-aspect-ratio": aspectRatio }}
+        className="mirror-embed-frame"
+        style={{ "--mirror-aspect-ratio": aspectRatio }}
       >
         {item?.type === "video" && <MediaPlayer sourceType="video/mp4" src={item.src} />}
         {item?.type === "image" && <img key={item.src} alt="" src={item.src} />}
       </div>
       {items.length > 1 && (
-        <div className="instagram-embed-nav">
+        <div className="mirror-embed-nav">
           <Button
             aria-label={polyglot.t("content.instagram_previous_item")}
             disabled={index === 0}
@@ -138,7 +120,7 @@ const InstagramEmbed = ({ embed, fallbackText, origin, onUnavailable }) => {
     </>
   )
 
-  return <MetaPostCard body={media} embed={embed} fallbackText={fallbackText} />
+  return <PostCard body={media} embed={embed} fallbackText={fallbackText} />
 }
 
-export default InstagramEmbed
+export default MirrorEmbed

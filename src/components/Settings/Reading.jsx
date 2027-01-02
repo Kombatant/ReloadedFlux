@@ -6,14 +6,17 @@ import useScreenWidth from "@/hooks/useScreenWidth"
 import { dataState } from "@/store/dataState"
 import { settingsState, updateSettings } from "@/store/settingsState"
 import { normalizeMirrorOrigin } from "@/utils/instagram-mirrors"
-import { INSTAGRAM_MIRROR_HOSTS } from "@/utils/settings-transfer/settings-config"
+import {
+  INSTAGRAM_MIRROR_HOSTS,
+  TIKTOK_PROXY_HOSTS,
+  TWITTER_PROXY_HOSTS,
+} from "@/utils/settings-transfer/settings-config"
 import compareVersions from "@/utils/version"
 
 import SettingItem from "./SettingItem"
 import SettingsSection from "./SettingsSection"
 
 const commitFullTextRssUrl = (value) => updateSettings({ fullTextRssUrl: value.trim() })
-const commitInstagramMirrorUrl = (value) => updateSettings({ instagramMirrorUrl: value.trim() })
 
 // Names the host that really gets the requests when a mirror hands them on
 const getMirrorLabel = (host) => {
@@ -21,13 +24,67 @@ const getMirrorLabel = (host) => {
   return mediaHost === host ? host : `${host} (${mediaHost.split(".", 1)[0]})`
 }
 
+// Picks the service a platform's posts load through. `settingKey` holds the
+// choice and `${settingKey}Url` the address of a custom one.
+const EmbedServiceSetting = ({ getHostLabel = (host) => host, hosts, localeKey, settingKey }) => {
+  const settings = useStore(settingsState)
+  const { polyglot } = useStore(polyglotState)
+  const urlKey = `${settingKey}Url`
+  const commitUrl = (value) => updateSettings({ [urlKey]: value.trim() })
+
+  const options = [
+    { label: polyglot.t(`settings.${localeKey}_option_off`), value: "off" },
+    ...hosts.map((host) => ({ label: getHostLabel(host), value: host })),
+    { label: polyglot.t(`settings.${localeKey}_option_custom`), value: "custom" },
+  ]
+
+  return (
+    <>
+      <SettingItem
+        description={polyglot.t(`settings.${localeKey}_description`)}
+        title={polyglot.t(`settings.${localeKey}_label`)}
+      >
+        <Select
+          className="input-wide"
+          getPopupContainer={() => document.body}
+          value={settings[settingKey]}
+          onChange={(value) => updateSettings({ [settingKey]: value })}
+        >
+          {options.map(({ label, value }) => (
+            <Select.Option key={value} value={value}>
+              {label}
+            </Select.Option>
+          ))}
+        </Select>
+      </SettingItem>
+
+      {settings[settingKey] === "custom" && (
+        <SettingItem
+          nested
+          description={polyglot.t(`settings.${localeKey}_url_description`)}
+          title={polyglot.t(`settings.${localeKey}_url_label`)}
+        >
+          <Input
+            key={settings[urlKey]}
+            allowClear
+            className="input-wide"
+            defaultValue={settings[urlKey]}
+            placeholder={polyglot.t(`settings.${localeKey}_url_placeholder`)}
+            onBlur={(event) => commitUrl(event.target.value)}
+            onClear={() => commitUrl("")}
+            onPressEnter={(event) => commitUrl(event.target.value)}
+          />
+        </SettingItem>
+      )}
+    </>
+  )
+}
+
 const Reading = () => {
   const {
     contentFetcher,
     enableSwipeGesture,
     fullTextRssUrl,
-    instagramMirror,
-    instagramMirrorUrl,
     markReadAfterSeconds,
     markReadBy,
     markReadOnScroll,
@@ -51,12 +108,6 @@ const Reading = () => {
   const contentFetcherOptions = [
     { label: polyglot.t("settings.content_fetcher_option_miniflux"), value: "miniflux" },
     { label: polyglot.t("settings.content_fetcher_option_fulltextrss"), value: "fulltextrss" },
-  ]
-
-  const instagramMirrorOptions = [
-    { label: polyglot.t("settings.instagram_mirror_option_off"), value: "off" },
-    ...INSTAGRAM_MIRROR_HOSTS.map((host) => ({ label: getMirrorLabel(host), value: host })),
-    { label: polyglot.t("settings.instagram_mirror_option_custom"), value: "custom" },
   ]
 
   return (
@@ -217,42 +268,22 @@ const Reading = () => {
       </SettingsSection>
 
       <SettingsSection title={polyglot.t("settings.group.embeds")}>
-        <SettingItem
-          description={polyglot.t("settings.instagram_mirror_description")}
-          title={polyglot.t("settings.instagram_mirror_label")}
-        >
-          <Select
-            className="input-wide"
-            getPopupContainer={() => document.body}
-            value={instagramMirror}
-            onChange={(value) => updateSettings({ instagramMirror: value })}
-          >
-            {instagramMirrorOptions.map(({ label, value }) => (
-              <Select.Option key={value} value={value}>
-                {label}
-              </Select.Option>
-            ))}
-          </Select>
-        </SettingItem>
-
-        {instagramMirror === "custom" && (
-          <SettingItem
-            nested
-            description={polyglot.t("settings.instagram_mirror_url_description")}
-            title={polyglot.t("settings.instagram_mirror_url_label")}
-          >
-            <Input
-              key={instagramMirrorUrl}
-              allowClear
-              className="input-wide"
-              defaultValue={instagramMirrorUrl}
-              placeholder={polyglot.t("settings.instagram_mirror_url_placeholder")}
-              onBlur={(event) => commitInstagramMirrorUrl(event.target.value)}
-              onClear={() => commitInstagramMirrorUrl("")}
-              onPressEnter={(event) => commitInstagramMirrorUrl(event.target.value)}
-            />
-          </SettingItem>
-        )}
+        <EmbedServiceSetting
+          hosts={TWITTER_PROXY_HOSTS}
+          localeKey="twitter_proxy"
+          settingKey="twitterProxy"
+        />
+        <EmbedServiceSetting
+          getHostLabel={getMirrorLabel}
+          hosts={INSTAGRAM_MIRROR_HOSTS}
+          localeKey="instagram_mirror"
+          settingKey="instagramMirror"
+        />
+        <EmbedServiceSetting
+          hosts={TIKTOK_PROXY_HOSTS}
+          localeKey="tiktok_proxy"
+          settingKey="tiktokProxy"
+        />
       </SettingsSection>
 
       {isBelowMedium && (
