@@ -145,6 +145,11 @@ const SOCIAL_EMBED_PLATFORMS = [
  * the "(@handle)" suffix is not, so the handle anchors the parse: walk backwards
  * from it and keep the trailing words that plausibly belong to a display name,
  * which drops the localized boilerplate without matching on any language.
+ *
+ * A lowercase word has to continue the name within the handle ("bobby finn" in
+ * @itsbobbyfinn) or be one of its parts ("finn" in @finn_bobby). Merely
+ * occurring somewhere in it is not enough, or @itsbobbyfinn would keep the "by"
+ * of "shared by Bobby Finn".
  */
 const normalizeForHandleMatch = (value) => value.toLowerCase().replaceAll(/[^a-z0-9]/g, "")
 
@@ -156,6 +161,7 @@ export const parseInstagramAttribution = (text) => {
 
   const handle = match[1]
   const normalizedHandle = normalizeForHandleMatch(handle)
+  const handleParts = new Set(handle.toLowerCase().split(/[._]/))
 
   const words = text.slice(0, match.index).trim().split(/\s+/)
   const nameWords = []
@@ -164,7 +170,10 @@ export const parseInstagramAttribution = (text) => {
     const word = words[index]
     const normalizedWord = normalizeForHandleMatch(word)
     const isCapitalized = /^\p{Lu}/u.test(word)
-    const belongsToHandle = normalizedWord.length > 0 && normalizedHandle.includes(normalizedWord)
+    const belongsToHandle =
+      normalizedWord.length > 0 &&
+      (handleParts.has(normalizedWord) ||
+        normalizedHandle.includes(normalizeForHandleMatch([word, ...nameWords].join(""))))
 
     if (!isCapitalized && !belongsToHandle) {
       break
